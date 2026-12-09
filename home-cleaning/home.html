@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<script>try{if(!localStorage.getItem('pc_hc_access'))location.replace('./');}catch(e){}</script>
+<title>Home Cleaning — Website Concept by Peach Coders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFDF8; --card:#FFFFFF; --ink:#16232F; --soft:#3A4A58;
+  --teal:#0A615C; --teal-dark:#074844; --teal-light:#E4F2F0;
+  --sun:#F4B740; --sun-light:#FFF4DC; --line:#D9D3C7;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:112.5%;scroll-behavior:smooth}
+html.t2{font-size:128%} html.t3{font-size:145%}
+body{font-family:"Atkinson Hyperlegible",Verdana,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+img,svg{display:block;max-width:100%}
+a{color:var(--teal)}
+:focus-visible{outline:4px solid var(--sun);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+h1{font-size:2.6rem;line-height:1.15;letter-spacing:-.01em}
+h2{font-size:2rem;line-height:1.2;margin-bottom:.4em}
+h3{font-size:1.35rem;line-height:1.3}
+p{font-size:1.1rem}
+.lead{font-size:1.3rem;color:var(--soft)}
+section{padding:72px 0}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:64px;padding:0 30px;border-radius:14px;font-family:inherit;font-weight:700;font-size:1.2rem;line-height:1.2;text-align:center;text-decoration:none;border:3px solid transparent;cursor:pointer}
+.btn-call{background:var(--teal);color:#fff}
+.btn-call:hover{background:var(--teal-dark)}
+.btn-alt{background:#fff;color:var(--teal);border-color:var(--teal)}
+.btn-alt:hover{background:var(--teal-light)}
+.btn svg{width:28px;height:28px}
+
+/* top bar */
+.topbar{background:var(--ink);color:#fff;font-size:1rem}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;min-height:52px;gap:16px;flex-wrap:wrap}
+.tsize{display:flex;align-items:center;gap:8px}
+.tsize button{background:#fff;color:var(--ink);border:0;border-radius:8px;min-width:48px;height:40px;font-family:inherit;font-weight:700;cursor:pointer}
+.tsize button[aria-pressed="true"]{background:var(--sun)}
+.tsize button:nth-of-type(1){font-size:16px}.tsize button:nth-of-type(2){font-size:20px}.tsize button:nth-of-type(3){font-size:24px}
+
+header.main{background:#fff;border-bottom:2px solid var(--line);position:sticky;top:0;z-index:20}
+header.main .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:96px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.logo svg{width:52px;height:52px}
+.logo b{font-size:1.45rem;line-height:1.1;display:block}
+.logo small{font-size:.95rem;color:var(--soft)}
+.head-call{text-align:right}
+.head-call>span{display:block;font-size:.95rem;color:var(--soft)}
+.head-call a{font-size:1.7rem;font-weight:700;color:var(--teal);text-decoration:none;white-space:nowrap}
+
+/* hero */
+.hero{padding:64px 0 72px;background:linear-gradient(180deg,#fff 0%,var(--bg) 100%)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero p.lead{margin:22px 0 32px}
+.hero .ctas{display:flex;gap:16px;flex-wrap:wrap}
+.hero .note{margin-top:22px;font-size:1.05rem;color:var(--soft);display:flex;align-items:center;gap:10px}
+.hero .note svg{width:26px;height:26px;flex:none}
+.hero-art{background:var(--teal-light);border-radius:28px;padding:28px}
+
+/* trust strip */
+.trust{background:var(--teal);color:#fff;padding:36px 0}
+.trust ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.trust li{display:flex;gap:14px;align-items:flex-start;font-size:1.1rem;font-weight:700;line-height:1.35}
+.trust svg{width:40px;height:40px;flex:none;background:#fff;border-radius:50%;padding:7px;color:var(--teal)}
+
+/* services */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:36px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:30px;display:flex;gap:22px;align-items:flex-start}
+.card .ic{width:72px;height:72px;flex:none;border-radius:16px;background:var(--sun-light);display:grid;place-items:center}
+.card .ic svg{width:42px;height:42px;color:var(--teal)}
+.card p{margin-top:8px;color:var(--soft)}
+.extras{margin-top:28px;background:var(--sun-light);border-radius:var(--r);padding:26px 30px}
+.extras h3{margin-bottom:12px}
+.extras ul{list-style:none;display:flex;flex-wrap:wrap;gap:12px}
+.extras li{background:#fff;border:2px solid #EAD9AE;border-radius:999px;padding:8px 18px;font-size:1.05rem}
+
+/* steps */
+.steps{background:#fff;border-top:2px solid var(--line);border-bottom:2px solid var(--line)}
+.steps ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:36px;counter-reset:s}
+.steps li{counter-increment:s;padding:28px;border-radius:var(--r);background:var(--bg);border:2px solid var(--line)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--teal);color:#fff;font-size:1.7rem;font-weight:700;margin-bottom:16px}
+.steps li p{margin-top:8px;color:var(--soft)}
+
+/* family */
+.family .box{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center;background:var(--teal-light);border-radius:28px;padding:44px}
+.family ul{list-style:none;margin:20px 0 28px}
+.family li{display:flex;gap:12px;font-size:1.15rem;margin-bottom:12px}
+.family li svg{width:28px;height:28px;flex:none;color:var(--teal);margin-top:2px}
+
+/* reviews */
+.reviews .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px}
+.review{background:#fff;border:2px solid var(--line);border-radius:var(--r);padding:28px}
+.stars{color:#B07800;font-size:1.5rem;letter-spacing:3px}
+.review p{margin:12px 0 16px;font-size:1.15rem}
+.review b{display:block}
+.review span{color:var(--soft);font-size:1rem}
+.sample{display:inline-block;margin-top:18px;font-size:.95rem;color:var(--soft);background:#F1EDE4;border-radius:8px;padding:6px 12px}
+
+/* request form */
+.request{background:#fff;border-top:2px solid var(--line)}
+.request .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:start}
+.bigcall{margin-top:26px;background:var(--sun-light);border-radius:var(--r);padding:26px}
+.bigcall a{display:block;font-size:2rem;font-weight:700;color:var(--teal);text-decoration:none;margin-top:4px}
+form{background:var(--bg);border:2px solid var(--line);border-radius:24px;padding:34px}
+.field{margin-bottom:26px}
+.field>label,.field legend{display:block;font-size:1.2rem;font-weight:700;margin-bottom:10px}
+fieldset{border:0}
+input[type=text],input[type=tel]{width:100%;min-height:62px;font:inherit;font-size:1.2rem;padding:0 18px;border:3px solid #9AA5AE;border-radius:12px;background:#fff;color:var(--ink)}
+input[type=text]:focus,input[type=tel]:focus{border-color:var(--teal);outline:0;box-shadow:0 0 0 4px var(--sun)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tiles.two{grid-template-columns:repeat(2,1fr)}
+.tiles input{position:absolute;opacity:0;pointer-events:none}
+.tiles label{display:flex;align-items:center;justify-content:center;text-align:center;min-height:62px;padding:8px 12px;border:3px solid #9AA5AE;border-radius:12px;background:#fff;font-size:1.1rem;font-weight:700;cursor:pointer;line-height:1.25}
+.tiles input:checked+label{border-color:var(--teal);background:var(--teal);color:#fff}
+.tiles input:focus-visible+label{outline:4px solid var(--sun);outline-offset:3px}
+.err{color:#A3261B;font-weight:700;font-size:1.05rem;margin-top:8px;display:none}
+.field.bad .err{display:block}
+.field.bad input[type=text],.field.bad input[type=tel]{border-color:#A3261B}
+form .btn{width:100%}
+.privacy{margin-top:14px;text-align:center;color:var(--soft);font-size:1rem}
+.thanks{display:none;background:var(--teal-light);border:3px solid var(--teal);border-radius:24px;padding:40px;text-align:center}
+.thanks svg{width:84px;height:84px;margin:0 auto 16px;color:var(--teal)}
+.thanks h3{font-size:1.8rem;margin-bottom:12px}
+
+/* faq */
+.faq details{background:#fff;border:2px solid var(--line);border-radius:var(--r);margin-top:16px}
+.faq summary{list-style:none;cursor:pointer;padding:24px 28px;font-size:1.25rem;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:72px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:2rem;line-height:1;color:var(--teal);flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 28px 26px;color:var(--soft)}
+
+footer{background:var(--ink);color:#fff;padding:56px 0 120px}
+footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px}
+footer h3{font-size:1.2rem;margin-bottom:10px}
+footer p,footer a{color:#fff;font-size:1.1rem}
+footer .ph{font-size:1.7rem;font-weight:700;text-decoration:none}
+
+/* sticky mobile call bar */
+.callbar{display:none}
+
+/* concept dock */
+.dock{position:fixed;left:18px;bottom:18px;z-index:50;font-family:system-ui,sans-serif}
+.dock>button{background:#1E1E1E;color:#fff;border:0;border-radius:999px;padding:12px 18px;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25);display:flex;align-items:center;gap:8px}
+.dock>button i{width:10px;height:10px;border-radius:50%;background:#FF9F6B;display:inline-block}
+.notes{display:none;position:absolute;left:0;bottom:58px;width:min(420px,calc(100vw - 36px));max-height:70vh;overflow:auto;background:#1E1E1E;color:#EDEDED;border-radius:16px;padding:22px 22px 8px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.notes.open{display:block}
+.notes h4{font-size:17px;margin-bottom:4px;color:#FFB28A}
+.notes p.sub{font-size:13px;color:#AAA;margin-bottom:14px}
+.notes ol{padding-left:20px}
+.notes li{font-size:14px;line-height:1.5;margin-bottom:12px}
+.notes li b{color:#fff}
+
+@media (max-width:900px){
+  h1{font-size:2.1rem} h2{font-size:1.7rem}
+  .hero .wrap,.family .box,.request .wrap{grid-template-columns:1fr}
+  .hero-art{max-width:420px}
+  .hero-art{display:none}
+  .trust ul{grid-template-columns:repeat(2,1fr)}
+  .cards,.steps ol,.reviews .grid{grid-template-columns:1fr}
+  footer .wrap{grid-template-columns:1fr}
+  .family .box{padding:30px 24px}
+}
+@media (max-width:640px){
+  section{padding:52px 0}
+  .head-call{display:none}
+  header.main .wrap{min-height:76px}
+  .hero .btn{width:100%}
+  .trust ul{grid-template-columns:1fr}
+  .card{flex-direction:column}
+  .tiles{grid-template-columns:1fr}
+  .tiles.two{grid-template-columns:1fr}
+  form{padding:24px 18px}
+  .callbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:2px solid var(--line);padding:10px 14px;gap:10px}
+  .callbar .btn{flex:1;min-height:58px;font-size:1.1rem;padding:0 12px}
+  .dock{bottom:90px}
+}
+/* calm motion */
+.btn{transition:background-color .2s, transform .12s, box-shadow .2s}
+.btn:active{transform:translateY(2px) scale(.98)}
+.btn-call{box-shadow:0 4px 0 var(--teal-dark)}
+.btn-call:active{box-shadow:0 1px 0 var(--teal-dark)}
+.tiles label{transition:background-color .2s, border-color .2s, color .2s, transform .12s}
+.tiles label:active{transform:scale(.97)}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease, transform .8s ease}
+.js .rv.in{opacity:1;transform:none}
+.tw{transform-box:fill-box;transform-origin:center;animation:tw 3.6s ease-in-out infinite}
+.tw:nth-child(2){animation-delay:1.2s}.tw:nth-child(3){animation-delay:2.4s}
+@keyframes tw{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+.broom{transform-box:fill-box;transform-origin:50% 0;animation:sweep 1.1s ease-in-out .6s 2 alternate}
+@keyframes sweep{0%{transform:rotate(0)}50%{transform:rotate(-14deg)}100%{transform:rotate(8deg)}}
+
+/* before / after */
+.ba .box{display:grid;grid-template-columns:.85fr 1.15fr;gap:44px;align-items:center}
+.switch{display:inline-flex;background:#fff;border:3px solid var(--teal);border-radius:16px;padding:5px;gap:5px;margin-top:24px}
+.switch button{min-height:58px;min-width:140px;border:0;border-radius:11px;background:transparent;color:var(--teal);font-family:inherit;font-size:1.15rem;font-weight:700;cursor:pointer;transition:background-color .25s,color .25s}
+.switch button[aria-pressed="true"]{background:var(--teal);color:#fff}
+.scene{position:relative;background:#fff;border:2px solid var(--line);border-radius:24px;overflow:hidden}
+.scene svg{width:100%;height:auto}
+.scene .layer{transition:opacity .6s ease}
+.scene .tag{position:absolute;top:16px;left:16px;background:var(--ink);color:#fff;border-radius:999px;padding:6px 16px;font-weight:700;font-size:1rem}
+
+/* planner */
+.planner{background:var(--teal-light)}
+.plan{display:grid;grid-template-columns:1.25fr .75fr;gap:36px;margin-top:32px;align-items:start}
+.plan-q{background:#fff;border:2px solid var(--line);border-radius:24px;padding:32px}
+.plan-q fieldset{margin-bottom:26px}
+.plan-q fieldset:last-child{margin-bottom:0}
+.plan-q legend{font-size:1.2rem;font-weight:700;margin-bottom:10px}
+.tiles.four{grid-template-columns:repeat(4,1fr)}
+.checks{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.checks input{position:absolute;opacity:0;pointer-events:none}
+.checks label{display:flex;align-items:center;gap:12px;min-height:62px;padding:8px 16px;border:3px solid #9AA5AE;border-radius:12px;background:#fff;font-size:1.1rem;font-weight:700;cursor:pointer;transition:background-color .2s,border-color .2s}
+.checks label::before{content:"";width:28px;height:28px;flex:none;border:3px solid #9AA5AE;border-radius:7px;background:#fff center/18px no-repeat}
+.checks input:checked+label{border-color:var(--teal);background:#F2FAF9}
+.checks input:checked+label::before{border-color:var(--teal);background-color:var(--teal);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4'%3E%3Cpath d='m5 12 4.5 4.5L19 7'/%3E%3C/svg%3E")}
+.checks input:focus-visible+label{outline:4px solid var(--sun);outline-offset:3px}
+.result{position:sticky;top:130px;background:var(--ink);color:#fff;border-radius:24px;padding:32px;text-align:center}
+.result .clock{width:76px;height:76px;margin:0 auto 12px;color:var(--sun)}
+.result .lbl{font-size:1.1rem;opacity:.85}
+.result .hrs{font-size:3rem;font-weight:700;line-height:1.1;margin:6px 0;transition:transform .25s}
+.result .hrs.pop{transform:scale(1.08)}
+.result .sub{font-size:1.05rem;opacity:.9;margin-bottom:12px}
+.result .sum{font-size:1rem;opacity:.85;margin-bottom:22px}
+.result .btn{width:100%;background:var(--sun);color:var(--ink);box-shadow:0 4px 0 #B07800}
+.result .btn:hover{background:#FFC95E}
+.result small{display:block;margin-top:14px;opacity:.75;font-size:.95rem}
+.plannote{margin-top:16px;background:#fff;border-radius:12px;padding:14px 18px;font-size:1.05rem;display:none}
+@media (max-width:900px){
+  .ba .box,.plan{grid-template-columns:1fr}
+  .result{position:static}
+}
+@media (max-width:640px){
+  .tiles.four{grid-template-columns:repeat(2,1fr)}
+  .checks{grid-template-columns:1fr}
+  .switch{display:flex}
+  .switch button{flex:1;min-width:0}
+  .plan-q{padding:24px 18px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .rv{opacity:1;transform:none;transition:none}
+  .tw,.broom{animation:none}
+  .btn,.scene .layer,.result .hrs{transition:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Change the business details here; every mention on the page updates. -->
+<script>
+const BIZ = {
+  name: "BrightNest",
+  tagline: "Home Cleaning",
+  area: "your town and nearby",
+  phone: "(555) 123-4567",
+  tel: "+15551234567",
+  hours: "Monday to Saturday, 8 AM to 6 PM"
+};
+</script>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>Serving <span data-biz="area"></span></span>
+    <div class="tsize" role="group" aria-label="Text size">
+      <span>Text size:</span>
+      <button type="button" data-size="t1" aria-pressed="true" aria-label="Normal text">A</button>
+      <button type="button" data-size="t2" aria-pressed="false" aria-label="Larger text">A</button>
+      <button type="button" data-size="t3" aria-pressed="false" aria-label="Largest text">A</button>
+    </div>
+  </div>
+</div>
+
+<header class="main">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Home">
+      <svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#0A615C"/><path d="M12 27 26 15l14 12v12a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2Z" fill="#fff"/><path d="M26 25l1.6 3.6 3.9.4-2.9 2.6.8 3.8L26 33.5l-3.4 1.9.8-3.8-2.9-2.6 3.9-.4Z" fill="#F4B740"/></svg>
+      <span><b data-biz="name"></b><small data-biz="tagline"></small></span>
+    </a>
+    <div class="head-call">
+      <span>Call us, a real person answers</span>
+      <a data-tel href="#"><span data-biz="phone"></span></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>A clean, fresh home, without the bending, lifting or ladders.</h1>
+      <p class="lead">Friendly, trusted cleaners who come to your home on your schedule. The same cleaner every visit, so you always know who is at your door.</p>
+      <div class="ctas">
+        <a class="btn btn-call" data-tel href="#">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1Z"/></svg>
+          Call <span data-biz="phone"></span>
+        </a>
+        <a class="btn btn-alt" href="#request">Ask us to call you</a>
+      </div>
+      <p class="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0A615C" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7 12 3.5 3.5L17 9"/></svg>
+        Free estimate. No contracts. Cancel any time.
+      </p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 400 340">
+        <rect x="40" y="250" width="320" height="14" rx="7" fill="#BFDCD8"/>
+        <path d="M80 150 200 60l120 90v100H80Z" fill="#fff" stroke="#0A615C" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M62 162 200 50l138 112" fill="none" stroke="#0A615C" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="175" y="180" width="50" height="70" rx="6" fill="#0A615C"/>
+        <circle cx="215" cy="217" r="4" fill="#F4B740"/>
+        <rect x="105" y="170" width="46" height="40" rx="5" fill="#E4F2F0" stroke="#0A615C" stroke-width="5"/>
+        <rect x="249" y="170" width="46" height="40" rx="5" fill="#E4F2F0" stroke="#0A615C" stroke-width="5"/>
+        <path d="M128 170v40M105 190h46M272 170v40M249 190h46" stroke="#0A615C" stroke-width="4"/>
+        <g fill="#F4B740">
+          <path class="tw" d="M330 70l6 14 15 2-11 10 3 15-13-8-13 8 3-15-11-10 15-2Z"/>
+          <path class="tw" d="M70 90l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1Z"/>
+          <path class="tw" d="M350 200l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z"/>
+        </g>
+        <g class="broom">
+          <rect x="304" y="120" width="8" height="72" rx="4" fill="#7A5A1E"/>
+          <path d="M290 250c0-30 10-60 10-60h16s10 30 10 60Z" fill="#F4B740"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="trust" aria-label="Why people trust us">
+  <div class="wrap">
+    <ul>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Fully insured and bonded</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg>Background-checked cleaners</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M17 3v4M7 3v4M3 9h18M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/></svg>The same cleaner every visit</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg>Not happy? We come back free</li>
+    </ul>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <h2 class="rv">What we can do for you</h2>
+    <p class="lead">Choose what you need. We bring all the supplies and equipment.</p>
+    <div class="cards rv">
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><path d="M9 21v-6h6v6"/></svg></div>
+        <div><h3>Regular home cleaning</h3><p>Every week, every two weeks, or once a month. Kitchen, bathrooms, floors, dusting and beds made.</p></div>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8Z"/><path d="m19 14 .9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9Z"/></svg></div>
+        <div><h3>Deep cleaning</h3><p>A top-to-bottom clean. Inside the oven and fridge, baseboards, high shelves and behind furniture.</p></div>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
+        <div><h3>Moving in or out</h3><p>Moving to a smaller home or a family member's? We leave the old and new place spotless.</p></div>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-7-11a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 6.5-7 11-7 11Z"/></svg></div>
+        <div><h3>Before or after a hospital stay</h3><p>Come home to a fresh, safe house. Clear walkways, clean sheets and a tidy kitchen.</p></div>
+      </div>
+    </div>
+    <div class="extras rv">
+      <h3>Extra help we can add to any visit</h3>
+      <ul><li>Laundry and folding</li><li>Changing bed sheets</li><li>Cleaning out the fridge</li><li>Inside windows</li><li>Light tidying and organizing</li><li>Taking out the trash</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="ba">
+  <div class="wrap">
+    <div class="box">
+      <div class="rv">
+        <h2>See the difference</h2>
+        <p class="lead">Tap the buttons below to see a kitchen before and after one of our visits.</p>
+        <div class="switch" role="group" aria-label="Show the kitchen before or after cleaning">
+          <button type="button" data-ba="before" aria-pressed="true">Before</button>
+          <button type="button" data-ba="after" aria-pressed="false">After</button>
+        </div>
+      </div>
+      <div class="scene rv" aria-live="polite">
+        <span class="tag" id="ba-tag">Before</span>
+        <svg viewBox="0 0 560 360" role="img" aria-labelledby="ba-title">
+          <title id="ba-title">Drawing of a kitchen counter</title>
+          <rect width="560" height="360" fill="#FBF6EC"/>
+          <rect x="0" y="250" width="560" height="110" fill="#E9DFCC"/>
+          <!-- window -->
+          <rect x="190" y="40" width="180" height="130" rx="8" fill="#DDEFF3" stroke="#6B7B88" stroke-width="6"/>
+          <path d="M280 40v130M190 105h180" stroke="#6B7B88" stroke-width="5"/>
+          <!-- cabinets -->
+          <rect x="30" y="40" width="130" height="120" rx="8" fill="#fff" stroke="#6B7B88" stroke-width="5"/>
+          <rect x="400" y="40" width="130" height="120" rx="8" fill="#fff" stroke="#6B7B88" stroke-width="5"/>
+          <!-- counter -->
+          <rect x="20" y="220" width="520" height="22" rx="6" fill="#B9C3CB"/>
+          <rect x="30" y="242" width="500" height="100" fill="#fff" stroke="#6B7B88" stroke-width="5"/>
+          <path d="M197 242v100M363 242v100" stroke="#6B7B88" stroke-width="5"/>
+          <circle cx="180" cy="292" r="5" fill="#6B7B88"/><circle cx="214" cy="292" r="5" fill="#6B7B88"/><circle cx="380" cy="292" r="5" fill="#6B7B88"/>
+          <!-- sink -->
+          <rect x="235" y="206" width="90" height="16" rx="4" fill="#9AA5AE"/>
+          <path d="M280 206v-34h22" fill="none" stroke="#6B7B88" stroke-width="7" stroke-linecap="round"/>
+
+          <g class="layer" id="layer-before">
+            <!-- grime on window -->
+            <g fill="#B8A88A" opacity=".55"><circle cx="220" cy="70" r="14"/><circle cx="330" cy="140" r="18"/><circle cx="250" cy="150" r="10"/></g>
+            <!-- cobweb -->
+            <path d="M30 40l40 0M30 40l0 40M30 40l34 34M42 40a12 12 0 0 1-12 12M54 40a24 24 0 0 1-24 24" stroke="#8E8E8E" stroke-width="2" fill="none"/>
+            <!-- dishes piled -->
+            <ellipse cx="270" cy="200" rx="34" ry="8" fill="#fff" stroke="#6B7B88" stroke-width="3"/>
+            <ellipse cx="275" cy="192" rx="30" ry="7" fill="#fff" stroke="#6B7B88" stroke-width="3"/>
+            <ellipse cx="268" cy="184" rx="26" ry="6" fill="#fff" stroke="#6B7B88" stroke-width="3"/>
+            <!-- clutter -->
+            <rect x="70" y="180" width="38" height="40" rx="4" fill="#C77B5B"/>
+            <rect x="115" y="196" width="50" height="24" rx="4" fill="#D9B44A" transform="rotate(-8 140 208)"/>
+            <rect x="420" y="186" width="30" height="34" rx="4" fill="#7A9CB0"/>
+            <circle cx="480" cy="210" r="12" fill="#C77B5B"/>
+            <!-- spills -->
+            <ellipse cx="380" cy="228" rx="40" ry="5" fill="#8C6A3F" opacity=".7"/>
+            <ellipse cx="140" cy="330" rx="50" ry="8" fill="#B8A88A" opacity=".6"/>
+            <ellipse cx="430" cy="345" rx="40" ry="6" fill="#B8A88A" opacity=".6"/>
+            <g fill="#8E8E8E" opacity=".6"><circle cx="90" cy="355" r="4"/><circle cx="300" cy="352" r="3"/><circle cx="500" cy="350" r="4"/></g>
+          </g>
+
+          <g class="layer" id="layer-after" style="opacity:0">
+            <!-- tidy items -->
+            <rect x="80" y="190" width="26" height="30" rx="4" fill="#0A615C"/>
+            <path d="M93 190v-10" stroke="#0A615C" stroke-width="4"/>
+            <path d="M440 220c0-26 12-36 22-36s22 10 22 36Z" fill="#7FB8A4"/>
+            <rect x="452" y="210" width="20" height="10" fill="#C77B5B"/>
+            <!-- shine on window and counter -->
+            <path d="M205 60l30-12M210 80l45-18M300 150l45-18" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+            <path d="M60 228h80M300 228h120" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+            <g fill="#F4B740">
+              <path d="M150 110l5 12 13 2-10 8 3 13-11-7-11 7 3-13-10-8 13-2Z"/>
+              <path d="M500 200l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1Z"/>
+              <path d="M330 290l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1Z"/>
+              <path d="M240 330l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="steps">
+  <div class="wrap">
+    <h2 class="rv">How it works</h2>
+    <p class="lead">Three simple steps. No apps, no accounts, no passwords.</p>
+    <ol class="rv">
+      <li><h3>Call us or fill in the short form</h3><p>Tell us a little about your home and what you need.</p></li>
+      <li><h3>We visit and give you a price</h3><p>A free visit. You get a clear price before any work begins.</p></li>
+      <li><h3>Relax while we clean</h3><p>Your cleaner arrives on time, every time. Pay after the clean.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="family">
+  <div class="wrap">
+    <div class="box rv">
+      <div>
+        <h2>Booking for a parent or loved one?</h2>
+        <p class="lead">Many families book us for a mother, father or grandparent who lives on their own.</p>
+      </div>
+      <div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m5 12 4.5 4.5L19 7"/></svg>We send you a short message after every visit</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m5 12 4.5 4.5L19 7"/></svg>You can pay for the visits, so your loved one never has to</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m5 12 4.5 4.5L19 7"/></svg>We let you know if we notice anything that needs attention</li>
+        </ul>
+        <a class="btn btn-call" href="#request" data-family>Book for a loved one</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews">
+  <div class="wrap">
+    <h2 class="rv">What our customers say</h2>
+    <div class="grid rv">
+      <div class="review"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>“Maria has cleaned for me for two years. She is always on time and always kind.”</p><b>Customer name</b><span>Neighborhood</span></div>
+      <div class="review"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>“I book them for my dad. I get a message after every visit, which gives me peace of mind.”</p><b>Customer name</b><span>Neighborhood</span></div>
+      <div class="review"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>“When I called, a real person answered. That alone made me choose them.”</p><b>Customer name</b><span>Neighborhood</span></div>
+    </div>
+    <p class="sample">Sample reviews for the concept. Your real customer reviews go here.</p>
+  </div>
+</section>
+
+<section class="planner" id="planner">
+  <div class="wrap">
+    <div class="rv">
+      <h2>Plan your visit</h2>
+      <p class="lead">Tap a few buttons and we will show you about how long a visit takes. No need to type anything.</p>
+    </div>
+    <div class="plan">
+      <div class="plan-q rv">
+        <fieldset>
+          <legend>How many bedrooms?</legend>
+          <div class="tiles four">
+            <input type="radio" name="bed" id="b1" value="1"><label for="b1">1</label>
+            <input type="radio" name="bed" id="b2" value="2" checked><label for="b2">2</label>
+            <input type="radio" name="bed" id="b3" value="3"><label for="b3">3</label>
+            <input type="radio" name="bed" id="b4" value="4"><label for="b4">4 or more</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>How many bathrooms?</legend>
+          <div class="tiles">
+            <input type="radio" name="bath" id="h1" value="1" checked><label for="h1">1</label>
+            <input type="radio" name="bath" id="h2" value="2"><label for="h2">2</label>
+            <input type="radio" name="bath" id="h3" value="3"><label for="h3">3 or more</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>What kind of clean?</legend>
+          <div class="tiles">
+            <input type="radio" name="kind" id="k1" value="regular" checked><label for="k1">Regular</label>
+            <input type="radio" name="kind" id="k2" value="deep"><label for="k2">Deep clean</label>
+            <input type="radio" name="kind" id="k3" value="moving"><label for="k3">Moving</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Any extra help?</legend>
+          <div class="checks">
+            <input type="checkbox" id="x1" value="laundry" data-h=".5"><label for="x1">Laundry</label>
+            <input type="checkbox" id="x2" value="bed sheets" data-h=".25"><label for="x2">Bed sheets</label>
+            <input type="checkbox" id="x3" value="fridge" data-h=".5"><label for="x3">Inside the fridge</label>
+            <input type="checkbox" id="x4" value="windows" data-h=".5"><label for="x4">Inside windows</label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="result rv" aria-live="polite">
+        <svg class="clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        <div class="lbl">Your visit takes about</div>
+        <div class="hrs" id="hrs">3 hours</div>
+        <div class="sub" id="crew">with one cleaner</div>
+        <div class="sum" id="sum"></div>
+        <a class="btn" href="#request" id="plan-go">Call me with a price</a>
+        <small>A guide only. Your free visit gives you an exact price.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="request" id="request">
+  <div class="wrap">
+    <div>
+      <h2>Ask us to call you</h2>
+      <p class="lead">Just your name and phone number. We will call you back the same day to talk about what you need.</p>
+      <div class="bigcall">
+        <p>Prefer to talk now? Call us:</p>
+        <a data-tel href="#"><span data-biz="phone"></span></a>
+        <p><span data-biz="hours"></span></p>
+      </div>
+    </div>
+    <div>
+      <form id="req" novalidate>
+        <div class="field" id="f-name">
+          <label for="name">Your name</label>
+          <input type="text" id="name" autocomplete="name">
+          <p class="err">Please type your name.</p>
+        </div>
+        <div class="field" id="f-phone">
+          <label for="phone">Your phone number</label>
+          <input type="tel" id="phone" autocomplete="tel" inputmode="tel">
+          <p class="err">Please type a phone number we can call.</p>
+        </div>
+        <fieldset class="field">
+          <legend>Who is the cleaning for?</legend>
+          <div class="tiles two">
+            <input type="radio" name="who" id="who1" value="me" checked><label for="who1">For me</label>
+            <input type="radio" name="who" id="who2" value="loved one"><label for="who2">For a loved one</label>
+          </div>
+        </fieldset>
+        <fieldset class="field">
+          <legend>When is best to call you?</legend>
+          <div class="tiles">
+            <input type="radio" name="when" id="w1" value="morning" checked><label for="w1">Morning</label>
+            <input type="radio" name="when" id="w2" value="afternoon"><label for="w2">Afternoon</label>
+            <input type="radio" name="when" id="w3" value="evening"><label for="w3">Evening</label>
+          </div>
+        </fieldset>
+        <p class="plannote" id="plannote"></p>
+        <button class="btn btn-call" type="submit">Please call me</button>
+        <p class="privacy">We only use your number to call you about cleaning. We never share it.</p>
+      </form>
+      <div class="thanks" id="thanks" role="status" tabindex="-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7 12 3.5 3.5L17 9"/></svg>
+        <h3 id="thanks-title">Thank you!</h3>
+        <p id="thanks-text"></p>
+        <p class="sample">Concept demo. On the live site this goes straight to your phone and inbox.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <h2 class="rv">Common questions</h2>
+    <details><summary>Do I need to be home during the clean?</summary><p>No. Many customers are home and enjoy a chat. Others leave a key with us. Whatever you are comfortable with.</p></details>
+    <details><summary>Do you bring your own supplies?</summary><p>Yes. We bring everything. If you prefer certain products, or have allergies, just tell us and we will use yours.</p></details>
+    <details><summary>Will it be the same person each time?</summary><p>Yes. You get the same cleaner each visit. If they are ever away, we call you first to tell you who is coming.</p></details>
+    <details><summary>How do I pay?</summary><p>After each clean, by cash, check or card. A family member can also pay for you.</p></details>
+    <details><summary>Can I cancel or skip a visit?</summary><p>Yes, any time. Just call us a day ahead. There are no contracts and no fees for cancelling.</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><h3 data-biz="name"></h3><p>Trusted home cleaning for <span data-biz="area"></span>.</p></div>
+    <div><h3>Call us</h3><a class="ph" data-tel href="#"><span data-biz="phone"></span></a><p><span data-biz="hours"></span></p></div>
+    <div><h3>Quick links</h3><p><a href="#services">Our services</a></p><p><a href="#planner">Plan your visit</a></p><p><a href="#request">Ask us to call you</a></p></div>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a class="btn btn-call" data-tel href="#">Call now</a>
+  <a class="btn btn-alt" href="#request">Call me back</a>
+</div>
+
+<div class="dock">
+  <div class="notes" id="notes" role="dialog" aria-label="Design notes">
+    <h4>Why it's built this way</h4>
+    <p class="sub">Concept by Peach Coders. These notes are for you, not your customers.</p>
+    <ol>
+      <li><b>Large, clear text.</b> The Atkinson Hyperlegible font was designed for readers with low vision. Body text starts at 20px.</li>
+      <li><b>Text size buttons</b> at the top let visitors make everything bigger with one tap, and the site remembers it.</li>
+      <li><b>One phone number, everywhere.</b> Older customers prefer to call. The number is in the header, hero, form and footer, and on phones a call button stays at the bottom of the screen.</li>
+      <li><b>The shortest possible form.</b> Name and phone only, plus two big tap buttons. No email, no account, no password.</li>
+      <li><b>Trust before services.</b> Insured, background-checked and the same cleaner every visit answer the first worry: "who is coming into my home?"</li>
+      <li><b>A section for adult children.</b> Sons and daughters often find and pay for the service. This speaks to them directly.</li>
+      <li><b>Calm motion only.</b> Sections fade in gently, the stars twinkle slowly and the broom sweeps once. No sliders, pop-ups or auto-playing video. Anyone whose device asks for less motion sees none.</li>
+      <li><b>Buttons you can feel.</b> Every button presses down when tapped, so visitors know it worked.</li>
+      <li><b>Plan your visit.</b> Visitors tap rooms and extras and see roughly how long a visit takes. It shows time, not prices, so it never promises a figure. Their choices carry into the call-back form.</li>
+      <li><b>Before and after with one tap.</b> Two big buttons instead of a drag slider, because dragging is hard for many older hands.</li>
+    </ol>
+  </div>
+  <button type="button" id="dockbtn" aria-expanded="false" aria-controls="notes"><i></i> Peach Coders · Design notes</button>
+</div>
+
+<script>
+// fill business details
+document.querySelectorAll('[data-biz]').forEach(el => el.textContent = BIZ[el.dataset.biz]);
+document.querySelectorAll('[data-tel]').forEach(a => a.href = 'tel:' + BIZ.tel);
+document.title = BIZ.name + ' ' + BIZ.tagline + ' — Website Concept by Peach Coders';
+
+// text size
+const sizes = ['t1','t2','t3'];
+function setSize(s){
+  document.documentElement.classList.remove('t2','t3');
+  if (s !== 't1') document.documentElement.classList.add(s);
+  document.querySelectorAll('[data-size]').forEach(b => b.setAttribute('aria-pressed', b.dataset.size === s));
+  try{localStorage.setItem('hc_size', s)}catch(e){}
+}
+document.querySelectorAll('[data-size]').forEach(b => b.addEventListener('click', () => setSize(b.dataset.size)));
+try{const s = localStorage.getItem('hc_size'); if (sizes.includes(s)) setSize(s)}catch(e){}
+
+// "book for a loved one" preselects the option
+document.querySelector('[data-family]').addEventListener('click', () => { document.getElementById('who2').checked = true; });
+
+// form (demo: sends nothing)
+document.getElementById('req').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('name'), phone = document.getElementById('phone');
+  const okName = name.value.trim().length > 1;
+  const okPhone = phone.value.replace(/\D/g,'').length >= 7;
+  document.getElementById('f-name').classList.toggle('bad', !okName);
+  document.getElementById('f-phone').classList.toggle('bad', !okPhone);
+  if (!okName) { name.focus(); return; }
+  if (!okPhone) { phone.focus(); return; }
+  const when = document.querySelector('input[name=when]:checked').value;
+  const who = document.querySelector('input[name=who]:checked').value;
+  const first = name.value.trim().split(/\s+/)[0];
+  document.getElementById('thanks-title').textContent = 'Thank you, ' + first + '!';
+  document.getElementById('thanks-text').textContent =
+    'We will call you at ' + phone.value.trim() + ' in the ' + when + '.' +
+    (who === 'loved one' ? ' We will talk about how we can help your loved one.' : '') +
+    (document.getElementById('plannote').style.display === 'block' ? ' We will have your visit plan ready.' : '');
+  e.target.style.display = 'none';
+  const t = document.getElementById('thanks'); t.style.display = 'block'; t.focus();
+});
+
+// calm reveal on scroll
+document.documentElement.classList.add('js');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!reduce && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+} else {
+  document.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
+}
+
+// before / after
+document.querySelectorAll('[data-ba]').forEach(b => b.addEventListener('click', () => {
+  const after = b.dataset.ba === 'after';
+  document.querySelectorAll('[data-ba]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  document.getElementById('layer-before').style.opacity = after ? 0 : 1;
+  document.getElementById('layer-after').style.opacity = after ? 1 : 0;
+  document.getElementById('ba-tag').textContent = after ? 'After' : 'Before';
+}));
+
+// visit planner (time only, never a price)
+let planText = '';
+function plan(){
+  const v = n => document.querySelector('input[name='+n+']:checked').value;
+  const bed = +v('bed'), bath = +v('bath'), kind = v('kind');
+  let h = 1 + bed * .5 + bath * .5;
+  if (kind === 'deep') h *= 1.6;
+  if (kind === 'moving') h *= 1.8;
+  const extras = [...document.querySelectorAll('.checks input:checked')];
+  extras.forEach(x => h += +x.dataset.h);
+  h = Math.max(1.5, Math.round(h * 2) / 2);
+  const two = h > 4;
+  const shown = two ? h / 2 : h;
+  const r = Math.round(shown * 2) / 2;
+  const hrsEl = document.getElementById('hrs');
+  hrsEl.textContent = (r % 1 ? Math.floor(r) + '½' : r) + (r === 1 ? ' hour' : ' hours');
+  document.getElementById('crew').textContent = two ? 'with two cleaners working together' : 'with one cleaner';
+  const kindName = {regular:'Regular clean', deep:'Deep clean', moving:'Moving clean'}[kind];
+  const parts = [kindName, (bed === 4 ? '4+' : bed) + ' bedroom' + (bed > 1 ? 's' : ''), (bath === 3 ? '3+' : bath) + ' bathroom' + (bath > 1 ? 's' : '')];
+  extras.forEach(x => parts.push(x.value));
+  planText = parts.join(', ');
+  document.getElementById('sum').textContent = planText;
+  if (!reduce) { hrsEl.classList.add('pop'); setTimeout(() => hrsEl.classList.remove('pop'), 250); }
+}
+document.querySelectorAll('.plan-q input').forEach(i => i.addEventListener('change', plan));
+plan();
+document.getElementById('plan-go').addEventListener('click', () => {
+  const n = document.getElementById('plannote');
+  n.textContent = 'Your plan: ' + planText + '. We will have it ready when we call.';
+  n.style.display = 'block';
+});
+
+// design notes
+const dockbtn = document.getElementById('dockbtn'), notes = document.getElementById('notes');
+dockbtn.addEventListener('click', () => {
+  const open = notes.classList.toggle('open');
+  dockbtn.setAttribute('aria-expanded', open);
+});
+</script>
+</body>
+</html>
