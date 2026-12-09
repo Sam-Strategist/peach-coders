@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Your website proposal · Peach Coders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#141210;--card:#1d1a17;--text:#f4ece4;--muted:rgba(244,236,228,.58);--line:rgba(244,236,228,.14);--peach:#ff9466;--peach-2:#ffc3a1;--ease:cubic-bezier(.2,.7,.1,1);
+  --display:"Bricolage Grotesque",Geist,sans-serif;--serif:"Instrument Serif",Georgia,serif;--sans:Geist,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.glow{position:fixed;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(255,148,102,.22),rgba(255,148,102,0) 62%);left:62%;top:40%;transform:translate(-50%,-50%);pointer-events:none;z-index:0;animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{left:70%;top:55%}}
+.shell{position:relative;z-index:1;min-height:100vh;max-width:1240px;margin:0 auto;padding:32px 40px;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:-.04em}
+.peach{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd2b8,#ff8a5b 70%);position:relative}
+.peach::after{content:"";position:absolute;width:11px;height:7px;background:#5cbf7a;border-radius:10px 0;top:-3px;right:1px;transform:rotate(-20deg)}
+.conf{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+.conf i{width:7px;height:7px;border-radius:50%;background:var(--peach)}
+.main{flex:1;display:grid;grid-template-columns:1.15fr 460px;gap:70px;align-items:center;padding:50px 0}
+.kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--peach);font-weight:600}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(46px,6.2vw,92px);line-height:.92;letter-spacing:-.06em;margin:20px 0 24px}
+h1 em{font-family:var(--serif);font-weight:400;color:var(--peach);letter-spacing:-.03em}
+.lede{font-size:18px;line-height:1.55;color:var(--muted);max-width:540px}
+.lede b{color:var(--text);font-weight:500}
+.inside{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:36px;max-width:600px}
+.inside li{border:1px solid var(--line);border-radius:16px;padding:16px 18px;font-size:14.5px;line-height:1.35;display:flex;gap:12px;align-items:flex-start;opacity:0;transform:translateY(14px);animation:in .8s var(--ease) forwards}
+.inside li:nth-child(1){animation-delay:.5s}.inside li:nth-child(2){animation-delay:.6s}.inside li:nth-child(3){animation-delay:.7s}.inside li:nth-child(4){animation-delay:.8s}
+.inside b{display:block;font-weight:600;margin-bottom:2px}
+.inside span{color:var(--muted)}
+.inside i{font-style:normal;width:30px;height:30px;border-radius:10px;background:rgba(255,148,102,.14);color:var(--peach);display:grid;place-items:center;flex-shrink:0;font-size:15px}
+@keyframes in{to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:34px;box-shadow:0 40px 100px rgba(0,0,0,.45);position:relative;overflow:hidden;opacity:0;transform:translateY(24px);animation:in 1s var(--ease) .25s forwards}
+.card::before{content:"";position:absolute;inset:-1px;border-radius:28px;padding:1px;background:linear-gradient(140deg,rgba(255,148,102,.7),transparent 40%,transparent 70%,rgba(255,148,102,.35));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.lock{width:52px;height:52px;border-radius:16px;background:var(--peach);color:#141210;display:grid;place-items:center;margin-bottom:22px}
+.card h2{font-family:var(--display);font-weight:700;font-size:30px;letter-spacing:-.045em;line-height:1}
+.card>p{color:var(--muted);font-size:15px;margin:10px 0 24px}
+form{display:grid;gap:12px}
+.field{position:relative}
+.field input{width:100%;height:60px;border-radius:16px;border:1px solid var(--line);background:rgba(244,236,228,.04);padding:22px 18px 6px;font-size:16px;outline:none;transition:border-color .3s,background .3s}
+.field label{position:absolute;left:18px;top:19px;font-size:15px;color:var(--muted);pointer-events:none;transition:transform .25s var(--ease),font-size .25s,top .25s}
+.field input:focus{border-color:var(--peach);background:rgba(244,236,228,.07)}
+.field input:focus+label,.field input:not(:placeholder-shown)+label{top:9px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--peach)}
+.field.err input{border-color:#ff6b6b}
+.go{height:62px;border:0;border-radius:999px;background:var(--peach);color:#141210;font-weight:600;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px;transition:transform .3s var(--ease),background .3s}
+.go:hover{background:var(--peach-2);transform:translateY(-2px)}
+.go .arr{transition:transform .3s var(--ease)}
+.go:hover .arr{transform:translateX(5px)}
+.go[disabled]{opacity:.7;cursor:progress}
+.spin{width:18px;height:18px;border-radius:50%;border:2px solid rgba(20,18,16,.3);border-top-color:#141210;animation:sp .8s linear infinite;display:none}
+.go.loading .spin{display:block}.go.loading .arr{display:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+.fine{font-size:12.5px;color:var(--muted);margin-top:16px;line-height:1.5}
+.err-msg{font-size:13px;color:#ff8f8f;min-height:18px}
+.back{display:none;margin-top:4px}
+.back.show{display:block}
+.back p{color:var(--muted);font-size:15px;margin:10px 0 20px}
+.hp{position:absolute;left:-9999px}
+.foot{display:flex;justify-content:space-between;gap:20px;font-size:13px;color:var(--muted);flex-wrap:wrap;padding-top:20px;border-top:1px solid var(--line)}
+.foot a{color:var(--text);text-decoration:none}
+.foot a:hover{color:var(--peach)}
+@media (max-width:980px){.main{grid-template-columns:1fr;gap:40px;padding:40px 0}.card{max-width:520px}}
+@media (max-width:560px){.shell{padding:22px 18px}.inside{grid-template-columns:1fr}.card{padding:26px 22px;border-radius:24px}.conf span{display:none}h1{font-size:44px}}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="glow" aria-hidden="true"></div>
+<div class="shell">
+  <header class="top">
+    <div class="logo"><span class="peach"></span>Peach Coders</div>
+    <div class="conf"><i></i><span>Private proposal ·</span> Prepared for Dennis · GameSold</div>
+  </header>
+
+  <main class="main">
+    <section>
+      <span class="kicker">Website proposal · December 2026</span>
+      <h1>Dennis, your marketplace is <em>ready to preview.</em></h1>
+      <p class="lede">A clickable concept of <b>GameSold with on-site checkout</b>, where the buyer pays the fee, like Vinted. Walk through it as a buyer, a seller and the owner, and see how every sale earns GameSold money.</p>
+      <ul class="inside">
+        <li><i>✦</i><div><b>Interactive homepage</b><span>Live, clickable, on desktop and phone</span></div></li>
+        <li><i>🛡</i><div><b>Buyer Protection</b><span>Payment held until the game arrives</span></div></li>
+        <li><i>$</i><div><b>Buyer pays the fee</b><span>Sellers list free and keep their full price</span></div></li>
+        <li><i>📈</i><div><b>Owner dashboard</b><span>Set your fee and see your revenue</span></div></li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="fh">
+      <div class="lock"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></div>
+      <div id="formWrap">
+        <h2 id="fh">Open your proposal</h2>
+        <p>Enter your details to view it. It takes 10 seconds.</p>
+        <form id="gate" novalidate>
+          <div class="field"><input id="name" name="name" placeholder=" " autocomplete="name" required><label for="name">Full name</label></div>
+          <div class="field"><input id="phone" name="phone" type="tel" placeholder=" " autocomplete="tel" required><label for="phone">Phone number</label></div>
+          <div class="field"><input id="email" name="email" type="email" placeholder=" " autocomplete="email" required><label for="email">Email</label></div>
+          <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="err-msg" id="err" role="alert"></div>
+          <button class="go" id="go" type="submit"><span class="spin"></span><span id="goTxt">Open the proposal</span><span class="arr">→</span></button>
+        </form>
+        <p class="fine">We only use these details to follow up about this proposal. No mailing lists.</p>
+      </div>
+      <div class="back" id="back">
+        <h2>Welcome back<span id="wbName"></span>.</h2>
+        <p>Your proposal is right where you left it.</p>
+        <button class="go" id="cont" type="button"><span>Continue to the proposal</span><span class="arr">→</span></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>© 2026 Peach Coders. Marketplace concept prepared for GameSold.</span>
+    <span>Questions? <a href="mailto:sam@peachcoders.com">sam@peachcoders.com</a></span>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const NOTIFY = 'https://formsubmit.co/ajax/sam@peachcoders.com';
+  const KEY = 'pc_gs_access', NEXT = 'home.html';
+  const $ = s => document.querySelector(s);
+
+  /* returning visitor */
+  try { const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (saved) { $('#formWrap').style.display = 'none'; $('#back').classList.add('show'); $('#wbName').textContent = saved.name ? ', ' + saved.name.split(' ')[0] : ''; }
+  } catch (e) {}
+  $('#cont').addEventListener('click', () => location.href = NEXT);
+
+  /* form */
+  const form = $('#gate'), err = $('#err');
+  const fields = { name: v => v.trim().length > 1, phone: v => v.replace(/\D/g,'').length >= 7, email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) };
+  const msgs = { name: 'Please add your name.', phone: 'Please add a phone number we can reach you on.', email: 'Please check your email address.' };
+  form.addEventListener('input', e => e.target.parentElement.classList.remove('err'));
+  form.addEventListener('submit', async e => {
+    e.preventDefault(); err.textContent = '';
+    for (const k of Object.keys(fields)) { const el = $('#' + k); if (!fields[k](el.value)) { el.parentElement.classList.add('err'); el.focus(); err.textContent = msgs[k]; return; } }
+    if (form._honey.value) return;
+    const data = { name: $('#name').value.trim(), phone: $('#phone').value.trim(), email: $('#email').value.trim() };
+    const go = $('#go'); go.disabled = true; go.classList.add('loading'); $('#goTxt').textContent = 'Opening your proposal…';
+    const payload = {
+      _subject: `Proposal opened: GameSold marketplace — ${data.name}`,
+      _template: 'table',
+      Name: data.name, Phone: data.phone, Email: data.email,
+      Proposal: 'GameSold marketplace concept (buyer-pays-fee checkout)',
+      'Opened at': new Date().toString(),
+      Page: location.href
+    };
+    try {
+      const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 7000);
+      await fetch(NOTIFY, { method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body: JSON.stringify(payload), signal: ctrl.signal });
+      clearTimeout(t);
+    } catch (e) { /* never block the client from the proposal */ }
+    try { localStorage.setItem(KEY, JSON.stringify({ name: data.name, at: Date.now() })); } catch (e) {}
+    location.href = NEXT;
+  });
+
+  /* drifting dot field */
+  const cv = $('#bg'), ctx = cv.getContext('2d'); let W, H, dots = [], mx = -1e4, my = -1e4;
+  const size = () => { const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W*d; cv.height = H*d; ctx.setTransform(d,0,0,d,0,0);
+    dots = Array.from({length: Math.round(W*H/9000)}, () => ({x: Math.random()*W, y: Math.random()*H, vx: (Math.random()-.5)*.25, vy: (Math.random()-.5)*.25, r: Math.random()*1.4+.4, p: Math.random() < .2})); };
+  size(); addEventListener('resize', size);
+  addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const loop = () => {
+    ctx.clearRect(0, 0, W, H);
+    for (const d of dots) {
+      d.x += d.vx; d.y += d.vy; if (d.x < 0) d.x = W; if (d.x > W) d.x = 0; if (d.y < 0) d.y = H; if (d.y > H) d.y = 0;
+      const dx = d.x - mx, dy = d.y - my, dist = Math.hypot(dx, dy);
+      if (dist < 140) { ctx.strokeStyle = `rgba(255,148,102,${(1 - dist/140)*.35})`; ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(mx, my); ctx.stroke(); }
+      ctx.fillStyle = d.p ? 'rgba(255,148,102,.8)' : 'rgba(244,236,228,.28)'; ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, 7); ctx.fill();
+    }
+    requestAnimationFrame(loop);
+  };
+  loop();
+})();
+</script>
+</body>
+</html>
