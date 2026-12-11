@@ -164,13 +164,13 @@ h3{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.03
 .seg button.on{background:var(--text);color:var(--bg)}
 .devbar a{font-size:13.5px;color:var(--muted);text-decoration:none}
 .devbar a:hover{color:var(--peach)}
-.browser{border-radius:18px;overflow:hidden;border:1px solid var(--line2);background:#0B0709;box-shadow:0 40px 100px rgba(0,0,0,.5);margin:0 auto}
+.browser{border-radius:18px;overflow:hidden;border:1px solid var(--line2);background:#0E0F12;box-shadow:0 40px 100px rgba(0,0,0,.5);margin:0 auto}
 .chrome{height:40px;background:#221d1a;display:flex;align-items:center;gap:7px;padding:0 14px;border-bottom:1px solid var(--line)}
 .chrome i{width:11px;height:11px;border-radius:50%}
 .chrome i:nth-child(1){background:#ff5f57}.chrome i:nth-child(2){background:#febc2e}.chrome i:nth-child(3){background:#28c840}
 .chrome .url{flex:1;margin-left:12px;height:26px;border-radius:8px;background:#141210;font-size:12px;color:var(--muted);display:flex;align-items:center;padding:0 12px}
 .screen{position:relative;height:640px;overflow:hidden}
-.screen iframe{border:0;transform-origin:0 0;position:absolute;left:0;top:0;background:#0B0709}
+.screen iframe{border:0;transform-origin:0 0;position:absolute;left:0;top:0;background:#0E0F12}
 .browser.phone{width:392px;max-width:100%;border-radius:44px;border:10px solid #2a2420}
 .browser.phone .chrome{display:none}
 .browser.phone .screen{height:740px}
@@ -691,7 +691,7 @@ guideUI();
 const TOUR = [
   ['Shop as a buyer','Every listing is marked Protected and shows the price with the fee. Try the platform chips and Games near me.',{reset:1,view:'browse'}],
   ['Open a listing','"Login To Contact" becomes Buy now, Make an offer and Message seller, with the fee explained.',{reset:1,view:'item',id:2}],
-  ['Buy two games together','Two games from one seller: shipping switches off and it becomes a protected local pickup.',{reset:1,view:'checkout',id:1,extra:[5]}],
+  ['Buy two games together','Tetris and Super Mario Bros. from one seller: shipping switches off and it becomes a protected local pickup.',{reset:1,view:'checkout',id:2,extra:[4]}],
   ['Check out one game','Flat-rate shipping in a padded mailer, or free local pickup. The seller keeps the full price.',{reset:1,view:'checkout',id:2}],
   ['Follow the order','Money is held until the buyer confirms. Click the red button to move the order along.',{view:'order',step:2}],
   ['Ship it as the seller','"You receive $25.00", and a prepaid label with a QR code. No postage to buy.',{view:'seller',label:1}],
