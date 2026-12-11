@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<script>try{if(!localStorage.getItem('pc_gs_access'))location.replace('./');}catch(e){}</script>
+<script>document.documentElement.classList.add('js');try{if(!localStorage.getItem('pc_gs_access'))location.replace('./');}catch(e){}</script>
 <title>GameSold Marketplace · Proposal by Peach Coders</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,8 +60,8 @@ h3{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.03
 .btn.g{background:transparent;border:1px solid var(--line2)}
 .btn.g:hover{border-color:var(--peach)}
 .note{font-size:12.5px;color:var(--faint);margin-top:14px}
-.rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-.rv.in{opacity:1;transform:none}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
 .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
 
 /* cover */
@@ -325,7 +325,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   #devSeg{display:none}.devbar{justify-content:flex-end}
   .browser.phone{width:100%;max-width:392px}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 @media print{
   body{background:#fff;color:#111}
   .top,.glow,.scrolly,.tctl,.devbar,.browser,.demotip,.kick button,.tabs,.cover .row,.cta .row{display:none!important}
@@ -645,8 +645,17 @@ const usd = (n, d=2) => (n<0?'-':'') + '$' + Math.abs(n).toLocaleString('en-US',
 const r2 = n => Math.round(n*100)/100;
 
 /* reveal + progress + nav */
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }), {threshold:.12});
-$$('.rv').forEach(el => io.observe(el));
+/* reveal: anything in or above the viewport is shown; checked on load, scroll, resize and a light timer */
+let pend = $$('.rv');
+function reveal(){
+  const lim = innerHeight * .94;
+  pend = pend.filter(el => { if (el.getBoundingClientRect().top < lim){ el.classList.add('in'); return false; } return true; });
+}
+let rq = 0;
+const onScroll = () => { if (!rq) rq = requestAnimationFrame(() => { rq = 0; reveal(); }); };
+addEventListener('scroll', onScroll, {passive:true}); addEventListener('resize', onScroll);
+reveal(); addEventListener('load', reveal); setTimeout(reveal, 300);
+setInterval(() => { if (pend.length) reveal(); }, 700);
 const navLinks = $$('#tnav a');
 const secIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ const id=e.target.id; navLinks.forEach(a=>a.classList.toggle('on', a.getAttribute('href')==='#'+id)); } }), {rootMargin:'-45% 0px -50% 0px'});
 $$('section[id]').forEach(s => secIO.observe(s));
