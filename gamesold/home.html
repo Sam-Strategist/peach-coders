@@ -223,6 +223,30 @@ input[type=range]{width:100%;accent-color:var(--red2);height:6px}
 .toast{position:fixed;left:50%;top:90px;transform:translate(-50%,-20px);opacity:0;background:var(--text);color:var(--bg);padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:70;transition:all .35s var(--ease);pointer-events:none;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
+/* bundle + label */
+.more{padding:18px 20px;margin-top:16px}
+.more .mrow{display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px;border-radius:12px;background:var(--panel2);border:1px solid var(--line)}
+.more .mrow .mini{width:44px;border-radius:8px;overflow:hidden;flex:none}
+.more .mrow .mini .cover{padding:4px}.more .mrow .mini .ct,.more .mrow .mini .glyph{display:none}.more .mrow .mini .band{height:8px;font-size:0}
+.more .mrow b{font-size:14px;display:block}.more .mrow span{font-size:12.5px;color:var(--muted)}
+.more .add{margin-left:auto;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:transparent;font-size:13px;font-weight:600;white-space:nowrap}
+.more .add.on{background:var(--gold);color:#1a1208;border-color:var(--gold)}
+.opt[disabled]{opacity:.45;cursor:not-allowed}
+.rule{margin-top:12px;padding:12px 14px;border-radius:12px;background:rgba(245,192,74,.08);border:1px solid rgba(245,192,74,.3);font-size:13px;color:var(--gold);line-height:1.5}
+.sumitem+.sumitem{margin-top:-4px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);z-index:65;display:none;place-items:center;padding:20px}
+.modal.on{display:grid;animation:fade .3s var(--ease)}
+.lbl{background:#fff;color:#111;width:min(400px,100%);border-radius:10px;padding:18px;font-family:ui-monospace,Menlo,monospace;font-size:12px;line-height:1.45;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lbl .hd{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #111;padding-bottom:10px;margin-bottom:10px}
+.lbl .hd b{font-size:26px;font-family:Poppins,sans-serif;font-weight:800}
+.lbl .big{font-size:15px;font-weight:700}
+.lbl .bc{height:64px;margin:12px 0 4px;background:repeating-linear-gradient(90deg,#111 0 2px,#fff 2px 4px,#111 4px 5px,#fff 5px 8px,#111 8px 11px,#fff 11px 12px)}
+.lbl .grid2{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}
+.lbl .qr{width:74px;height:74px;background:conic-gradient(#111 25%,#fff 0 50%,#111 0 75%,#fff 0) 0 0/18px 18px;outline:6px solid #fff;border:3px solid #111}
+.lblwrap{display:grid;gap:14px;justify-items:center}
+.lblwrap .how{background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:16px 18px;font-size:13.5px;line-height:1.6;width:min(400px,100%)}
+body.embed{padding-bottom:0}
+body.embed .cbar,body.embed .notes{display:none!important}
 @media (max-width:1000px){
   .grid{grid-template-columns:repeat(3,1fr)}
   .hero,.listing,.checkout,.cols{grid-template-columns:1fr}
@@ -316,6 +340,16 @@ input[type=range]{width:100%;accent-color:var(--red2);height:6px}
 
 <div class="paying" id="paying"><div class="box"><div class="spin"></div><b>Processing payment…</b><p class="muted" style="font-size:13px;margin-top:6px">Demo only. No card is charged.</p></div></div>
 <div class="toast" id="toast"></div>
+<div class="modal" id="labelm" role="dialog" aria-label="Prepaid shipping label"><div class="lblwrap">
+  <div class="lbl">
+    <div class="hd"><b>G</b><div style="text-align:right"><div class="big">GROUND · PREPAID</div>Postage paid by buyer via GameSold</div></div>
+    <div>FROM: <span id="lfrom"></span><br>Austin, TX</div>
+    <div style="margin-top:10px">SHIP TO:<div class="big">DENNIS<br>1200 CONGRESS AVE<br>AUSTIN TX 78701</div></div>
+    <div class="bc"></div>
+    <div class="grid2"><div>TRACKING #<br><b>9400 1118 2233 0921</b><br>Padded flat mailer · under 1 lb</div><div class="qr"></div></div>
+  </div>
+  <div class="how"><b>Seller's next steps</b><br>1. Put the game in a padded flat mailer.<br>2. Print this label, or show the QR code at the post office counter.<br>3. Drop it off. Tracking updates the order by itself.<br><button class="btn btn-ghost" style="height:42px;margin-top:12px;font-size:14px" id="labelx">Close</button></div>
+</div></div>
 
 <div class="notes" id="notes" role="dialog" aria-label="Design notes">
   <h4>Why it's built this way</h4>
@@ -326,6 +360,7 @@ input[type=range]{width:100%;accent-color:var(--red2);height:6px}
     <li><b>Messages stay on GameSold.</b> "Login To Contact" becomes "Buy now" and "Make an offer", so sales can't slip off-site and skip the fee.</li>
     <li><b>One clean platform list.</b> "Game Boy Advance" appears once, not three ways, so buyers see every listing.</li>
     <li><b>Your community features stay.</b> Discussions, Games Near Me and Prized Games sit right on the shop page and inside each listing.</li>
+    <li><b>Shipping the Vinted way.</b> The buyer pays a flat rate at checkout, GameSold buys the label, and the seller drops off a padded mailer. Orders of 2+ games are local pickup.</li>
     <li><b>Local pickup still protected.</b> Buyers pay in the app and confirm with a code at the meetup, so Games Near Me earns a fee too.</li>
     <li><b>You control the fee.</b> The Owner view lets you set the fixed amount and percentage and see the effect on revenue instantly.</li>
   </ol>
@@ -360,7 +395,9 @@ const GAMES = [
 const PLATS = ["All platforms","PS5","PS4","Nintendo Switch","Xbox Series X","Game Boy Advance"];
 const SHIP = 5.50;
 let FEE = {fixed:.70, pct:5};
-let state = {plat:"All platforms", quick:null, q:"", id:2, delivery:"ship", pay:"card", step:1};
+let state = {plat:"All platforms", quick:null, q:"", id:2, delivery:"ship", pay:"card", step:1, extra:[]};
+const items = () => [byId(state.id), ...state.extra.map(byId)];
+const subtotal = () => items().reduce((a,g)=>a+g.price,0);
 
 const $ = s => document.querySelector(s);
 const money = n => "$" + n.toFixed(2);
@@ -428,8 +465,9 @@ function renderItem(){
           <div><b>@${g.seller}</b><span class="stars">★★★★★</span> <span>48 sales · ships in 1–2 days</span></div>
           <button class="hbtn msg" data-toast="Seller profiles show ratings from real completed sales.">View</button>
         </div>
+        ${moreFrom(g)}
         <div class="card details">
-          <div><span>Delivery</span>Shipping ${money(SHIP)} or free local pickup</div>
+          <div><span>Delivery</span>Flat ${money(SHIP)} shipping in a padded mailer, or free local pickup</div>
           <div><span>Location</span>${g.city}</div>
           <div><span>Condition</span>${g.cond}</div>
           <div><span>Genre</span>${g.g}</div>
@@ -443,13 +481,24 @@ function renderItem(){
     </div>`;
 }
 
+function moreFrom(g){
+  const others = GAMES.filter(x => x.seller===g.seller && x.id!==g.id);
+  if (!others.length) return '';
+  return `<div class="card more"><b>More from @${g.seller}</b> <span class="muted" style="font-size:13px">· buy together, pick up together</span>
+    ${others.map(o=>`<div class="mrow"><div class="mini">${cover(o)}</div><div><b>${o.t}</b><span>${o.p} · ${money(o.price)}</span></div><button class="add ${state.extra.includes(o.id)?'on':''}" data-add="${o.id}">${state.extra.includes(o.id)?'✓ Added':'+ Add to order'}</button></div>`).join('')}
+    ${state.extra.length?`<div class="rule">Buying ${state.extra.length+1} games from one seller? That's a local pickup order. Shipping is for single games in a padded mailer.</div>`:''}
+  </div>`;
+}
+
 /* ---------- checkout ---------- */
-function totals(g){
-  const f = fee(g.price), s = state.delivery==="ship" ? SHIP : 0;
-  return {f, s, total: g.price + f + s};
+function totals(){
+  const sub = subtotal(), f = fee(sub), s = state.delivery==="ship" ? SHIP : 0;
+  return {sub, f, s, total: sub + f + s};
 }
 function renderCheckout(){
-  const g = byId(state.id), T = totals(g);
+  const g = byId(state.id), multi = state.extra.length>0;
+  if (multi) state.delivery = 'pickup';
+  const T = totals();
   $('#checkout').innerHTML = `
     <button class="back" data-go="item" data-id="${g.id}">← Back to listing</button>
     <div class="checkout">
@@ -458,10 +507,11 @@ function renderCheckout(){
         <div class="card cstep">
           <h3><i>1</i>Delivery</h3>
           <div class="opts">
-            <button class="opt ${state.delivery==='ship'?'on':''}" data-del="ship"><span class="pr">${money(SHIP)}</span><b>Ship to me</b><span>Tracked, arrives in 2–4 days</span></button>
+            <button class="opt ${state.delivery==='ship'?'on':''}" data-del="ship" ${multi?'disabled':''}><span class="pr">${money(SHIP)}</span><b>Ship to me</b><span>${multi?'Single games only':'Padded mailer, tracked, 2–5 days'}</span></button>
             <button class="opt ${state.delivery==='pickup'?'on':''}" data-del="pickup"><span class="pr">Free</span><b>Local pickup</b><span>Meet in ${g.city.split(',')[0]} · ${g.mi} mi away</span></button>
           </div>
-          <div class="addr">${state.delivery==='ship' ? '📦 Dennis · 1200 Congress Ave, Austin, TX 78701 · <u>Change</u>' : '🤝 Pay now. At the meetup, check the game, then share your 4-digit code with the seller. They get paid only after you do.'}</div>
+          ${multi?'<div class="rule">Shipping is for single games. Your '+(state.extra.length+1)+' games from @'+g.seller+' are a local pickup order.</div>':''}
+          <div class="addr">${state.delivery==='ship' ? '📦 Dennis · 1200 Congress Ave, Austin, TX 78701 · <u>Change</u><br><span style="font-size:12.5px">Ships within the US. Flat rate, prepaid label, the seller just drops it off.</span>' : '🤝 Pay now. At the meetup, check the game, then share your 4-digit code with the seller. They get paid only after you do.'}</div>
         </div>
         <div class="card cstep">
           <h3><i>2</i>Payment</h3>
@@ -472,26 +522,26 @@ function renderCheckout(){
         </div>
       </div>
       <div class="card summary">
-        <div class="sumitem"><div class="mini">${cover(g)}</div><div><b>${g.t}</b><div class="muted" style="font-size:13px">${g.p} · ${g.cond}<br>Sold by @${g.seller}</div></div></div>
-        <div class="line"><span>Item</span><span>${money(g.price)}</span></div>
+        ${items().map(x=>`<div class="sumitem"><div class="mini">${cover(x)}</div><div><b>${x.t}</b><div class="muted" style="font-size:13px">${x.p} · ${x.cond} · ${money(x.price)}<br>Sold by @${x.seller}</div></div></div>`).join('')}
+        <div class="line"><span>${multi?items().length+' games':'Item'}</span><span>${money(T.sub)}</span></div>
         <div class="line"><span>${state.delivery==='ship'?'Shipping':'Local pickup'}</span><span>${T.s?money(T.s):'Free'}</span></div>
-        <div class="line fee"><span>Buyer Protection fee <button class="tip" data-tip="${money(FEE.fixed)} + ${FEE.pct}% of the item price. Your money is held until you confirm the game arrived as described. Example fee: GameSold sets the final amount.">?</button></span><span>${money(T.f)}</span></div>
+        <div class="line fee"><span>Buyer Protection fee <button class="tip" data-tip="${money(FEE.fixed)} + ${FEE.pct}% of the item price, charged once per order. Your money is held until you confirm the game arrived as described. Example fee: GameSold sets the final amount.">?</button></span><span>${money(T.f)}</span></div>
         <div class="line total"><span>Total</span><span>${money(T.total)}</span></div>
         <button class="btn btn-red" id="paybtn">Pay ${money(T.total)}</button>
-        <div class="secure"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Secure payment. The seller receives the full ${money(g.price)}.</div>
+        <div class="secure"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Secure payment. The seller receives the full ${money(T.sub)}.</div>
       </div>
     </div>`;
 }
 
 /* ---------- order ---------- */
 function renderOrder(){
-  const g = byId(state.id), T = totals(g), pick = state.delivery==='pickup';
+  const g = byId(state.id), T = totals(), pick = state.delivery==='pickup', name = items().length>1 ? items().length+' games from @'+g.seller : g.t;
   const steps = [
     ["Payment received", "Your "+money(T.total)+" is held safely by GameSold."],
-    [pick?"Meetup arranged":"Seller shipped", pick?"Meet @"+g.seller+" at a public spot in "+g.city.split(',')[0]+".":"@"+g.seller+" shipped with tracking 1Z 84A 0921."],
+    [pick?"Meetup arranged":"Seller shipped", pick?"Meet @"+g.seller+" at a public spot in "+g.city.split(',')[0]+".":"Prepaid label scanned at drop-off. Tracking 9400 1118 2233 0921."],
     [pick?"You checked the game":"Delivered", pick?"Looks good? Share your code 4821 with the seller.":"Arrived at your door. You have 2 days to check it."],
     ["You confirmed", "Everything as described. Order complete."],
-    ["Seller paid", "@"+g.seller+" receives the full "+money(g.price)+". GameSold keeps the "+money(T.f)+" fee."]
+    ["Seller paid", "@"+g.seller+" receives the full "+money(T.sub)+". GameSold keeps the "+money(T.f)+" fee."]
   ];
   const s = state.step, done = s>=5;
   $('#order').innerHTML = `
@@ -499,7 +549,7 @@ function renderOrder(){
       <div class="ohead">
         <div class="ok"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#2FD07B" stroke-width="2.6"><path d="m5 12 4.5 4.5L19 7"/></svg></div>
         <h2>${done?'Order complete':'Order placed'}</h2>
-        <p class="muted">${g.t} · Order #GS-20481</p>
+        <p class="muted">${name} · Order #GS-20481</p>
       </div>
       <div class="card held">
         <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#F5C04A" stroke-width="2"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5Z"/></svg>
@@ -531,7 +581,7 @@ function renderSeller(){
     <div class="card sale">
       <div class="mini">${cover(g)}</div>
       <div><b>You sold ${g.t}!</b><div class="muted" style="font-size:14px">Buyer paid. Ship by Friday and the money is yours once they confirm.</div></div>
-      <div class="get"><span class="muted" style="font-size:13px">You receive</span><b>${money(g.price)}</b><button class="btn btn-gold" style="height:42px;margin-top:8px;font-size:14px" data-toast="Prepaid label created. Print it at home or show the QR code at the post office.">Print shipping label</button></div>
+      <div class="get"><span class="muted" style="font-size:13px">You receive</span><b>${money(g.price)}</b><button class="btn btn-gold" style="height:42px;margin-top:8px;font-size:14px" id="labelbtn">Get shipping label</button></div>
     </div>
     <div class="cols">
       <div class="card panel">
@@ -596,8 +646,9 @@ function renderOwner(){
 /* ---------- router ---------- */
 const VIEWS = {browse:()=>{renderPlats();renderGrid()}, item:renderItem, checkout:renderCheckout, order:renderOrder, seller:renderSeller, owner:renderOwner};
 function go(v, id){
-  if (id) state.id = +id;
+  if (id && +id!==state.id){ state.id = +id; state.extra = []; state.delivery = 'ship'; }
   if (v==='checkout') state.step = 1;
+  $('#labelm').classList.remove('on');
   document.querySelectorAll('.view').forEach(x => x.classList.remove('on'));
   $('#v-'+v).classList.add('on');
   VIEWS[v]();
@@ -606,9 +657,12 @@ function go(v, id){
 }
 
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-go],[data-plat],[data-quick],[data-del],[data-pay],[data-toast],#paybtn,#next,#restart,#notesbtn');
+  const t = e.target.closest('[data-go],[data-plat],[data-quick],[data-del],[data-pay],[data-toast],[data-add],#paybtn,#next,#restart,#notesbtn,#labelbtn,#labelx');
   if (!t) return;
   if (t.dataset.go){ e.preventDefault(); go(t.dataset.go, t.dataset.id); return; }
+  if (t.dataset.add){ const id=+t.dataset.add; state.extra = state.extra.includes(id) ? state.extra.filter(x=>x!==id) : [...state.extra,id]; if(!state.extra.length) state.delivery='ship'; renderItem(); return; }
+  if (t.id==='labelbtn'){ $('#lfrom').textContent='@'+byId(state.id).seller.toUpperCase(); $('#labelm').classList.add('on'); return; }
+  if (t.id==='labelx'){ $('#labelm').classList.remove('on'); return; }
   if (t.dataset.plat){ state.plat = t.dataset.plat; renderPlats(); renderGrid(); return; }
   if (t.dataset.quick){ state.quick = state.quick===t.dataset.quick ? null : t.dataset.quick;
     document.querySelectorAll('[data-quick]').forEach(b => b.style.outline = b.dataset.quick===state.quick ? '2px solid var(--gold)' : '');
@@ -623,7 +677,18 @@ document.addEventListener('click', e => {
 });
 $('#q').addEventListener('input', e => { state.q = e.target.value.trim().toLowerCase(); if (!$('#v-browse').classList.contains('on')) go('browse'); renderGrid(); });
 
-go('browse');
+const QS = new URLSearchParams(location.search);
+if (QS.get('embed')) document.body.classList.add('embed');
+window.addEventListener('message', e => {
+  if (e.origin !== location.origin || !e.data || !e.data.gs) return;
+  const m = e.data.gs;
+  if (m.reset) { state.extra = []; state.delivery = 'ship'; state.quick = null; $('#labelm').classList.remove('on'); }
+  if (m.extra) { state.id = m.id||state.id; state.extra = m.extra; state.delivery = 'pickup'; }
+  if (m.view) go(m.view, m.extra ? null : m.id);
+  if (m.step) { state.step = m.step; renderOrder(); }
+  if (m.label) setTimeout(()=>$('#labelbtn')&&$('#labelbtn').click(), 300);
+});
+go(QS.get('view') || 'browse');
 </script>
 </body>
 </html>
