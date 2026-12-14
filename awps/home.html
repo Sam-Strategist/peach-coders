@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>American Women's Pro Sports · Home page concept</title>
+<meta name="description" content="American Women's Pro Sports is a 501(c)3 non-profit building a 12-team women's professional softball league across 11 Western states, owned by its fans.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Piazzolla:ital,opsz,wght@0,8..30,500..900;1,8..30,500..800&family=Rubik:wght@300..700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#041e42;--navy-2:#0b2d5c;--red:#b3173f;--red-d:#8f0f30;--cream:#fcfbf0;--sand:#eeeddd;--steel:#a9b8c8;--ball:#dbe64c;--ink:#0d1b30;--mute:#4c5a6e;--line:rgba(4,30,66,.16);
+--disp:Piazzolla,Georgia,serif;--body:Rubik,"Helvetica Neue",Arial,sans-serif;--plate:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%);--pad:clamp(18px,4.6vw,72px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:92px;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.6 var(--body);color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;padding-bottom:58px}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ball);outline-offset:3px;box-shadow:0 0 0 3px var(--navy)}
+h1,h2,h3{font-family:var(--disp);font-weight:800;line-height:1.02;letter-spacing:-.015em;word-spacing:.09em;text-wrap:balance;color:var(--navy)}
+h2{font-size:clamp(34px,4.7vw,62px)}
+h3{font-size:clamp(22px,2vw,28px);letter-spacing:-.012em;line-height:1.12}
+.wrap{max-width:1320px;margin:0 auto;padding-inline:var(--pad)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:10px 16px;z-index:99}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:14px 26px;border:2px solid transparent;border-radius:4px;font-weight:600;text-decoration:none;cursor:pointer;line-height:1.2;transition:background .2s,color .2s,border-color .2s}
+.btn.red{background:var(--red);color:#fff}.btn.red:hover{background:var(--red-d)}
+.btn.navy{background:var(--navy);color:#fff}.btn.navy:hover{background:var(--navy-2)}
+.btn.ghost{border-color:currentColor;background:none}.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.btn.ghost.dk:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* header */
+header{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff}
+.bar{display:flex;align-items:center;gap:clamp(14px,2vw,30px);height:80px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.brand img{width:60px;height:58px;object-fit:contain}
+.brand b{font:800 18px/1.05 var(--disp);letter-spacing:-.01em;white-space:nowrap}
+nav{display:flex;gap:clamp(12px,1.5vw,24px)}
+nav a{font-size:15px;text-decoration:none;white-space:nowrap;padding:8px 0;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--ball)}
+.bar .btn{min-height:46px;padding:10px 18px;font-size:15px;white-space:nowrap}
+.burger{display:none;background:none;border:0;width:46px;height:46px;cursor:pointer}
+.burger i{display:block;height:2px;background:#fff;margin:6px 10px}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;background:url("https://awps.pro/wp-content/uploads/2023/12/awps-background-1024x818.png") center/cover;opacity:.16;mix-blend-mode:luminosity;z-index:-1;-webkit-mask:linear-gradient(90deg,#000,transparent 72%);mask:linear-gradient(90deg,#000,transparent 72%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(28px,5vw,84px);align-items:center;padding-block:clamp(36px,4.4vw,64px) clamp(48px,5vw,76px)}
+.hero h1{color:#fff;font-size:clamp(44px,6.5vw,94px);line-height:.94;font-weight:900;letter-spacing:-.025em;word-spacing:.1em}
+.hero .lede{font-size:clamp(18px,1.5vw,21px);line-height:1.5;margin:24px 0 32px;max-width:34em;color:#dfe6ef}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero small{display:block;margin-top:18px;font-size:15px;color:#b9c6d6}
+.plate{position:relative;max-width:470px;width:100%;margin-inline:auto;aspect-ratio:1/1.12}
+.plate>span{position:absolute;inset:0;clip-path:var(--plate)}
+.plate .o{background:var(--red)}.plate .w{inset:11px;background:#fff}.plate .p{inset:20px;background:var(--navy-2)}
+.plate img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.facts{background:var(--red);color:#fff}
+.facts dl{display:grid;grid-template-columns:repeat(4,1fr)}
+.facts dl div{padding:22px 20px 20px;border-left:1px solid rgba(255,255,255,.28)}
+.facts dl div:first-child{border:0;padding-left:0}
+.facts dt{font:800 clamp(28px,3vw,42px)/1 var(--disp);letter-spacing:-.01em;word-spacing:.08em}
+.facts dd{font-size:15.5px;margin-top:5px;line-height:1.35}
+
+section{padding-block:clamp(60px,7.4vw,112px);position:relative}
+.sub{font-size:clamp(17px,1.35vw,19px);max-width:40em;margin-top:16px;color:var(--mute)}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,100px)}
+.q{border-top:6px solid var(--red);padding-top:24px;align-self:start;position:sticky;top:112px}
+.q blockquote{font:italic 700 clamp(34px,4.1vw,58px)/1.04 var(--disp);letter-spacing:-.015em;word-spacing:.08em;color:var(--navy)}
+.q p{margin-top:20px;color:var(--mute);max-width:28em}
+.goals article+article{margin-top:34px;padding-top:34px;border-top:1px solid var(--line)}
+.goals p{margin-top:10px;max-width:38em}
+
+/* own */
+.own{background:var(--steel)}
+.own .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end}
+.own .sub{color:#22344d;margin:0}
+.pick{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:0;margin-top:40px;background:var(--cream);border-radius:6px;overflow:hidden}
+.mapbox{padding:clamp(18px,2.4vw,34px);display:flex;flex-direction:column;gap:16px}
+.mapbox svg{width:100%;max-height:560px}
+.st{fill:#d5dbe0;stroke:var(--cream);stroke-width:2.5;cursor:pointer;transition:fill .2s}
+.st:hover{fill:#93a6bb}.st.on{fill:var(--red)}
+.lab{font:600 15px var(--body);fill:var(--navy);text-anchor:middle;pointer-events:none}.lab.on{fill:#fff}
+.order{background:var(--navy);color:#fff;padding:clamp(22px,2.8vw,42px);display:flex;flex-direction:column;gap:22px}
+.order h3{color:#fff;font-size:clamp(28px,2.7vw,38px)}
+.order label,.order .l{font-size:15px;color:#c3cfdd;display:block;margin-bottom:8px}
+.order select{width:100%;height:54px;border-radius:4px;border:1px solid rgba(255,255,255,.35);background:var(--navy-2);color:#fff;padding:0 14px}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid rgba(255,255,255,.35);border-radius:4px;overflow:hidden}
+.seg button{border:0;background:none;color:#fff;min-height:62px;cursor:pointer;line-height:1.25;padding:8px}
+.seg button b{display:block;font-weight:600}.seg button span{font-size:14.5px;opacity:.85}
+.seg button[aria-pressed=true]{background:#fff;color:var(--navy)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.step{display:flex;align-items:center;border:1px solid rgba(255,255,255,.35);border-radius:4px}
+.step button{width:50px;height:50px;background:none;border:0;color:#fff;font-size:22px;cursor:pointer}.step button:disabled{opacity:.3;cursor:default}
+.step output{min-width:42px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.chk{display:flex;flex-wrap:wrap;gap:8px 24px}.chk label{display:flex;gap:10px;align-items:center;margin:0;color:#fff;cursor:pointer;min-height:32px}.chk input{width:20px;height:20px;accent-color:var(--red)}
+.tot{border-top:1px solid rgba(255,255,255,.28);padding-top:20px;margin-top:auto}
+.tot strong{font:800 clamp(38px,3.6vw,52px)/1 var(--disp);letter-spacing:-.03em;font-variant-numeric:lining-nums tabular-nums}
+.tot p{font-size:15px;color:#c3cfdd}
+.order .btn{width:100%}
+.packs{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px;margin-top:20px;align-items:stretch}
+.pack{background:var(--cream);border-radius:6px;padding:clamp(22px,2.7vw,40px)}
+.pack.f{background:#fff;border-top:8px solid var(--red)}
+.pack.s{border-top:8px solid var(--navy)}
+.pack .pr{font:800 46px/1 var(--disp);letter-spacing:-.03em;color:var(--navy);margin:12px 0 8px;font-variant-numeric:lining-nums}
+.pack .pr small{font:400 15.5px var(--body);letter-spacing:0;color:var(--mute);margin-left:6px}
+.pack ul{list-style:none;margin:20px 0 0}
+.pack.f ul{columns:2;column-gap:32px}
+.pack li{padding:8px 0 8px 28px;position:relative;break-inside:avoid;line-height:1.4;font-size:16.5px}
+.pack li::before{content:"";position:absolute;left:0;top:12px;width:14px;height:15px;background:var(--red);clip-path:var(--plate)}
+.fine{margin-top:22px;font-size:15px;color:#22344d;max-width:72em}
+.fine p+p{margin-top:6px}
+
+/* season */
+.cal{margin-top:40px;overflow-x:auto;padding-bottom:6px}
+.cal .in{min-width:760px}
+.mon{display:grid;grid-template-columns:repeat(12,1fr);font-size:15px;color:var(--mute)}
+.mon span{padding:0 0 10px 8px;border-left:1px solid var(--line)}
+.track{position:relative;height:86px;background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/calc(100%/12) 100%,var(--sand);border-radius:4px}
+.track b{position:absolute;top:12px;bottom:12px;border-radius:3px;display:flex;align-items:center;padding:0 12px;font-weight:600;font-size:15px;color:#fff;line-height:1.15;overflow:hidden}
+.track .od{position:absolute;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:var(--ball);border:3px solid var(--navy)}
+.keys{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:26px;list-style:none}
+.keys li{font-size:15.5px;line-height:1.4;color:var(--mute)}.keys b{display:block;color:var(--navy);font-weight:600}
+.keys i{display:block;width:26px;height:8px;border-radius:2px;margin-bottom:10px}
+
+/* plate */
+.lic{background:var(--navy);color:#fff}
+.lic h2{color:#fff}.lic .sub{color:#ccd7e4}
+.lic .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:center}
+.tag{background:linear-gradient(#fff,#e9edf2);border-radius:16px;color:var(--navy);text-align:center;padding:20px 22px 18px;aspect-ratio:2/1;display:flex;flex-direction:column;justify-content:space-between;border:3px solid #fff;box-shadow:inset 0 0 0 3px var(--navy),0 24px 50px rgba(0,0,0,.35);position:relative;max-width:540px;width:100%;margin-inline:auto}
+.tag .s{font:800 clamp(20px,2.4vw,32px)/1 var(--disp);color:var(--red)}
+.tag .n{display:flex;align-items:center;justify-content:center;gap:4%;font:700 clamp(48px,7.4vw,104px)/.9 var(--body);letter-spacing:.02em}
+.tag .n img{width:24%}
+.tag .b{font-size:clamp(12.5px,1.15vw,16px);font-weight:500}
+.tag::before,.tag::after{content:"";position:absolute;top:14px;width:26px;height:11px;border-radius:9px;background:var(--navy)}
+.tag::before{left:16%}.tag::after{right:16%}
+
+/* leaders */
+.lead{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:40px}
+.p{display:flex;flex-direction:column}
+.p .im{aspect-ratio:4/4.7;background:var(--navy);border-radius:4px;overflow:hidden}
+.p .im img{width:100%;height:100%;object-fit:cover}
+.p.v .im{display:grid;place-items:center;background:var(--sand)}.p.v .im img{width:62%;height:auto;object-fit:contain}
+.p h3{margin-top:18px}.p span{color:var(--red);font-weight:500;margin:4px 0 14px}
+.p .btn{align-self:flex-start;min-height:46px;padding:10px 20px;font-size:15.5px;margin-top:auto}
+
+/* mascot */
+.masc{padding:0;background:var(--sand)}
+.masc .g{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+.masc img{width:100%;height:100%;object-fit:cover;max-height:640px;object-position:50% 20%}
+.masc .t{padding:clamp(40px,6vw,96px) var(--pad);align-self:center}
+.masc p{margin:18px 0 28px;max-width:34em}
+
+/* jobs */
+.jobs table{width:100%;border-collapse:collapse;margin-top:36px}
+.jobs th,.jobs td{text-align:left;padding:22px 18px 22px 0;border-top:1px solid var(--line);vertical-align:top}
+.jobs tr:last-child>*{border-bottom:1px solid var(--line)}
+.jobs th{font:800 clamp(22px,2vw,28px)/1.1 var(--disp);color:var(--navy);width:22%}
+.jobs td:last-child{text-align:right;padding-right:0;white-space:nowrap;font-weight:600;color:var(--navy);font-variant-numeric:tabular-nums}
+.jobs td small{display:block;font-weight:400;font-size:15px;color:var(--mute)}
+
+/* contact */
+.con{background:var(--navy);color:#fff}
+.con h2{color:#fff}
+.con .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(34px,6vw,96px)}
+.con dl{margin-top:28px;display:grid;gap:18px}
+.con dt{color:#b9c6d6;font-size:15px}.con dd{font-size:clamp(19px,1.7vw,23px)}
+.con form{display:grid;gap:16px}
+.con form label{font-size:15.5px}
+.con input:not([type=checkbox]),.con textarea{display:block;width:100%;margin-top:6px;border:0;border-radius:4px;background:#fff;color:var(--ink);padding:14px 16px;min-height:54px;font-size:17px}
+.con textarea{min-height:130px;resize:vertical}
+.con .nl{display:flex;gap:12px;align-items:center}.con .nl input{width:22px;height:22px;accent-color:var(--red);flex:none}
+.msg{min-height:26px;color:var(--ball)}
+footer{background:#02132b;color:#c3cfdd;padding:40px 0;font-size:15.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
+footer .wrap>p:last-child{flex-basis:100%;font-size:14.5px;color:#93a3b8}
+footer nav{flex-wrap:wrap;margin-left:auto}
+
+/* dialogs */
+dialog{border:0;border-radius:6px;padding:0;max-width:640px;width:calc(100% - 32px);margin:auto;color:var(--ink);background:var(--cream);max-height:86vh;overflow:auto}
+dialog::backdrop{background:rgba(2,19,43,.72)}
+dialog .in{padding:clamp(24px,4vw,42px)}
+dialog h3{font-size:32px}dialog p,dialog ul{margin-top:14px}dialog ul{padding-left:20px}dialog li{margin:6px 0}
+dialog .who{color:var(--red);font-weight:500;margin-top:4px}
+dialog .x{position:sticky;top:0;float:right;width:52px;height:52px;border:0;background:none;font-size:28px;cursor:pointer}
+
+/* concept bar + notes */
+.cbar{position:fixed;inset:auto 0 0 0;z-index:40;background:#141210;color:#f4ece4;display:flex;align-items:center;gap:18px;padding:8px var(--pad);font-size:15px;min-height:58px}
+.cbar p{margin-right:auto;line-height:1.3}
+.cbar button,.cbar a{background:none;border:1px solid rgba(244,236,228,.4);border-radius:999px;padding:9px 18px;color:inherit;text-decoration:none;cursor:pointer;white-space:nowrap}
+.cbar button[aria-pressed=true],.cbar button:hover,.cbar a:hover{background:#ff9466;border-color:#ff9466;color:#141210}
+.note{display:none;background:#fff4ec;border-left:5px solid #ff9466;color:#3a2114;padding:14px 18px;font:400 16px/1.5 var(--body);max-width:760px;margin-bottom:28px;border-radius:0 4px 4px 0}
+.note b{font-weight:600}
+.notes .note{display:block}
+
+@media(max-width:1180px){
+ header nav{display:none;position:absolute;top:80px;left:0;right:0;background:var(--navy);flex-direction:column;gap:0;padding:6px var(--pad) 22px;border-top:1px solid rgba(255,255,255,.18)}
+ header nav.open{display:flex}header nav a{padding:15px 0;font-size:18px;border-bottom:1px solid rgba(255,255,255,.14)}
+ .burger{display:block}
+}
+@media(max-width:900px){
+ .hero .wrap,.about .wrap,.own .top,.pick,.packs,.lic .wrap,.con .wrap,.masc .g{grid-template-columns:minmax(0,1fr)}
+ .plate{max-width:330px}.q{position:static}
+ .lead{grid-template-columns:1fr 1fr}.keys{grid-template-columns:1fr 1fr}
+ .facts dl{grid-template-columns:1fr 1fr}.facts dl div{padding:18px 14px;border-left:0}.facts dl div:first-child{padding-left:14px}.facts dl div:nth-child(even){border-left:1px solid rgba(255,255,255,.28)}.facts dl div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.28)}
+ .masc img{max-height:420px}footer nav{margin-left:0}
+}
+@media(max-width:600px){
+ .brand b{display:none}.bar{height:72px}header nav{top:72px}
+ .pack.f ul{columns:1}.hero .cta .btn{width:100%}
+ .jobs table,.jobs tbody,.jobs tr,.jobs th,.jobs td{display:block;width:100%}.jobs th{padding:22px 0 4px}.jobs td{border:0;padding:4px 0}.jobs td:last-child{text-align:left;padding-bottom:22px}.jobs tr:last-child>*{border-bottom:0}
+ .lead{gap:26px 14px}.p h3{font-size:21px}.p span{font-size:15.5px;line-height:1.35}
+ .cbar p{display:none}.cbar{justify-content:center;gap:10px}.cbar button,.cbar a{padding:9px 14px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img src="https://awps.pro/wp-content/uploads/2023/12/logo@4x-300x292.png" alt="AWPS logo" width="60" height="58"><b>American Women’s<br>Pro Sports</b></a>
+    <nav id="nav" aria-label="Main">
+      <a href="#top">Home</a><a href="#league">League Info</a><a href="#own">Become an Owner</a><a href="#jobs">League Employment</a><a href="#own">Store</a><a href="#" data-soon="Cart">Cart</a><a href="#" data-soon="My Account">My Account</a>
+    </nav>
+    <a class="btn red" href="#own">Own a share</a>
+    <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="main">
+<div class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="note"><b>What changed:</b> Your mission statement still comes first. Visitors now also see what AWPS is, what a share costs, and a working button, all before they scroll.</div>
+      <h1>Pro softball, owned by its fans.</h1>
+      <p class="lede">We are a 501(c)3 non-profit organization, dedicated to the empowerment of women through sports and charitable activities.</p>
+      <div class="cta"><a class="btn red" href="#own">Become an owner from $250</a><a class="btn ghost" href="#league">About the league</a></div>
+      <small>Headquartered in Las Vegas. Starting in the West.</small>
+    </div>
+    <div class="plate"><span class="o"></span><span class="w"></span><span class="p"><img src="https://images.unsplash.com/photo-1774748648820-f6b9184a34f9?w=900&q=75&auto=format&fit=crop" alt="A softball player sprinting down the base line" width="900" height="1350"></span></div>
+  </div>
+</div>
+<div class="facts"><div class="wrap"><dl>
+  <div><dt>12 teams</dt><dd>professional softball clubs to start</dd></div>
+  <div><dt>11 states</dt><dd>from Washington to New Mexico</dd></div>
+  <div><dt>$250</dt><dd>for one share in the team you pick</dd></div>
+  <div><dt>1 vote</dt><dd>on league issues with every share</dd></div>
+</dl></div></div>
+
+<section class="about" id="league"><div class="wrap">
+  <div class="q">
+    <div class="note"><b>What changed:</b> The same points from your league story are now set out in short sections, so people can read them quickly. Your full original wording moves across to the League Info page in the finished site.</div>
+    <blockquote>“How does that look in 50 years?”</blockquote>
+    <p>That is our rule of thumb. Every player and employee takes an Oath to be honorable, be respectful, and work for the next generation.</p>
+  </div>
+  <div class="goals">
+    <article><h3>Pay women what their talent is worth</h3><p>We want our athletes to play full time, raise their families close to home, and pass on what they know to the next generation.</p></article>
+    <article><h3>Build a league that lasts</h3><p>Fans own the teams, so the teams stay where they are. Players can represent the communities where they grew up or went to college.</p></article>
+    <article><h3>Lift up the game around us</h3><p>We plan to support the NCAA and Little Leagues by remodeling and playing in their stadiums, and to partner with American companies, both big and small.</p></article>
+    <article><h3>Then grow</h3><p>We start with softball in the West. More states and more sports come next.</p></article>
+  </div>
+</div></section>
+
+<section class="own" id="own"><div class="wrap">
+  <div class="note"><b>What changed:</b> Choosing a team, choosing a package and seeing the total now happen in one place. The total shown here is the total charged, with no extra tax line.</div>
+  <div class="top"><h2>Become an AWPS share owner</h2><p class="sub">Pick the team you want to own, then choose your package. Owners vote every year, can see our financial records, and help build the league. Your donation is tax-deductible.</p></div>
+
+  <div class="pick">
+    <div class="mapbox">
+      <svg viewBox="-6 -6 572 632" role="img" aria-label="Map of the 11 Western states with AWPS teams. Use the team list to choose by keyboard." id="map"></svg>
+    </div>
+    <div class="order">
+      <h3 id="tname" aria-live="polite">Team Nevada</h3>
+      <div><label for="team">Your team</label><select id="team"></select></div>
+      <div><span class="l">Your package</span>
+        <div class="seg" id="seg"><button type="button" aria-pressed="true" data-p="s"><b>Seasonal Owner</b><span>1 share, $250</span></button><button type="button" aria-pressed="false" data-p="f"><b>Founding Owner</b><span>10 shares, $2,500</span></button></div></div>
+      <div class="row"><span>How many packages?</span><div class="step"><button type="button" id="minus" aria-label="Fewer">−</button><output id="qty">1</output><button type="button" id="plus" aria-label="More">+</button></div></div>
+      <div class="chk"><label><input type="checkbox" id="gift">This is a gift</label><label><input type="checkbox" id="priv">Donate privately</label></div>
+      <div class="tot"><div class="row"><span id="shares">1 share</span><strong id="total">$250.00</strong></div><p id="lim">You may donate for a maximum of 40 shares per person or per team.</p></div>
+      <button class="btn red" id="buy" type="button">Continue to checkout</button>
+    </div>
+  </div>
+
+  <div class="packs">
+    <article class="pack s"><h3>Seasonal Owner</h3><div class="pr">$250<small>one-time, 1 share</small></div><p>Own a piece of a team and have a voice in the future of women’s sports.</p>
+      <ul><li>Receipt for tax-deductible donation</li><li>Owner certificate and ID card</li><li>One regular game ticket with preferred seating</li><li>One league vote**</li><li>One in-game raffle ticket</li><li>Official team cap or visor, and T‑shirt</li><li>The annual newsletter</li></ul></article>
+    <article class="pack f"><h3>Founding Owner</h3><div class="pr">$2,500<small>one-time, 10 shares</small></div><p>Only 2,500 spots per team. Once they are claimed, they will never be offered again.</p>
+      <ul><li>Receipt for tax-deductible donation</li><li>Owner certificate and special ID card</li><li>One season ticket with preferred seating (regular games only)</li><li>Free parking where available</li><li>Ten league votes***</li><li>Ten in-game raffle tickets</li><li>Official team cap or visor, and T‑shirt</li><li>Official team bumper sticker or magnet</li><li>The annual newsletter</li><li>Copy of financial statements</li><li>Serial numbered plaque</li><li>Autographed team photo</li><li>Exclusive raffles for team memorabilia</li><li>Exclusive raffle for selected teams’ branded vehicle</li></ul></article>
+  </div>
+  <div class="fine"><p>Privileges are included for each team you own. We reserve the right to deny any donations.</p><p>** Seasonal Owners vote on player of the year, coach of the year, all star teams and woman of the year.</p><p>*** Founding Owners also vote on the namesake of the woman of the year trophy, team names, colors, mascot appearance, and, after two years, team directors and head coaches.</p></div>
+</div></section>
+
+<section id="season"><div class="wrap">
+  <div class="note"><b>What changed:</b> Your calendar is now part of the page instead of a picture, so it is easier to read on a phone and simple to update. It follows your 2026 calendar for now. Send us your new dates and we will add them.</div>
+  <h2>The season at a glance</h2><p class="sub">Tentative schedule. New season dates will be announced by AWPS.</p>
+  <div class="cal" tabindex="0" role="region" aria-label="Season calendar"><div class="in">
+    <div class="mon"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+    <div class="track"><b style="left:8.33%;width:8.1%;background:#53657b">Pre</b><b style="left:18.6%;width:62.7%;background:var(--navy);padding-left:30px">Regular season</b><b style="left:81.6%;width:5.5%;background:var(--red)"></b><b style="left:87.4%;width:1.9%;background:#2f7d5b;padding:0"></b><i class="od" style="left:18.6%"></i></div>
+  </div></div>
+  <ul class="keys"><li><i style="background:#53657b"></i><b>Pre season</b>February</li><li><i style="background:var(--ball)"></i><b>Opening day</b>Early March</li><li><i style="background:var(--navy)"></i><b>Regular season</b>March to late October</li><li><i style="background:var(--red)"></i><b>Playoffs</b>Late October to mid November</li><li><i style="background:#2f7d5b"></i><b>All Star / International Game</b>Mid November</li></ul>
+</div></section>
+
+<section class="lic"><div class="wrap">
+  <div>
+    <div class="note"><b>What changed:</b> Your license plate campaign now has its own section that shows people what they would be signing up for. The plate is our illustration, not an approved state design.</div>
+    <h2>Put AWPS on your plate</h2><p class="sub">We are working on a special license plate for each of our teams. Any fan can buy one, not just owners. Most states first ask for a number of signatures from interested fans, so add your name.</p>
+    <p style="margin-top:28px"><a class="btn red" href="#contact" data-plate>I want a plate</a></p>
+  </div>
+  <div class="tag" aria-label="Illustration of an AWPS license plate"><div class="s" id="pst">Nevada</div><div class="n">AW<img src="https://awps.pro/wp-content/uploads/2023/12/logo@4x-300x292.png" alt="">PS</div><div class="b">American Women’s Pro Sports</div></div>
+</div></section>
+
+<section id="leaders"><div class="wrap">
+  <div class="note"><b>What changed:</b> Same people, same photos, larger and evenly cropped. Bios open right here. The Vice President card is ready for a name and photo when you have them.</div>
+  <h2>Leaders of American Women’s Pro Sports</h2>
+  <div class="lead">
+    <article class="p"><div class="im"><img loading="lazy" src="https://awps.pro/wp-content/uploads/2023/12/Bo-600x503.jpg" alt="Portrait of L. “Bo” Bowman" style="object-position:48% 50%"></div><h3>L. “Bo” Bowman</h3><span>Commissioner / Founder</span><button class="btn ghost dk" data-bio="bo">Read bio</button></article>
+    <article class="p"><div class="im"><img loading="lazy" src="https://awps.pro/wp-content/uploads/2025/04/attachment-600x829.jpg" alt="Portrait of Kelly Jackson"></div><h3>Kelly Jackson</h3><span>President / Co-Founder</span><button class="btn ghost dk" data-bio="kelly">Read bio</button></article>
+    <article class="p"><div class="im"><img loading="lazy" src="https://awps.pro/wp-content/uploads/2025/04/IMG_3709-1-edited-768x1024.jpg" alt="Portrait of Haleigh Meeks"></div><h3>Haleigh Meeks</h3><span>Deputy Commissioner / Co-Founder</span><button class="btn ghost dk" data-bio="haleigh">Read bio</button></article>
+    <article class="p v"><div class="im"><img loading="lazy" src="https://awps.pro/wp-content/uploads/2023/12/logo@4x-600x584.png" alt=""></div><h3>To be announced</h3><span>Vice President</span></article>
+  </div>
+</div></section>
+
+<section class="masc"><div class="g">
+  <img loading="lazy" src="https://awps.pro/wp-content/uploads/2023/12/Saphira-1024x1024.jpg" alt="Saphira, a bald eagle">
+  <div class="t"><h2>Meet our mascot, Saphira</h2><p>Saphira hatched in May 2017. The American Eagle Foundation released her into the wild, but she had a hard time adapting, so she was brought back home. Today she is an educational ambassador for her species, with a powerful voice and a commanding presence.</p><a class="btn navy" href="https://eagles.org" target="_blank" rel="noopener">Visit the American Eagle Foundation</a></div>
+</div></section>
+
+<section class="jobs" id="jobs"><div class="wrap">
+  <div class="note"><b>What changed:</b> The key facts about each role now sit together on the home page. Each role still keeps its own page in the finished site.</div>
+  <h2>Work in the league</h2><p class="sub">Hiring for all twelve teams begins at the same time, once all Founding Owners have been established. Salaries are tentative until the league is established.</p>
+  <table><tbody>
+    <tr><th scope="row">Team Director</th><td>Organized, polite and persistent. Comfortable managing elite athletes and a budget. A Parks &amp; Recreation background helps.</td><td>$250,000<small>per year</small></td></tr>
+    <tr><th scope="row">Head Coach</th><td>Women who have played at collegiate level or higher and coached competitive women’s softball, ideally from the team’s own state.</td><td>$200,000<small>per year</small></td></tr>
+    <tr><th scope="row">Players</th><td>Age 21 and over. 288 players selected for the draft: 180 recruited and 108 on the reserve list.</td><td>$80,000<small>plus bonuses, recruited</small>$55,000<small>reserve</small></td></tr>
+  </tbody></table>
+</div></section>
+
+<section class="con" id="contact"><div class="wrap">
+  <div>
+    <div class="note"><b>What changed:</b> Your contact details, message form and newsletter signup are now in one place.</div>
+    <h2>Get in touch with us</h2>
+    <dl><div><dt>Email</dt><dd><a href="mailto:contact@awps.pro">contact@awps.pro</a></dd></div><div><dt>Phone</dt><dd><a href="tel:+17253039712">(725) 303-9712</a></dd></div><div><dt>Where we are</dt><dd>11 states, headquartered in Las Vegas</dd></div><div><dt>Follow along</dt><dd><a href="https://www.facebook.com/profile.php?id=61571990394633" target="_blank" rel="noopener">Facebook</a>, <a href="https://www.instagram.com/awps.pro" target="_blank" rel="noopener">Instagram</a>, <a href="https://x.com/awps_pro" target="_blank" rel="noopener">X</a></dd></div></dl>
+  </div>
+  <form id="cf" novalidate><label>Name<input name="n" autocomplete="name" required></label><label>Email<input name="e" type="email" autocomplete="email" required></label><label>Message<textarea name="m" id="cm"></textarea></label><label class="nl"><input type="checkbox">Send me the AWPS newsletter</label><button class="btn red" type="submit">Send message</button><p class="msg" role="status" id="cmsg"></p></form>
+</div></section>
+</main>
+
+<footer><div class="wrap"><p>© 2024–present American Women’s Pro Sports (AWPS)</p><nav aria-label="Footer"><a href="#top">Home</a><a href="#league">League Info</a><a href="#own">Become an Owner</a><a href="#jobs">League Employment</a><a href="#contact">Contact</a></nav><p>Design concept prepared by Peach Coders for review. This page does not take payments or send messages. The softball action photo is a free stock image from Unsplash standing in for your own; the people in it are not connected with AWPS.</p></div></footer>
+
+<div class="cbar"><p>Home page concept for AWPS, by Peach Coders</p><button type="button" id="nt" aria-pressed="false">Show what changed</button></div>
+
+<dialog id="dlg" aria-labelledby="dh"><button class="x" aria-label="Close">×</button><div class="in" id="dc"></div></dialog>
+
+<script>
+const G={"o":{"AZ":{"d":"M229.4,558.8L229.9,557.9L232.3,558.3L234.7,557.7L234.6,556.6L236.4,554.9L236.5,552.7L235.2,548.8L233.6,548.6L232.9,548.9L231.7,548.2L231.4,548.6L230.1,546.7L230.8,544.9L231.1,540.9L229.7,539.7L230.6,537.9L229.9,536.5L231.7,536.3L234.6,532.5L235.5,531.9L235.1,530.6L235.6,527.5L236.4,527.2L236.2,525.1L235.6,523.3L235.7,521.9L236.3,521.8L236.2,520.2L235.5,519.6L238.3,516.5L238.3,514.5L239.1,513.8L241.4,513L242.4,511.9L244,511.4L244.1,510.9L246.6,509.1L246.5,507.7L245.5,506.2L244.2,505.6L241.3,502.8L240,502.5L240.2,500.9L237.9,494.2L235.8,492.4L235.2,490.4L233.7,488.8L233.9,484.7L234.6,482L233.6,481.4L235.7,480.2L235.7,478.2L235,473.2L234.5,471.4L233.5,470L233.2,468.4L233.8,467.4L233.8,464.5L233,463.4L233.3,462.4L232.7,461.5L233,460.1L232.6,458.4L233,456.8L233.9,456.2L233,455.3L231.9,452.5L232.4,451.4L231.8,449.1L234.1,448.3L235,447.5L235.5,447.9L236.6,447.2L238.2,447.3L238.4,448L240.6,447.6L241.8,447.7L243.5,449.7L243.3,450.5L245.2,452L247.5,451.7L249.8,446.6L250.3,446.2L250.5,439.8L250.5,432.2L250.8,419.9L269.3,420.3L289.9,420.5L318.8,420.4L327.8,420.3L342.6,420.1L343.2,420.3L364.9,419.8L379.9,419.3L381.4,466.7L381.6,473.3L381.7,474.1L382.5,500L383,517L383.2,521L383.2,524.2L385.8,603.5L379.4,603.6L359.4,604.2L346.6,604.4L329.4,604.7L293.6,591.5L272.6,583.9L262.6,580L226.6,566L227.2,564.2L226.7,563.7L226.9,562L227.7,561.6Z","c":[313,509]},"CO":{"d":"M375.6,288.7L396.7,287.9L410.1,287.3L438.7,285.7L444.4,285.5L456.4,284.7L477.5,283.1L478.1,283L497,281.4L521.5,279.1L533.2,277.9L545.4,276.5L549,309L550.2,319.6L551.6,331.7L552.2,337.1L556.1,372.5L556.7,376.3L560,406.7L543.1,408.4L541.1,408.5L535.4,409L516.6,410.9L501,412.4L484.1,413.8L480.9,414L453.1,415.9L435.9,417L435.7,416.8L421.7,417.6L400.4,418.6L379.9,419.3L379.4,403L379.4,402L378.8,381.3L378.2,377.7L377.7,363.2L377.7,357.1L376,305L376,303.7Z","c":[465,350]},"WY":{"d":"M485.4,151.6L485.8,155.5L490.3,206.5L490.4,206.7L491.2,216.3L497,281.4L478.1,283L477.5,283.1L456.4,284.7L444.4,285.5L438.7,285.7L410.1,287.3L396.7,287.9L375.6,288.7L363.7,289.1L351.2,289.5L346.6,289.6L335,289.8L326.9,289.8L326.8,277.4L326.8,271.3L326.5,257L326.3,238.1L326.4,233.5L326.1,203L326,202.3L325.8,187.8L325.7,180.4L325.7,176.4L325.5,171.5L325.3,163.7L325.4,159.3L331.5,159.2L333.3,159.5L340.3,159.3L341.2,159.1L344.9,159.2L347,158.9L354.1,158.8L370.1,158.2L371,158.4L389.1,157.7L415.1,156.5L416.2,156.5L428.1,155.9L442.7,155L444.6,154.7L455.4,153.9L476,152.3Z","c":[409,222]},"NM":{"d":"M379.9,419.3L400.4,418.6L421.7,417.6L435.7,416.8L435.9,417L453.1,415.9L480.9,414L484.1,413.8L501,412.4L516.6,410.9L535.4,409L536.7,421.9L536.9,425.2L535.9,425.3L536.6,431.3L538.8,453.8L539.9,465.9L544.1,508.2L544.6,514.6L545.5,526.2L545.9,530.4L546.4,537.4L549.7,571L531.7,572.8L509.4,574.7L484.7,576.6L452,578.8L452.1,581.6L451.5,582.1L451.8,583.1L452.8,583.8L452.8,584.4L454.4,584.9L454.9,585.6L433.7,586.8L408.5,588L409.2,602.6L385.8,603.5L383.2,524.2L383.2,521L383,517L382.5,500L381.7,474.1L381.6,473.3L381.4,466.7Z","c":[461,500]},"CA":{"d":"M125.2,528.7L126.8,529L129.4,530.6L131.4,531.4L131.4,532.1L132.9,533.9L132.3,535.1L131.1,534.3L128.6,533.9L128.1,532.9L128.2,530.8L126.3,530.3ZM124.1,543.2L125,543.2L126.9,546.6L130.5,550.5L129.6,550.3L128.4,550.8L126.9,549.5L125.7,547.4L124.6,544ZM113,527.4L113.8,527.2L113.8,528.4L112.7,528.1ZM104.3,509.1L105.1,509.7L106.2,509.4L106.1,510.2L104.4,510.2L103.6,509.5ZM98.4,533.1L99.7,533L101.6,534.2L102.3,535.1L101,535.4L99.1,534.7ZM91.4,506.5L93.1,506.8L94.3,507.5L95.8,507.5L97.5,508.9L99.3,509.2L100.1,508.1L101.9,508.8L100.8,509.9L98.1,510L96.4,510.8L92.4,509.7L92.4,508ZM82.5,508.1L84.6,508.1L85.5,507.6L86.7,507.9L88,507.5L87.9,508.9L89.6,509.4L89.6,510.7L85.5,511.9L84.1,510.7ZM77.2,506.5L78.8,506.2L79.4,505.4L79.9,506.5L81.1,507.3L79.1,507.3ZM11.6,237.6L24.9,239.4L25.6,239.4L32.2,240.2L37,240.5L39.4,241L49.2,242.1L52.4,242.4L60.5,243.3L64.4,243.9L77.5,245.5L87.3,246.7L104.2,248.3L112.1,248.9L112.1,249L108.5,289.4L108.5,290.4L106.6,311.5L105.6,322.5L105.4,322.9L104.3,335.6L103.9,339L103.4,346.4L105.6,348.8L115.1,358.9L124.7,369.1L130,374.6L138.4,383.6L149.1,395L154.4,400.5L165.4,412.3L193,441.5L214,463.7L220.4,470.5L233.9,484.7L233.7,488.8L235.2,490.4L235.8,492.4L237.9,494.2L240.2,500.9L240,502.5L241.3,502.8L244.2,505.6L245.5,506.2L246.5,507.7L246.6,509.1L244.1,510.9L244,511.4L242.4,511.9L241.4,513L239.1,513.8L238.3,514.5L238.3,516.5L235.5,519.6L236.2,520.2L236.3,521.8L235.7,521.9L235.6,523.3L236.2,525.1L236.4,527.2L235.6,527.5L235.1,530.6L235.5,531.9L234.6,532.5L231.7,536.3L229.9,536.5L230.6,537.9L229.7,539.7L231.1,540.9L230.8,544.9L230.1,546.7L231.4,548.6L231.7,548.2L232.9,548.9L233.6,548.6L235.2,548.8L236.5,552.7L236.4,554.9L234.6,556.6L234.7,557.7L232.3,558.3L229.9,557.9L229.4,558.8L188.5,560.7L163.4,561.9L163.3,559.2L162.5,557.4L161.8,556.8L160.3,557.3L160.2,555.5L160.4,553.5L159.7,552.3L160.6,550.7L160,546.2L159,542.5L158.2,541L154.6,535.4L152.3,533.5L151.4,532.1L150,530.9L149.1,530.9L147.5,528.2L145,526.4L143.7,525.9L141.9,524.1L139.6,521.5L137.4,520.3L137.1,521.6L135,522.1L133.3,521.6L132.4,520.8L131,520.5L130.7,519.5L131.6,518.6L131.8,517.4L130.7,514.1L129.7,512.2L128.2,510.7L124.8,510.4L122.7,510.5L121.1,511.4L119.8,510.2L117.2,509.6L113.7,507.6L112.6,507.5L110.4,505.8L109.1,501.8L108.2,501.4L106.6,499.8L106.3,499.9L104.5,497.9L102.5,497L102,496.4L99,496.1L97.4,496.6L95.7,495.7L93.6,495.8L90.2,493.9L88,493.7L86.6,493.1L82.4,492.9L77.8,493.1L77.8,492.3L76.7,490.3L75.2,489.3L74.1,489.3L73.6,488.4L75.2,484.5L74.3,482.7L75.4,479.5L73.9,477.8L75.1,474.7L75.6,470.8L74,469.1L72.7,468.8L72.4,469.3L70,467.6L69.1,466.1L70.4,462.6L70.3,461.2L69.4,459.6L66.9,458.9L64.7,455.8L63.3,452.9L61.1,451.9L59.7,449.9L59.4,447.6L58.1,446.2L57.5,445.1L56.3,444L56,441.1L55.7,440.1L53.9,439.1L52.8,436.1L50.8,433.2L47.9,431.1L47,429.7L46.5,427.4L46.7,426.3L46,423.3L46.5,420.8L45.5,420.2L46.7,418.3L48.2,419.5L49.1,418.8L50,417.1L51.1,413.3L49.7,408.9L48.7,407.6L47.8,407.2L46.9,407.9L43.5,407.5L41.1,405.3L39.4,402.2L38.2,401.5L38.1,400.7L36.7,398.8L36.6,397L37.4,393.5L36.6,390.9L36.6,389.4L35.6,388.9L35.1,387.9L35.2,386.1L35.8,385.4L36.2,383.3L36.1,379.5L37.5,378.9L38.9,378.8L39.4,379.6L39.8,382.1L38.9,382.2L39.6,385.3L39.3,386.1L41.7,387L43.9,389.5L44.7,389.4L45.7,391.3L46.8,391.4L46.4,390.2L45.4,389.6L44.7,387L44.5,383.9L42.7,382.2L42.7,380.9L40.8,379.9L41.8,378L41.4,376L40,375.9L39,373.8L39.7,374.2L40.6,373.5L40.7,372.4L42.4,372.7L43.4,371.7L42.8,369.6L40.5,368.1L39.3,368.8L38,368.8L38,370.2L37.4,371.4L38.6,373L37.4,373.5L36.9,374.7L38.5,376.5L37.8,376.8L36.9,375.9L37.3,377.9L35.9,378.2L35.2,377.1L33,375.1L31.8,375.3L29.9,373.2L29.2,371.6L27.8,370.5L26.4,370.1L24.4,370.8L26.1,367.4L26.6,366.1L25.8,363.4L26.5,362.9L25.3,360.8L24.3,360.9L24.4,359.1L23.2,355.9L21.6,354.3L20.4,353.6L18.7,351.6L16,346.3L14.8,345.3L14.2,344.1L11.8,341.2L10.1,337.7L11.6,335.7L11.7,334.5L10.9,330.8L9.9,327.2L9.7,324.2L10.3,321.5L11.9,318L11.7,316.5L11.9,314.7L11,311.9L11,308.9L9.8,307.7L9.4,306.1L6.9,302L6.3,301.7L6.4,300.5L5.9,299.3L4.1,298.1L0.3,293.3L0.9,291.6L0.9,289.6L0,287.4L1.2,284.8L2.8,281.9L7.4,275.1L8.8,272.5L9.8,269.3L8.9,268.1L9.2,265.4L9.5,265.4L10.9,262.8L12.8,256.2L12.8,252.6L12,248.9L11.7,246.1L10.9,246.1L9.7,244.4L10.8,242.5L11.6,239.5Z","c":[112,407]},"MT":{"d":"M216.8,28L234.8,28.8L252.7,29.2L267.3,29.7L282,29.9L308.8,30L325.1,29.9L343,29.6L368.2,28.9L379.1,28.5L401.6,27.5L419.1,26.5L430.1,25.9L452.7,24.3L461.5,23.6L474.3,22.5L476,42.1L476.1,42.5L483,120.9L483.6,127.2L485.8,151.4L485.4,151.6L476,152.3L455.4,153.9L444.6,154.7L442.7,155L428.1,155.9L416.2,156.5L415.1,156.5L389.1,157.7L371,158.4L370.1,158.2L354.1,158.8L347,158.9L344.9,159.2L341.2,159.1L340.3,159.3L333.3,159.5L331.5,159.2L325.4,159.3L325.3,163.7L325.5,171.5L325.7,176.4L324,175.8L323.4,174.4L321.4,172.8L321.6,171.6L319.3,168.4L317.8,167.4L317.2,168.8L315.5,168.9L316,169.8L314.7,172.6L315.9,174.4L313.3,173.7L312.5,174.1L310.5,173.7L310.3,174.3L307.8,175.4L306.7,173.6L304.9,173.9L303.8,174.6L303,174.2L301.2,175L300.6,174.4L299.4,174.6L298.4,173.7L297.1,173.5L296.4,174.4L295.6,174.4L295.4,176.1L294.8,177.4L292.8,176.3L292.1,176.9L291.2,176.2L288.5,176.1L287.1,175.5L285.7,176.1L284.4,178.1L284.9,179.6L284.1,180.2L283.2,179L281.7,178.3L280.5,177.2L280,175.7L280.5,174.7L278.7,172.5L279.5,171.1L279.1,169.7L277.7,166.7L275,165L272.9,166.2L272.6,165.1L270.3,163.6L269.4,160.8L270.6,160.5L270.8,159L270.5,157.3L268.9,156.1L269.1,155.4L267.7,155L267.2,152.9L265.2,150.8L265.2,149.9L264.1,148.3L264.3,146.4L263.6,145.8L263.2,144.2L263.7,143.4L263.6,142.1L262.1,142.1L262.7,139.5L261.5,138.7L260.5,138.8L260.7,138.1L259.9,136.8L258.7,136.1L258,136.4L258.1,137.6L256.8,138.5L255.2,140.8L253.7,141.4L252.6,141.1L252.3,142.7L250.4,143.8L250,142.8L248.8,142.2L247.8,140.5L245.8,140.4L246.2,138.9L245.5,137.9L247,136.9L247.2,135.6L245.7,133.5L247.2,131L249.2,131.1L249.8,129.8L248.8,128.3L249.3,127L247.8,126.2L247.5,124.7L248.3,123.1L247,122.1L247.2,120.7L248.7,120.6L248.7,118.4L248.2,117.5L249.3,116.9L249.4,113.7L250.5,111.9L250,109.9L251,109.9L251.9,106.5L251.7,104.9L251.1,104.6L249,105.1L248.6,105.7L246.9,105.3L245.3,105.4L244.7,104.3L245.2,103.2L244.7,102.3L243.6,102L243.3,102.9L242,103.4L241.6,102.9L242.1,101.4L239.4,99.7L238.2,98L238.6,96.1L237,94.3L236,94.3L235.6,92.7L234.2,90.3L232.9,88.8L231.9,88.4L231.6,87.3L230.7,87.1L230.9,86.1L230.2,84.9L228.3,84.6L225.8,83.2L225.3,81.7L221.7,79.1L220.9,79.1L221.8,78.2L223.6,78L223.8,77.4L222.6,77.2L222.3,75.6L221.4,75.4L221.6,74.5L222.7,73.6L221.8,72.1L222,70.3L221,69.6L220.5,68.3L219.9,68.4L219.4,66L218.2,65.3L215.3,61L215.6,53.2L215.8,50.2Z","c":[356,92]},"OR":{"d":"M45.1,102L46.8,102L47.7,103.4L47.4,104.9L48.6,106.2L50.6,106.5L53.3,105.4L54.4,105.6L58.8,109.5L59.1,111.3L60.3,113.7L60.2,115.3L60.6,116.8L60.1,118.6L60.6,121.1L60.2,122.2L60.3,123.6L62.8,125.5L66.4,126.9L67.2,127.5L68.6,127.3L69.6,128.3L71,128.6L73,127.7L74.9,127.7L79.5,125.9L80.6,124.8L81.9,124.5L83.5,125.1L85.9,125L88.2,124.5L89.7,125.5L91,125.9L92.5,125.6L95.2,127L95.7,129.2L96.8,129.2L98.5,128L101.3,128.1L102.3,128.7L103.3,127.8L107.2,126.8L108.5,125.9L110.2,126.3L111.8,127.9L113.6,127.9L116.4,127.4L118,127.4L119,126.4L121.3,125.8L123.8,124.7L127.6,124.3L130.6,124.3L131.8,122.8L133,122.2L134.8,123L140.1,122.4L141.4,122.9L143,122.8L145.3,121.8L146.3,120.9L159.5,121.8L179.7,123.2L192.9,124.1L194,127.1L194.9,127.9L196.1,130.1L197.5,130L198.3,131.4L199.8,131.5L201,132.9L201,134.4L202,135.8L202.5,137.4L200.4,140.3L200.2,141.8L199.3,142.4L197.2,146.5L197.2,147.5L196.4,148.9L195.7,152.1L194.5,153.1L194,154.6L192.7,155.8L192.4,157.2L192.9,158.8L192.1,160.7L190.5,162.7L190.4,163.3L187.7,164.5L186.4,167.1L185.6,169.7L184.7,171.5L183.1,172.8L183.3,174.6L182.5,175.6L183.7,177.6L182.9,179.1L183.9,180.2L185.6,179.6L186.8,181.3L188.5,181L188.6,182.5L190,183.1L190.1,183.9L189.1,185.6L188.1,186.1L188.1,187.2L189,188.2L188.9,189.4L187.7,191.6L187.6,193.1L186.7,193.3L186.5,195L183.2,253.9L168.9,253.1L145.5,251.7L143.2,251.6L130.9,250.6L112.1,248.9L112.1,249L112.1,248.9L104.2,248.3L87.3,246.7L77.5,245.5L64.4,243.9L60.5,243.3L52.4,242.4L49.2,242.1L39.4,241L37,240.5L32.2,240.2L25.6,239.4L24.9,239.4L11.6,237.6L10.1,235.8L9,234.1L8.7,232.1L9,231.2L8.1,228.8L8.4,227.9L8,226.1L8.3,222.6L10,218.6L9.8,215.6L8.7,213L7.8,212.8L7.3,209.3L8.9,206.9L10.3,204.4L11.1,202.2L11.3,200.7L12.4,198.6L13.3,195.9L12.9,194.7L14.6,193.4L15.4,192.3L17.2,188.8L19.2,183.7L21.5,176L22.9,169.8L24,164.6L23.8,164.4L25.4,159L25.6,157.1L26.8,152.1L27.2,149.6L26.9,148.4L27.9,146L29.7,139.8L30.8,136.7L31.7,132.4L31.7,130.5L32.3,127.5L32.3,125.6L32.8,125L33.8,120.1L34,118L33.3,116.8L34.1,114.4L34.2,112.1L33.8,110.8L35.2,110L35.7,107L34.9,101.4L36.8,103.9L37.8,104.4L37.7,103.4L39.6,103.3L40.2,102.9L41,103.8L42.1,103.1L43.3,103.2Z","c":[105,185]},"UT":{"d":"M254.7,256.9L260,257.2L282.6,257.1L299.1,257.2L299.5,257.3L316.4,257.2L326.5,257L326.8,271.3L326.8,277.4L326.9,289.8L335,289.8L346.6,289.6L351.2,289.5L363.7,289.1L375.6,288.7L376,303.7L376,305L377.7,357.1L377.7,363.2L378.2,377.7L378.8,381.3L379.4,402L379.4,403L379.9,419.3L364.9,419.8L343.2,420.3L342.6,420.1L327.8,420.3L318.8,420.4L289.9,420.5L269.3,420.3L250.8,419.9L251.4,395.2L251.5,394.9L251.5,387.3L251.7,382.5L251.8,374.1L252.1,365.2L253.2,318.6L253.4,314.4L253.8,296.8L254,289.3Z","c":[312,345]},"WA":{"d":"M72,69.4L72.6,66.6L73.7,64.7L74.4,66.2L74.1,67.8L75.5,68.9L74,69.5L73.5,70.1L72.1,70.3ZM73.7,31L73.9,29.9L75.3,31.2L73.9,31.7ZM72.9,24.9L73.4,24.6L75,28L73.8,26.7ZM71.9,29.6L72.7,28.9L73.4,30.3L72.2,31.1ZM70,41L71.3,38.6L72.5,37.1L72.9,35.6L74.1,35.5L74.6,36.1L74.5,37.4L75.8,38.6L76,39.4L74.7,39.8L73.5,39.2L73.3,40L72.2,40.8L71.1,40.9L71.2,41.5L73,41.5L73.8,42.7L74.1,45.1L73.8,45.5L74.2,48.3L74.9,47.7L74.8,45.8L75.5,45.9L76.6,47.6L77.8,48.1L78,50.8L77.2,52.3L76.2,51.8L75.5,49.4L73.8,49.9L74.1,49.1L72.7,47.7L73.2,45.1L73,43.5L71.6,43.5L71.5,42.6ZM67.7,22.3L68.5,22.5L70.9,24.3L70.3,24.4L68.7,23.7ZM65.3,25L66.7,24.5L66.8,25.4ZM66.1,15.3L67.3,15.5L67.5,16.3L66.2,16.2ZM62.1,28L62.7,27.3L64.2,27.4L64.3,28.2L65.3,29.3L66.6,29.7L65.5,27.6L68.7,25L69.6,25.2L72.2,27.1L70.6,28.3L71.2,30.2L70.9,31.9L70,32.5L70,34.4L68.5,34.6L67.5,33.1L66.7,33.3L65.1,32.8L62.9,30.8L62.7,28.7ZM61.7,25L63.1,25.4L64.3,27.1L62.1,25.7ZM195.7,27L195.2,35L194.5,47.2L193.9,55.1L192.8,74.6L192.8,76L190.9,110.6L190.3,111.9L191.7,114.1L192.3,115.7L192.2,117.4L193.1,118.6L191.6,121.1L192.2,121.5L192.9,124.1L179.7,123.2L159.5,121.8L146.3,120.9L145.3,121.8L143,122.8L141.4,122.9L140.1,122.4L134.8,123L133,122.2L131.8,122.8L130.6,124.3L127.6,124.3L123.8,124.7L121.3,125.8L119,126.4L118,127.4L116.4,127.4L113.6,127.9L111.8,127.9L110.2,126.3L108.5,125.9L107.2,126.8L103.3,127.8L102.3,128.7L101.3,128.1L98.5,128L96.8,129.2L95.7,129.2L95.2,127L92.5,125.6L91,125.9L89.7,125.5L88.2,124.5L85.9,125L83.5,125.1L81.9,124.5L80.6,124.8L79.5,125.9L74.9,127.7L73,127.7L71,128.6L69.6,128.3L68.6,127.3L67.2,127.5L66.4,126.9L62.8,125.5L60.3,123.6L60.2,122.2L60.6,121.1L60.1,118.6L60.6,116.8L60.2,115.3L60.3,113.7L59.1,111.3L58.8,109.5L54.4,105.6L53.3,105.4L50.6,106.5L48.6,106.2L47.4,104.9L47.7,103.4L46.8,102L45.1,102L42.4,101.4L42.3,100.5L41.3,100.2L40.4,100.9L39.4,100.5L37.7,101.7L37,101.4L35.6,99.2L34.8,98.8L34.1,100.1L33.3,100.2L34.3,96.5L34.8,93.1L35.1,88.5L35.9,90.3L35.4,93L35.2,96.8L36.5,97L36.8,96L36.1,94.8L36.3,93.1L37.1,94.3L38.6,92.1L37.5,88.7L38.5,87.7L40.7,86.5L39.5,85.3L38.9,86L37.5,85.8L37.7,86.5L36.4,86.2L35,84.8L35.1,83.3L34.8,79.6L35.4,79.4L35.7,80.9L36.7,80.2L41,79L40.3,78.1L37.7,77.2L37.7,75.9L35.7,75.2L34.9,75.8L35.2,78.4L33.9,78.8L34.3,77.8L34.7,72L34.3,67L32.7,64.6L32.8,58.8L32.7,56.6L32.1,52L31.2,50.9L31.1,49.3L30.1,48.5L29.8,47.6L28.4,46.6L27.9,43.5L27.7,40.6L28,39.1L27.3,37.5L28.5,36L29.7,32.3L28.4,30.9L28.7,30.3L30.1,30.5L32.9,32.4L35.2,34.5L35.9,34.6L37.7,36L38.2,35.7L41.2,37.6L41,38.2L43.6,39.7L47.9,40.5L49.6,40.4L51.8,41.7L52.6,41.3L53.3,41.9L55.2,41.9L56,42.9L59.2,43.3L61.9,41.6L61.6,42.3L63.2,43.6L63.6,44.9L65,44.6L66.3,44.9L65.9,45.8L66.9,46.5L66.8,48.1L67.6,48L68,46.6L67.1,45.5L67.2,44.4L68.2,43.8L69.9,43.7L70,44.6L68.7,45.4L69.3,46.8L69.9,46.7L70.2,45.4L71,45.1L71.3,48L70.1,48.1L70.9,49.4L71.2,51.6L72.2,52.3L71.5,52.9L70.2,52.7L70.2,53.9L68.8,54.7L67.7,57.7L66.6,57.8L67.8,54.8L67.4,54.3L65.6,56.9L65.1,58.3L63.2,60.1L59.6,64.7L58.2,67.9L59.2,67.8L61,68.4L62,67.7L63.7,67.5L64.1,66.5L60.4,67.8L59.1,66.8L63.2,61L65.9,59.3L68.2,58.8L68.7,56.8L70.2,54.9L72.8,53.3L72.5,50.6L74,51.9L74.5,57.2L72.8,57L72.9,58.1L73.7,58.6L73.2,60.1L73.7,60.7L73.6,62.1L72.3,63.1L72.1,64.1L73.3,64.7L72.3,65.9L71.6,68.3L71.8,68.9L70.8,70.3L71.2,71.8L69.8,73.8L67.9,71.4L68.9,68.8L67.5,69.8L66.8,71.5L68.9,74.1L68,74.4L68,75.8L67,76.4L65.9,75L64.7,71.9L65.7,71L66,69.3L65.6,68.5L65.4,70L64.3,71.4L64.6,73.5L63.9,74.7L65,74.5L65.7,76.4L67.7,77.3L68.7,76.3L68.8,75.4L69.9,75.1L70.8,73L71.7,71.6L71.7,70.8L73.5,72.6L74.3,72L74.1,71L76.4,70.3L76.5,68.9L76.1,67.2L75.5,66.9L76.1,65.9L75.4,64.8L75.1,62.7L76.9,61.9L75.2,60.1L76.7,57.9L76.6,55.4L77.9,54.2L79,51L80.7,50.6L80.9,48.6L79.9,47.9L78.3,45.3L78.7,43.3L78,41.8L76.9,41.6L77,42.3L76.1,43L76.7,44.9L77.9,46.4L77.9,47.4L76.1,44.8L75.2,44.6L74.8,43L75.2,40.8L76.7,40.4L77.9,41.1L78.8,40L78.2,38.7L76.1,37.2L75.3,35.8L75.5,34.7L73.1,35.4L72.7,34.4L73.2,33.2L72.1,33.5L72.5,32.5L74.4,31.9L75.4,32.5L75.9,33.9L77.4,33.9L77,30.8L78.3,30.8L78.8,29.9L77.4,27.9L77.2,26L78,24.9L77.1,24L75.7,24L74.8,25L75.3,26.3L74,25L74.8,23.5L74.1,22.8L73.4,23.1L73.5,21.3L72.1,19.6L73,19.1L72.7,18.1L71.8,17.5L73.2,16.2L87.2,17.8L94.7,18.8L105.8,19.8L116.8,21L131.3,22.3L144.3,23.4L157,24.4L170.7,25.4Z","c":[117,74]},"ID":{"d":"M192.9,124.1L192.2,121.5L191.6,121.1L193.1,118.6L192.2,117.4L192.3,115.7L191.7,114.1L190.3,111.9L190.9,110.6L192.8,76L192.8,74.6L193.9,55.1L194.5,47.2L195.2,35L195.7,27L208.9,27.7L216.8,28L215.8,50.2L215.6,53.2L215.3,61L218.2,65.3L219.4,66L219.9,68.4L220.5,68.3L221,69.6L222,70.3L221.8,72.1L222.7,73.6L221.6,74.5L221.4,75.4L222.3,75.6L222.6,77.2L223.8,77.4L223.6,78L221.8,78.2L220.9,79.1L221.7,79.1L225.3,81.7L225.8,83.2L228.3,84.6L230.2,84.9L230.9,86.1L230.7,87.1L231.6,87.3L231.9,88.4L232.9,88.8L234.2,90.3L235.6,92.7L236,94.3L237,94.3L238.6,96.1L238.2,98L239.4,99.7L242.1,101.4L241.6,102.9L242,103.4L243.3,102.9L243.6,102L244.7,102.3L245.2,103.2L244.7,104.3L245.3,105.4L246.9,105.3L248.6,105.7L249,105.1L251.1,104.6L251.7,104.9L251.9,106.5L251,109.9L250,109.9L250.5,111.9L249.4,113.7L249.3,116.9L248.2,117.5L248.7,118.4L248.7,120.6L247.2,120.7L247,122.1L248.3,123.1L247.5,124.7L247.8,126.2L249.3,127L248.8,128.3L249.8,129.8L249.2,131.1L247.2,131L245.7,133.5L247.2,135.6L247,136.9L245.5,137.9L246.2,138.9L245.8,140.4L247.8,140.5L248.8,142.2L250,142.8L250.4,143.8L252.3,142.7L252.6,141.1L253.7,141.4L255.2,140.8L256.8,138.5L258.1,137.6L258,136.4L258.7,136.1L259.9,136.8L260.7,138.1L260.5,138.8L261.5,138.7L262.7,139.5L262.1,142.1L263.6,142.1L263.7,143.4L263.2,144.2L263.6,145.8L264.3,146.4L264.1,148.3L265.2,149.9L265.2,150.8L267.2,152.9L267.7,155L269.1,155.4L268.9,156.1L270.5,157.3L270.8,159L270.6,160.5L269.4,160.8L270.3,163.6L272.6,165.1L272.9,166.2L275,165L277.7,166.7L279.1,169.7L279.5,171.1L278.7,172.5L280.5,174.7L280,175.7L280.5,177.2L281.7,178.3L283.2,179L284.1,180.2L284.9,179.6L284.4,178.1L285.7,176.1L287.1,175.5L288.5,176.1L291.2,176.2L292.1,176.9L292.8,176.3L294.8,177.4L295.4,176.1L295.6,174.4L296.4,174.4L297.1,173.5L298.4,173.7L299.4,174.6L300.6,174.4L301.2,175L303,174.2L303.8,174.6L304.9,173.9L306.7,173.6L307.8,175.4L310.3,174.3L310.5,173.7L312.5,174.1L313.3,173.7L315.9,174.4L314.7,172.6L316,169.8L315.5,168.9L317.2,168.8L317.8,167.4L319.3,168.4L321.6,171.6L321.4,172.8L323.4,174.4L324,175.8L325.7,176.4L325.7,180.4L325.8,187.8L326,202.3L326.1,203L326.4,233.5L326.3,238.1L326.5,257L316.4,257.2L299.5,257.3L299.1,257.2L282.6,257.1L260,257.2L254.7,256.9L244.5,256.6L241.4,256.5L236.4,256.1L231,256.1L224.2,255.9L199,254.8L183.2,253.9L186.5,195L186.7,193.3L187.6,193.1L187.7,191.6L188.9,189.4L189,188.2L188.1,187.2L188.1,186.1L189.1,185.6L190.1,183.9L190,183.1L188.6,182.5L188.5,181L186.8,181.3L185.6,179.6L183.9,180.2L182.9,179.1L183.7,177.6L182.5,175.6L183.3,174.6L183.1,172.8L184.7,171.5L185.6,169.7L186.4,167.1L187.7,164.5L190.4,163.3L190.5,162.7L192.1,160.7L192.9,158.8L192.4,157.2L192.7,155.8L194,154.6L194.5,153.1L195.7,152.1L196.4,148.9L197.2,147.5L197.2,146.5L199.3,142.4L200.2,141.8L200.4,140.3L202.5,137.4L202,135.8L201,134.4L201,132.9L199.8,131.5L198.3,131.4L197.5,130L196.1,130.1L194.9,127.9L194,127.1Z","c":[243,180]},"NV":{"d":"M112.1,249L112.1,248.9L130.9,250.6L143.2,251.6L145.5,251.7L168.9,253.1L183.2,253.9L199,254.8L224.2,255.9L231,256.1L236.4,256.1L241.4,256.5L244.5,256.6L254.7,256.9L254,289.3L253.8,296.8L253.4,314.4L253.2,318.6L252.1,365.2L251.8,374.1L251.7,382.5L251.5,387.3L251.5,394.9L251.4,395.2L250.8,419.9L250.5,432.2L250.5,439.8L250.3,446.2L249.8,446.6L247.5,451.7L245.2,452L243.3,450.5L243.5,449.7L241.8,447.7L240.6,447.6L238.4,448L238.2,447.3L236.6,447.2L235.5,447.9L235,447.5L234.1,448.3L231.8,449.1L232.4,451.4L231.9,452.5L233,455.3L233.9,456.2L233,456.8L232.6,458.4L233,460.1L232.7,461.5L233.3,462.4L233,463.4L233.8,464.5L233.8,467.4L233.2,468.4L233.5,470L234.5,471.4L235,473.2L235.7,478.2L235.7,480.2L233.6,481.4L234.6,482L233.9,484.7L220.4,470.5L214,463.7L193,441.5L165.4,412.3L154.4,400.5L149.1,395L138.4,383.6L130,374.6L124.7,369.1L115.1,358.9L105.6,348.8L103.4,346.4L103.9,339L104.3,335.6L105.4,322.9L105.6,322.5L106.6,311.5L108.5,290.4L108.5,289.4Z","c":[188,342]}},"split":[[-31,400],[110,416],[252,423]],"vegas":[222,446],"cn":[64,342],"cs":[137,473]};
+const T=[['WA','Washington'],['OR','Oregon'],['CN','California (North)'],['CS','California (South)'],['ID','Idaho'],['MT','Montana'],['WY','Wyoming'],['NV','Nevada'],['UT','Utah'],['CO','Colorado'],['AZ','Arizona'],['NM','New Mexico']];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let team='NV',pk='s',qty=1;
+const P={s:{n:'Seasonal Owner',sh:1,pr:250},f:{n:'Founding Owner',sh:10,pr:2500}};
+const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2});
+/* map */
+const [a,b,c]=G.split;
+let svg=`<defs><clipPath id="cN"><path d="M-40 -40H300V${c[1]}L${b}L-40 ${a[1]}Z"/></clipPath><clipPath id="cS"><path d="M-40 ${a[1]}L${b}L300 ${c[1]}V700H-40Z"/></clipPath></defs>`;
+for(const [k] of T){const ca=k==='CN'||k==='CS';svg+=`<path class="st" data-t="${k}" d="${G.o[ca?'CA':k].d}"${ca?` clip-path="url(#c${k[1]})"`:''}/>`;if(k==='CS')svg+=`<path d="M${b[0]-80} ${b[1]-9}L${b[0]+78} ${b[1]+6}" stroke="#fcfbf0" stroke-width="3" pointer-events="none"/>`}
+const pos={CN:[78,300],CS:[158,462]};
+for(const [k] of T){let [x,y]=pos[k]||G.o[k].c;svg+=`<text class="lab" data-l="${k}" x="${x}" y="${y+5}">${k==='CN'?'CA N':k==='CS'?'CA S':k}</text>`}
+$('#map').innerHTML=svg;
+$('#team').innerHTML=[...T].sort((x,y)=>x[1].localeCompare(y[1])).map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
+function draw(){const n=T.find(t=>t[0]===team)[1],p=P[pk],mx=40/p.sh;qty=Math.min(qty,mx);const sh=qty*p.sh;
+ $$('.st').forEach(e=>e.classList.toggle('on',e.dataset.t===team));$$('.lab').forEach(e=>e.classList.toggle('on',e.dataset.l===team));
+ $('#team').value=team;$('#tname').textContent='Team '+n;$('#pst').textContent=n.replace(/ \(.*/,'');
+ $$('#seg button').forEach(e=>e.setAttribute('aria-pressed',e.dataset.p===pk));
+ $('#qty').textContent=qty;$('#minus').disabled=qty<=1;$('#plus').disabled=qty>=mx;
+ $('#shares').textContent=sh+(sh===1?' share':' shares');$('#total').textContent=money(qty*p.pr)}
+$('#map').addEventListener('click',e=>{if(e.target.dataset.t){team=e.target.dataset.t;draw()}});
+$('#team').onchange=e=>{team=e.target.value;draw()};
+$('#seg').onclick=e=>{const x=e.target.closest('button');if(x){pk=x.dataset.p;qty=1;draw()}};
+$('#plus').onclick=()=>{qty++;draw()};$('#minus').onclick=()=>{qty--;draw()};draw();
+/* dialogs */
+const dlg=$('#dlg'),show=h=>{$('#dc').innerHTML=h;dlg.showModal();dlg.scrollTop=0};
+dlg.querySelector('.x').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+$('#buy').onclick=()=>{const p=P[pk],n=T.find(t=>t[0]===team)[1];show(`<h3 id="dh">Your order is ready</h3><p>${qty} × ${p.n} package for Team ${n}${$('#gift').checked?', as a gift':''}${$('#priv').checked?', donated privately':''}.</p><p style="font:800 46px/1 var(--disp);color:var(--navy)">${money(qty*p.pr)}</p><p>In the finished site, this button opens your secure checkout with the team and package already filled in, and the same total.</p><p style="color:var(--mute)">This is a design preview. Nothing was charged.</p>`)};
+const full='<p><a href="https://awps.pro/812-2/" target="_blank" rel="noopener">Full bio on the current AWPS site</a></p>';
+const B={bo:['L. “Bo” Bowman','Commissioner / Founder','<p>Bo is a retired Army Sergeant who served more than seven years in the Veterinary Corps before an injury and medical condition led to retirement.</p><p>Little League softball gave Bo structure, guidance and a family. That experience, and the Oath taken in the Army, are behind the idea for this league.</p><p>Bo’s ancestor, John Bryan Bowman, founded the University of Kentucky.</p>'],
+kelly:['Kelly Jackson','President / Co-Founder','<ul><li>Close to 30 years training softball coaches and athletes</li><li>Helped develop more than 400 collegiate athletes</li><li>1994 Team USA gold medal winner and 1996 Olympic Team finalist</li><li>Seven-time ASA All-American</li><li>Coached in the NCAA Pac 10 at the University of Oregon</li><li>Junior Olympic Commissioner for USA Softball Region 14</li></ul>'],
+haleigh:['Haleigh Meeks','Deputy Commissioner / Co-Founder','<p>Haleigh grew up in Westwood, Northern California, playing volleyball, softball and basketball.</p><p>A Sacramento State graduate in Film Production with a Marketing minor, Haleigh has worked with the Yolo High Wheelers in their championship season and with Sacramento Republic FC.</p>']};
+$$('[data-bio]').forEach(x=>x.onclick=()=>{const [n,r,t]=B[x.dataset.bio];show(`<h3 id="dh">${n}</h3><p class="who">${r}</p>${t}${full}`)});
+$$('[data-soon]').forEach(x=>x.onclick=e=>{e.preventDefault();show(`<h3 id="dh">${x.dataset.soon}</h3><p>Your existing ${x.dataset.soon} page carries over to the finished site and gets the same new design.</p>`)});
+/* misc */
+$('.burger').onclick=e=>{const o=$('#nav').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)};
+$('#nav').onclick=e=>{if(e.target.tagName==='A'){$('#nav').classList.remove('open');$('.burger').setAttribute('aria-expanded',false)}};
+$('[data-plate]').onclick=()=>{$('#cm').value=`I am interested in an AWPS license plate for ${$('#pst').textContent}.`};
+$('#cf').onsubmit=e=>{e.preventDefault();const f=e.target;$('#cmsg').textContent=!f.n.value.trim()?'Please add your name.':!/^\S+@\S+\.\S+$/.test(f.e.value)?'Please check your email address.':'This is a design preview, so nothing was sent. In the finished site this goes to your inbox.'};
+$('#nt').onclick=e=>{const o=document.body.classList.toggle('notes');e.currentTarget.setAttribute('aria-pressed',o);e.currentTarget.textContent=o?'Hide what changed':'Show what changed'};
+if(location.hash==='#changes')$('#nt').click();
+</script>
+</body>
+</html>
