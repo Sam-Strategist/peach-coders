@@ -421,7 +421,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <div class="chap"><div class="kicker"><span class="n">03</span>Live demo</div></div>
     <h2 class="rv">Don't imagine it. <em>Click through it.</em></h2>
-    <p class="lede rv">A working concept of the new GameSold. Follow the 7 steps, or click anywhere inside the screen. Prices are examples, and no real payments are taken.</p>
+    <p class="lede rv">A working concept of the new GameSold. Follow the 7 steps, try your AI selling idea at the end, or click anywhere inside the screen. Prices are examples, and no real payments are taken.</p>
     <div class="narrwrap"></div>
     <div class="try"><i>👆</i>Try it: click a step on the left, then click inside the screen</div>
     <div class="demo">
@@ -695,7 +695,8 @@ const TOUR = [
   ['Check out one game','Flat-rate shipping in a padded mailer, or free local pickup. The seller keeps the full price.',{reset:1,view:'checkout',id:2}],
   ['Follow the order','Money is held until the buyer confirms. Click the red button to move the order along.',{view:'order',step:2}],
   ['Ship it as the seller','"You receive $25.00", and a prepaid label with a QR code. No postage to buy.',{view:'seller',label:1}],
-  ['Run it as the owner','Fee revenue by month, latest orders, and sliders to set your fee.',{view:'owner'}]
+  ['Run it as the owner','Fee revenue by month, latest orders, and sliders to set your fee.',{view:'owner'}],
+  ['Your idea: sell with AI','Pick a photo. GameSold recognizes the game, finds buyers, brings the highest offer and completes the sale. An addition to the plan below.',{reset:1,view:'ai'}]
 ];
 let tIdx = 0; const frame = $('#demoFrame');
 function tourGo(i){
@@ -704,7 +705,7 @@ function tourGo(i){
   const send = () => { try{ frame.contentWindow.postMessage({gs:TOUR[tIdx][2]}, location.origin==='null'?'*':location.origin); }catch(e){} };
   if (frame.dataset.ready) send(); else frame.addEventListener('load', send, {once:true});
 }
-$('#tour').innerHTML = TOUR.map((t,i)=>`<button class="tstep ${i===0?'on':''}" data-t="${i}"><i>${i+1}</i><div><b>${t[0]}</b><span>${t[1]}</span></div></button>`).join('') + `<div class="tctl"><button id="tPrev">← Back</button><button class="nx" id="tNext">Next step →</button></div>`;
+$('#tour').innerHTML = TOUR.map((t,i)=>`<button class="tstep ${i===0?'on':''}" data-t="${i}"><i>${i===7?'★':i+1}</i><div><b>${t[0]}</b><span>${t[1]}</span></div></button>`).join('') + `<div class="tctl"><button id="tPrev">← Back</button><button class="nx" id="tNext">Next step →</button></div>`;
 $('#tour').addEventListener('click', e => { const b=e.target.closest('[data-t]'); if(b) tourGo(+b.dataset.t); if(e.target.id==='tNext') tourGo(tIdx+1); if(e.target.id==='tPrev') tourGo(tIdx-1); });
 frame.addEventListener('load', () => { frame.dataset.ready = 1; });
 let dev = 'desk';

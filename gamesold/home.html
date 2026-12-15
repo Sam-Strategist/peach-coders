@@ -34,7 +34,7 @@ header .wrap{display:flex;align-items:center;gap:20px;height:74px}
 .search input{flex:1;background:none;border:0;outline:0;font-size:14.5px}
 .search svg{opacity:.6;flex:none}
 .hnav{display:flex;align-items:center;gap:10px;margin-left:auto}
-.hbtn{height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line2);background:transparent;font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px;transition:background .2s,border-color .2s}
+.hbtn{white-space:nowrap;height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line2);background:transparent;font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px;transition:background .2s,border-color .2s}
 .hbtn:hover{background:var(--panel2)}
 .hbtn.sell{background:var(--text);border-color:var(--text);color:#111}
 .hbtn.sell:hover{background:#fff}
@@ -252,6 +252,54 @@ input[type=range]{width:100%;accent-color:var(--gold);height:6px}
 .lbl .qr{width:74px;height:74px;background:conic-gradient(#111 25%,#fff 0 50%,#111 0 75%,#fff 0) 0 0/18px 18px;outline:6px solid #fff;border:3px solid #111}
 .lblwrap{display:grid;gap:14px;justify-items:center}
 .lblwrap .how{background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:16px 18px;font-size:13.5px;line-height:1.6;width:min(400px,100%)}
+/* sell with AI */
+.aitop{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.aitop p{color:var(--muted);margin-top:6px;max-width:620px;line-height:1.6;font-size:15px}
+.pill.idea{background:rgba(255,148,102,.14);color:#FFB28A;margin-bottom:12px}
+.aisteps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px 0;list-style:none;scroll-margin-top:92px}
+.aisteps li{border-top:3px solid var(--line2);padding-top:10px;font-size:14px;font-weight:600;color:var(--muted)}
+.aisteps li.done{border-color:var(--green);color:var(--text)}
+.aisteps li.now{border-color:var(--gold);color:var(--text)}
+.aisell{display:grid;grid-template-columns:.8fr 1.2fr;gap:24px;align-items:start}
+.aiphoto{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1/1;background:#1B1C20}
+.aiphoto img{width:100%;height:100%;object-fit:cover;display:block}
+.aiphoto .beam{position:absolute;left:0;right:0;height:90px;top:-90px;background:linear-gradient(180deg,transparent,rgba(47,208,123,.35));border-bottom:2px solid var(--green);animation:beam 1.5s linear infinite}
+@keyframes beam{to{top:100%}}
+.aiphoto .tagd{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(12,13,16,.86);border-radius:12px;padding:10px 14px;font-size:13.5px;font-weight:600}
+.aipanel{padding:26px;min-height:420px}
+.aipanel h3{font-size:22px;outline:0}
+.aipanel .sub{color:var(--muted);font-size:14.5px;margin:6px 0 18px;line-height:1.55}
+.samples{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.samples button{display:flex;flex-direction:column;border:2px solid var(--line2);border-radius:14px;background:var(--panel2);padding:0 0 12px;overflow:hidden;text-align:left;font-size:13.5px;font-weight:600;transition:border-color .2s}
+.samples button:hover,.samples button:focus-visible{border-color:var(--text)}
+.samples img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;margin-bottom:10px}
+.samples span{display:block;padding:0 12px}
+.found{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.found div,.found label{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;font-weight:600;display:block}
+.found small{display:block;color:var(--muted);font-size:12.5px;font-weight:500;margin-bottom:3px}
+.found .w{grid-column:1/-1}
+.found select{width:100%;background:transparent;border:0;font-weight:600;min-height:26px}
+.found select option{background:#1E2025}
+.aipanel .slider{margin:20px 0 16px}
+.aipanel .btn{margin-top:18px}
+.aipanel .opt{min-height:74px}
+.aistat{display:flex;align-items:center;gap:12px;background:var(--panel2);border-radius:12px;padding:13px 16px;font-size:14px;margin-bottom:14px}
+.aistat .spin{width:20px;height:20px;border-width:3px;margin:0;flex:none}
+.aistat.ok{background:rgba(47,208,123,.1);color:var(--green);font-weight:600}
+.offer{display:flex;align-items:center;gap:14px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;background:var(--panel2)}
+.offer.new{animation:fade .45s var(--ease)}
+.offer.top{border-color:var(--green);background:rgba(47,208,123,.08)}
+.offer .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#111;flex:none}
+.offer b{display:block;font-size:15px}
+.offer span{font-size:13px;color:var(--muted)}
+.offer .amt{margin-left:auto;font-size:20px;font-weight:800;text-align:right;white-space:nowrap}
+.offer .amt small{display:block;font-size:11.5px;color:var(--green);font-weight:600}
+.airow{display:flex;gap:12px;flex-wrap:wrap}
+.split{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:8px}
+.split div{background:var(--panel2);border-radius:12px;padding:12px 14px;font-size:12.5px;color:var(--muted)}
+.split b{display:block;font-size:20px;color:var(--text)}.split .g b{color:var(--green)}
+.aipanel .tl{padding:0 0 6px}
+.ainote{font-size:13px;color:var(--muted);margin-top:18px;line-height:1.6}
 body.embed{padding-bottom:0}
 body.embed .cbar,body.embed .notes{display:none!important}
 @media (max-width:1000px){
@@ -259,16 +307,21 @@ body.embed .cbar,body.embed .notes{display:none!important}
   .hero,.listing,.checkout,.cols{grid-template-columns:1fr}
   .summary{position:static}
   .kpis{grid-template-columns:repeat(2,1fr)}
+  .aisell{grid-template-columns:1fr}.aiphoto{aspect-ratio:16/10}
 }
 @media (max-width:700px){
   header .wrap{height:64px;gap:12px}
   .search{display:none}
   .hbtn:not(.sell){display:none}
-  .logo{font-size:20px}
+  .logo{font-size:20px;gap:8px}.hbtn.sell{padding:0 13px;font-size:13px}.hnav{gap:8px}
   .grid{grid-template-columns:repeat(2,1fr);gap:12px}
   .item .info{padding:10px 12px 12px}.item .t{font-size:14px}.cover .ct{font-size:17px}
   .item .bot{flex-direction:column;align-items:flex-start;gap:6px}
   .opts,.pays{grid-template-columns:1fr}
+  .aisteps{gap:6px}.aisteps li{font-size:12px;line-height:1.35}
+  .aipanel{padding:18px;min-height:0}.samples{gap:8px}.samples span{padding:0 8px;font-size:12.5px}
+  .offer{padding:10px 12px;gap:10px}.aipanel .btn{width:100%}
+  .split{gap:6px}.split div{padding:10px}.split b{font-size:16px}
   .details{grid-template-columns:1fr}
   .sale{grid-template-columns:auto 1fr}.sale .get{grid-column:1/-1;text-align:left}
   .cbar{left:10px;right:10px;transform:none;overflow-x:auto;border-radius:16px}
@@ -343,6 +396,9 @@ body.embed .cbar,body.embed .notes{display:none!important}
 <!-- SELLER -->
 <section class="view" id="v-seller"><div class="wrap dash" id="seller"></div></section>
 
+<!-- SELL WITH AI -->
+<section class="view" id="v-ai"><div class="wrap dash" id="ai"></div></section>
+
 <!-- OWNER -->
 <section class="view" id="v-owner"><div class="wrap dash" id="owner"></div></section>
 
@@ -352,7 +408,7 @@ body.embed .cbar,body.embed .notes{display:none!important}
   <div class="lbl">
     <div class="hd"><b>G</b><div style="text-align:right"><div class="big">GROUND · PREPAID</div>Postage paid by buyer via GameSold</div></div>
     <div>FROM: <span id="lfrom"></span><br>Austin, TX</div>
-    <div style="margin-top:10px">SHIP TO:<div class="big">DENNIS<br>1200 CONGRESS AVE<br>AUSTIN TX 78701</div></div>
+    <div style="margin-top:10px">SHIP TO:<div class="big" id="lto"></div></div>
     <div class="bc"></div>
     <div class="grid2"><div>TRACKING #<br><b>9400 1118 2233 0921</b><br>Padded flat mailer · under 1 lb</div><div class="qr"></div></div>
   </div>
@@ -372,6 +428,7 @@ body.embed .cbar,body.embed .notes{display:none!important}
     <li><b>Local pickup still protected.</b> Buyers pay in the app and confirm with a code at the meetup, so Games Near Me earns a fee too.</li>
     <li><b>Real photos sell.</b> Sellers add up to 5 photos per listing, and the first one is the cover. The photos in this concept are free Unsplash images.</li>
     <li><b>You control the fee.</b> The Owner view lets you set the fixed amount and percentage and see the effect on revenue instantly.</li>
+    <li><b>Sell with AI, your idea.</b> Photo in, buyers found, best offer on top, sale completed by GameSold. It reuses the same held payment, label and pickup code, so it fits the marketplace you already have planned. It would be an addition to the current plan.</li>
   </ol>
 </div>
 
@@ -382,6 +439,7 @@ body.embed .cbar,body.embed .notes{display:none!important}
   <button data-go="checkout" data-id="2">Checkout</button>
   <button data-go="order">Order</button>
   <button data-go="seller">Seller</button>
+  <button data-go="ai">Sell with AI</button>
   <button data-go="owner">Owner</button>
   <button class="nbtn" id="notesbtn" aria-expanded="false">Design notes</button>
 </div>
@@ -597,7 +655,7 @@ function renderSeller(){
       <div class="card panel">
         <h3>List a game in 60 seconds</h3>
         <div class="example" style="margin-top:14px">📷 Add photos → 🎮 Pick the game (we fill in platform and genre) → 🏷 Set your price → Done.<br><span class="muted">Platform names come from one clean list, so buyers always find your game.</span></div>
-        <button class="btn btn-red" style="margin-top:16px" data-toast="The listing form opens here. Demo only.">+ List a game</button>
+        <div class="airow" style="margin-top:16px"><button class="btn btn-red" data-go="ai">Sell with AI</button><button class="btn btn-ghost" data-toast="The listing form opens here. Demo only.">List it myself</button></div>
       </div>
       <div class="card panel">
         <h3>Recent sales</h3>
@@ -653,9 +711,105 @@ function renderOwner(){
   $('#ff').addEventListener('input', upd); $('#fp').addEventListener('input', upd); upd();
 }
 
+/* ---------- sell with AI ---------- */
+const label = (from, to) => { $('#lfrom').textContent = '@'+from.toUpperCase(); $('#lto').innerHTML = to+'<br>AUSTIN TX 78701'; };
+const AI = {
+  4:{t:"Super Mario Bros. / Duck Hunt",p:"NES",read:"Read from the cartridge label",cond:"Cartridge only",min:16,lo:8,hi:30,
+     offers:[["mariofan_88","Has it on a wish list",15],["nes_nate","Saved search: NES under $25",19],["jrplays","Bought 2 NES games here",17],["retro_rosa","Has it on a wish list",22]]},
+  2:{t:"Tetris",p:"Game Boy",read:"Also in the photo: Super Mario Land, ready to list next",cond:"Cartridge only",min:22,lo:10,hi:40,
+     offers:[["blockhead","Saved search: Game Boy puzzle",20],["handheld_hal","Has it on a wish list",26],["pocketpam","Bought 3 Game Boy games here",24],["tetra_tom","Has it on a wish list",29]]},
+  9:{t:"Sega Genesis game lot",p:"Sega Genesis",read:"Read from the labels: Comix Zone, Art of Fighting and more",cond:"Cartridges only",min:105,lo:60,hi:160,pick:true,
+     offers:[["blastproc","Saved search: Genesis lots",95],["sega_sue","Has Comix Zone on a wish list",118],["cart_carl","Bought 4 Genesis games here",110],["genesis_gia","Saved search: Genesis lots",132]]}
+};
+let ai = {}, aiT = 0;
+function aiReset(){ clearTimeout(aiT); ai = {stage:0, id:4, mode:'ask', min:16, cond:'', n:0, auto:false, sale:0}; }
+const aiBest = () => [...AI[ai.id].offers].slice(0, ai.n).sort((a,b)=>b[2]-a[2]);
+function aiPlay(){
+  clearTimeout(aiT);
+  if (ai.stage===1) aiT = setTimeout(()=>{ ai.stage = 2; renderAI(true); }, 1900);
+  if (ai.stage===3 && ai.n < 4) aiT = setTimeout(()=>{ ai.n++; renderAI(ai.n===4); aiPlay(); }, ai.n ? 1100 : 1700);
+  else if (ai.stage===3 && ai.mode==='auto' && aiBest()[0][2] >= ai.min) aiT = setTimeout(()=>{ ai.auto = true; ai.stage = 4; ai.sale = 1; renderAI(true); }, 1800);
+}
+function aiAct(a, v){
+  if (a==='pick'){ ai.id = +v; ai.min = AI[v].min; ai.cond = AI[v].cond; ai.stage = 1; }
+  if (a==='mode'){ ai.mode = v; renderAI(); const b = $(`[data-ai=mode][data-v=${v}]`); if (b) b.focus({preventScroll:true}); return; }
+  if (a==='find'){ ai.stage = 3; ai.n = 0; }
+  if (a==='accept'){ ai.stage = 4; ai.sale = 1; }
+  if (a==='sale'){ ai.sale++; renderAI(); const b = $('#ai .airow .btn'); if (b) b.focus({preventScroll:true}); return; }
+  if (a==='label'){ label('dennis', aiBest()[0][0].toUpperCase()+'<br>EXAMPLE ADDRESS'); $('#labelm').classList.add('on'); return; }
+  if (a==='again') aiReset();
+  renderAI(true); aiPlay();
+}
+function renderAI(focus){
+  const d = AI[ai.id], g = byId(ai.id), best = aiBest(), top = best[0];
+  const at = [0,0,0,ai.n<4?1:2,3][ai.stage], all = ai.stage===4 && ai.sale>=4;
+  let body = '';
+  if (ai.stage===0) body = `
+    <h3 tabindex="-1">Start with a photo</h3>
+    <p class="sub">Pick one of these sample photos, as if you had just taken it.</p>
+    <div class="samples">${[4,2,9].map(i=>`<button data-ai="pick" data-v="${i}"><img src="${IMG(byId(i).img,320,320)}" alt=""><span>${AI[i].t}</span></button>`).join('')}</div>`;
+  if (ai.stage===1) body = `
+    <h3 tabindex="-1">Looking at your photo</h3>
+    <p class="sub">Finding the title, platform and category so you don't have to type them.</p>
+    <div class="aistat"><div class="spin"></div>Reading the label</div>`;
+  if (ai.stage===2) body = `
+    <h3 tabindex="-1">Here's what we found</h3>
+    <p class="sub">Check the details, then tell GameSold how to handle offers.</p>
+    <div class="found">
+      <div class="w"><small>Title</small>${d.t}</div>
+      <div><small>Platform</small>${d.p}</div>
+      <label><small>Condition, you confirm</small><select id="aicond">${[d.cond,'Like new','Very good','Good','Fair'].map(c=>`<option ${c===ai.cond?'selected':''}>${c}</option>`).join('')}</select></label>
+      <div class="w" style="font-weight:500;font-size:14px;color:var(--muted)">${d.read}</div>
+    </div>
+    <div class="slider"><label for="aimin">Your minimum price <b id="aiminv">${money(ai.min)}</b></label><input type="range" id="aimin" min="${d.lo}" max="${d.hi}" value="${ai.min}"></div>
+    <div class="opts">
+      <button class="opt ${ai.mode==='ask'?'on':''}" data-ai="mode" data-v="ask" aria-pressed="${ai.mode==='ask'}"><b>Ask me first</b><span>I approve the winning offer</span></button>
+      <button class="opt ${ai.mode==='auto'?'on':''}" data-ai="mode" data-v="auto" aria-pressed="${ai.mode==='auto'}"><b>Sell automatically</b><span>Accept the highest offer that meets my minimum</span></button>
+    </div>
+    <button class="btn btn-red" data-ai="find">Find my buyer</button>`;
+  if (ai.stage===3){
+    const over = ai.n===4, meets = over && top[2] >= ai.min;
+    body = `
+    <h3 tabindex="-1">${over?'Your highest offer is '+money(top[2]):'Finding your buyer'}</h3>
+    <p class="sub">${over?'From @'+top[0]+'. You keep all of it, because the buyer pays the fee.':'Asking members who are likely to want this game.'}</p>
+    ${!over?`<div class="aistat"><div class="spin"></div>${['Checking wish lists and saved searches','First offer is in. Asking more buyers','Two offers in. Checking past buyers','Three offers in. One more buyer is deciding'][ai.n]}</div>`
+      : ai.mode==='auto' && meets ? `<div class="aistat ok">It meets your ${money(ai.min)} minimum. Accepting it for you.</div>`
+      : !meets ? `<div class="rule" style="margin:0 0 14px">This is below your ${money(ai.min)} minimum, so GameSold won't sell without your OK.</div>` : ''}
+    ${best.map((o,i)=>`<div class="offer ${i===0?'top':''} ${o===d.offers[ai.n-1]?'new':''}"><div class="av" style="background:${avColor(o[0])}">${o[0][0].toUpperCase()}</div><div><b>@${o[0]}</b><span>${o[1]}</span></div><div class="amt">${money(o[2])}${i===0?'<small>Highest</small>':''}</div></div>`).join('')}
+    ${over && !(ai.mode==='auto' && meets) ? `<div class="airow"><button class="btn btn-red" data-ai="accept">Accept ${money(top[2])}</button><button class="btn btn-ghost" data-toast="You'd send a counter offer here, and the buyer gets a notification. Demo only.">Counter</button></div>`:''}`;
+  }
+  if (ai.stage===4){
+    const f = fee(top[2]), ship = d.pick ? 0 : SHIP, done = ai.sale>=4;
+    const steps = [
+      ['Offer accepted', ai.auto ? 'GameSold accepted it because it met your minimum.' : 'You accepted the offer from @'+top[0]+'.'],
+      ['Payment held', 'The buyer pays '+money(top[2]+f+ship)+' and GameSold holds it safely.'],
+      d.pick ? ['Meet the buyer','A lot of games is a local pickup. The buyer checks it and shares their 4-digit code.'] : ['Ship it','Your prepaid label is ready. Use a padded mailer and drop it off.'],
+      ['You\'re paid', 'You receive the full '+money(top[2])+'.']
+    ];
+    body = `
+    <h3 tabindex="-1">${done?'Sold. You\'re paid '+money(top[2]):'Sold to @'+top[0]}</h3>
+    <p class="sub">${done?'One photo in, one completed sale out.':'GameSold handles the rest of the sale.'}</p>
+    <div class="split"><div class="g">You receive<b>${money(top[2])}</b></div><div>Buyer pays<b>${money(top[2]+f+ship)}</b></div><div>GameSold's fee<b>${money(f)}</b></div></div>
+    <div class="tl">${steps.map((x,i)=>`<div class="tstep ${i<ai.sale?'done':i===ai.sale?'now':''}"><div class="dot">${i<ai.sale?'✓':i+1}</div><div><b>${x[0]}</b><span>${x[1]}</span></div></div>`).join('')}</div>
+    <div class="airow">${done ? `<button class="btn btn-red" data-ai="again">Sell another game</button><button class="btn btn-ghost" data-go="owner">See the owner view</button>`
+      : `<button class="btn btn-red" data-ai="sale">${['','Buyer pays',d.pick?'Buyer shares the code':'Buyer confirms delivery','Pay the seller'][ai.sale]}</button>${ai.sale===2 && !d.pick?'<button class="btn btn-ghost" data-ai="label">See the label</button>':''}`}</div>`;
+  }
+  $('#ai').innerHTML = `
+    <div class="aitop"><div><span class="pill idea">Dennis's idea</span><h2>Sell with AI</h2><p>Take a photo. GameSold recognizes the game, finds buyers, brings you the highest offer and completes the sale.</p></div>${ai.stage?'<button class="hbtn" data-ai="again">Start over</button>':''}</div>
+    <ol class="aisteps">${['Upload the photo','Find the buyers','Compare the offers','Complete the sale'].map((x,i)=>`<li class="${i<at||all?'done':i===at?'now':''}" ${i===at?'aria-current="step"':''}>${x}</li>`).join('')}</ol>
+    <div class="${ai.stage?'aisell':''}">
+      ${ai.stage?`<div class="aiphoto"><img src="${IMG(g.img,800,800)}" alt="Photo of ${d.t}">${ai.stage===1?'<div class="beam"></div>':`<div class="tagd">${d.t} · ${d.p}</div>`}</div>`:''}
+      <div class="card aipanel" ${ai.stage?'':'style="min-height:0"'}>${body}</div>
+    </div>
+    <p class="ainote">Demo with sample photos, example buyers and example offers. This would be an addition to the current plan.</p>`;
+  const m = $('#aimin'); if (m){ m.addEventListener('input', ()=>{ ai.min = +m.value; $('#aiminv').textContent = money(ai.min); }); $('#aicond').addEventListener('change', e => ai.cond = e.target.value); }
+  if (focus){ const h = $('#ai h3'); h.focus({preventScroll:true}); if (innerWidth<1000 && ai.stage && ($('.aisteps').getBoundingClientRect().top < 70 || h.getBoundingClientRect().top > innerHeight*.75)) $('.aisteps').scrollIntoView({block:'start'}); }
+}
+
 /* ---------- router ---------- */
-const VIEWS = {browse:()=>{renderPlats();renderGrid()}, item:renderItem, checkout:renderCheckout, order:renderOrder, seller:renderSeller, owner:renderOwner};
+const VIEWS = {browse:()=>{renderPlats();renderGrid()}, item:renderItem, checkout:renderCheckout, order:renderOrder, seller:renderSeller, owner:renderOwner, ai:()=>{aiReset();renderAI()}};
 function go(v, id){
+  clearTimeout(aiT);
   if (id && +id!==state.id){ state.id = +id; state.extra = []; state.delivery = 'ship'; }
   if (v==='checkout') state.step = 1;
   $('#labelm').classList.remove('on');
@@ -663,15 +817,17 @@ function go(v, id){
   $('#v-'+v).classList.add('on');
   VIEWS[v]();
   document.querySelectorAll('.cbar [data-go]').forEach(b => b.classList.toggle('on', b.dataset.go===v));
+  const cb = $('.cbar'), on = $('.cbar .on'); if (cb.scrollWidth > cb.clientWidth && on) cb.scrollLeft = on.offsetLeft - 60;
   window.scrollTo({top:0, behavior:'instant'});
 }
 
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-go],[data-plat],[data-quick],[data-del],[data-pay],[data-toast],[data-add],#paybtn,#next,#restart,#notesbtn,#labelbtn,#labelx');
+  const t = e.target.closest('[data-ai],[data-go],[data-plat],[data-quick],[data-del],[data-pay],[data-toast],[data-add],#paybtn,#next,#restart,#notesbtn,#labelbtn,#labelx');
   if (!t) return;
+  if (t.dataset.ai){ aiAct(t.dataset.ai, t.dataset.v); return; }
   if (t.dataset.go){ e.preventDefault(); go(t.dataset.go, t.dataset.id); return; }
   if (t.dataset.add){ const id=+t.dataset.add; state.extra = state.extra.includes(id) ? state.extra.filter(x=>x!==id) : [...state.extra,id]; if(!state.extra.length) state.delivery='ship'; renderItem(); return; }
-  if (t.id==='labelbtn'){ $('#lfrom').textContent='@'+byId(state.id).seller.toUpperCase(); $('#labelm').classList.add('on'); return; }
+  if (t.id==='labelbtn'){ label(byId(state.id).seller,'DENNIS<br>1200 CONGRESS AVE'); $('#labelm').classList.add('on'); return; }
   if (t.id==='labelx'){ $('#labelm').classList.remove('on'); return; }
   if (t.dataset.plat){ state.plat = t.dataset.plat; renderPlats(); renderGrid(); return; }
   if (t.dataset.quick){ state.quick = state.quick===t.dataset.quick ? null : t.dataset.quick;
