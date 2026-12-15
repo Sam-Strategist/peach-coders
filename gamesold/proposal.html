@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#141210;--bg2:#1a1715;--card:#1f1b18;--card2:#26211d;--text:#f4ece4;--muted:rgba(244,236,228,.62);--faint:rgba(244,236,228,.4);--line:rgba(244,236,228,.12);--line2:rgba(244,236,228,.2);
+:root{--bg:#141210;--bg2:#1a1715;--card:#1f1b18;--card2:#26211d;--text:#f4ece4;--muted:rgba(244,236,228,.62);--faint:rgba(244,236,228,.6);--line:rgba(244,236,228,.12);--line2:rgba(244,236,228,.2);
   --peach:#ff9466;--peach2:#ffc3a1;--red:#E3121B;--red2:#FF3B41;--gold:#F5C04A;--green:#2FD07B;--blue:#6EA8FF;
   --ease:cubic-bezier(.2,.7,.1,1);--display:"Bricolage Grotesque",Geist,sans-serif;--serif:"Instrument Serif",Georgia,serif;--sans:Geist,"Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -89,6 +89,38 @@ h3{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.03
 .nextc small{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
 .nextc b{font-family:var(--display);font-size:19px;letter-spacing:-.03em}
 .nextc .ar{width:40px;height:40px;border-radius:50%;background:var(--peach);color:#141210;display:grid;place-items:center;font-size:18px}
+
+/* walkthrough button */
+.startbig{position:relative;display:inline-flex;align-items:center;gap:20px;padding:16px 38px 16px 16px;border:0;border-radius:999px;background:linear-gradient(120deg,#ffb48f,var(--peach) 55%);color:#141210;text-align:left;box-shadow:0 22px 60px rgba(255,148,102,.35);transition:transform .25s var(--ease)}
+.startbig:hover{transform:translateY(-3px) scale(1.015)}
+.startbig::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;animation:startring 2s ease-out infinite}
+@keyframes startring{0%{box-shadow:0 0 0 0 rgba(255,148,102,.55)}100%{box-shadow:0 0 0 26px rgba(255,148,102,0)}}
+.startbig .pi{width:68px;height:68px;border-radius:50%;background:#141210;color:var(--peach);display:grid;place-items:center;flex:none}
+.startbig b{display:block;font-family:var(--display);font-size:27px;font-weight:800;letter-spacing:-.04em;line-height:1.1}
+.startbig span span{display:block;font-size:14.5px;font-weight:500;margin-top:4px}
+.quiet{background:none;border:0;font-size:15px;font-weight:600;color:var(--muted);text-decoration:underline;text-underline-offset:4px;padding:12px 8px}
+.quiet:hover{color:var(--text)}
+.cover .bestpc{margin-top:20px}
+.guide{transition:transform .5s var(--ease),opacity .4s,visibility .4s}
+body.intro .guide{transform:translate(-50%,130%);opacity:0;visibility:hidden}
+body.intro .cover .narrwrap{display:none}
+body:not(.intro) .mnote{display:none}
+#startTop{display:none}
+#startTop.on{display:inline-flex;animation:pop .35s var(--ease)}
+
+/* one chapter at a time */
+.js section[data-ch]{display:none}
+.js section[data-ch].now{display:block;animation:chin .55s var(--ease)}
+.js .cover.now{display:flex}
+@keyframes chin{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+.js section.now.back{animation-name:chback}
+@keyframes chback{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+.js footer{display:none}.js section.now[data-ch="7"]~footer{display:block}
+h1:focus,h2:focus{outline:0}
+.more{position:fixed;left:50%;bottom:104px;transform:translate(-50%,12px);z-index:44;height:42px;padding:0 20px;border-radius:999px;border:0;background:var(--text);color:var(--bg);font-size:14px;font-weight:700;display:flex;align-items:center;gap:9px;box-shadow:0 14px 40px rgba(0,0,0,.5);opacity:0;pointer-events:none;visibility:hidden;transition:opacity .3s,transform .3s}
+.more.on{opacity:1;pointer-events:auto;visibility:visible;transform:translate(-50%,0)}
+.more i{font-style:normal;animation:bob 1.3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
 
 /* guide bar */
 .guide{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:45;width:min(1000px,calc(100% - 32px));background:rgba(31,27,24,.94);backdrop-filter:blur(16px);border:1px solid var(--line2);border-radius:22px;padding:10px;display:flex;align-items:center;gap:12px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
@@ -174,6 +206,19 @@ h3{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.03
 .browser.phone{width:392px;max-width:100%;border-radius:44px;border:10px solid #2a2420}
 .browser.phone .chrome{display:none}
 .browser.phone .screen{height:740px}
+
+/* demo: progress and the AI step */
+.tprog{display:flex;align-items:center;gap:12px;font-size:13.5px;color:var(--muted);padding:2px 4px 6px}
+.tprog .pb{flex:1;height:5px;border-radius:5px;background:var(--line);overflow:hidden}
+.tprog .pb i{display:block;height:100%;background:var(--green);transition:width .5s var(--ease)}
+.tstep.seen:not(.on) i{background:rgba(47,208,123,.16);color:var(--green)}
+.tstep.star:not(.seen){border-color:rgba(255,148,102,.6);animation:starglow 2s ease-in-out infinite}
+.tstep.star:not(.seen) i{background:var(--peach);color:#141210}
+@keyframes starglow{50%{box-shadow:0 0 0 6px rgba(255,148,102,.16)}}
+#hintBtn{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:transparent;font-size:13px;font-weight:600;color:var(--muted)}
+#hintBtn[aria-pressed=true]{color:var(--peach);border-color:rgba(255,148,102,.5)}
+.try .dotp{width:12px;height:12px;border-radius:50%;border:3px solid var(--peach);animation:dotp 1.4s ease-out infinite}
+@keyframes dotp{0%{box-shadow:0 0 0 0 rgba(255,148,102,.6)}100%{box-shadow:0 0 0 10px rgba(255,148,102,0)}}
 
 /* money */
 .sim{display:grid;grid-template-columns:370px 1fr;gap:22px;margin-top:34px}
@@ -331,7 +376,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:13px;color
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 @media (max-width:1100px){
-  .demo{grid-template-columns:1fr}.tour{position:static;grid-template-columns:repeat(2,1fr)}.tctl{grid-column:1/-1}
+  .demo{grid-template-columns:1fr}.tour{position:static;grid-template-columns:repeat(2,1fr)}.tctl,.tprog{grid-column:1/-1}
   .sim,.picker{grid-template-columns:1fr}.sum{position:static}
   .chapters{grid-template-columns:repeat(2,1fr)}
   .gdots{display:none}
@@ -354,6 +399,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .paysbig b{font-size:46px}
   .screen{height:560px}
   #devSeg{display:none}.devbar{justify-content:flex-end}
+  .more{bottom:84px}
+  .startbig{width:100%;padding:14px 20px 14px 14px;gap:15px}.startbig .pi{width:58px;height:58px}.startbig b{font-size:22px}.startbig span span{font-size:13.5px}
+  .cover .row{margin-top:26px}
   .guide{bottom:10px;width:calc(100% - 20px);gap:8px;padding:8px}
   .gb{width:40px;height:40px}.gplay{width:44px;height:44px}
   .gnext{height:44px;padding:0 14px}.gnext .nm{display:none}
@@ -382,10 +430,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <h1 class="rv">GameSold, with <em>checkout built in.</em></h1>
     <p class="lede rv">A short guided walkthrough of our plan to turn GameSold into a <b>protected US marketplace</b>, where buyers pay safely on the site, sellers keep their full asking price, and <b>GameSold earns on every sale</b>.</p>
     <div class="row rv">
-      <button class="btn p" id="startBig">▶ Start the walkthrough</button>
-      <button class="btn g" data-goto="7">See pricing</button>
-      <span class="bestpc">💻 Best viewed on a computer · about 8 minutes</span>
+      <button class="startbig" id="startBig"><span class="pi"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="sIcon" d="M7 4v16l13-8Z"/></svg></span><span><b id="sTitle">Start the walkthrough</b><span id="sSub">Narrated, one chapter at a time, about 8 minutes</span></span></button>
+      <button class="quiet" data-goto="7">Skip to pricing</button>
     </div>
+    <span class="bestpc rv">💻 Best viewed on a computer, with sound on</span>
     <div class="narrwrap rv" style="margin-top:26px"></div>
     <div class="chapters rv" id="chapGrid"></div>
   </div>
@@ -425,12 +473,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <h2 class="rv">Don't imagine it. <em>Click through it.</em></h2>
     <p class="lede rv">A working concept of the new GameSold. Follow the 7 steps, try your AI selling idea at the end, or click anywhere inside the screen. Prices are examples, and no real payments are taken.</p>
     <div class="narrwrap"></div>
-    <div class="try"><i>👆</i>Try it: click a step on the left, then click inside the screen</div>
+    <div class="try"><i class="dotp"></i>Follow the glowing ring inside the screen. It shows what to click next.</div>
     <div class="demo">
       <div class="tour" id="tour"></div>
       <div class="stage">
         <div class="devbar">
           <div class="seg" id="devSeg"><button data-d="desk" class="on">Desktop</button><button data-d="phone">Phone</button></div>
+          <button id="hintBtn" aria-pressed="true">Hints on</button>
           <a href="home.html" target="_blank" rel="noopener">Open full screen ↗</a>
         </div>
         <div class="browser" id="browser">
@@ -452,12 +501,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="try"><i>👆</i>Try it: drag the price, then tap "Suggested"</div>
     <div class="sim">
       <div class="card ctrls">
-        <div class="ctl"><label>Game price <b id="vPrice"></b></label><input type="range" id="price" min="5" max="150" step="1" value="20"></div>
+        <div class="ctl"><label>Game price <b id="vPrice"></b></label><input type="range" aria-label="Game price" id="price" min="5" max="150" step="1" value="20"></div>
         <div class="ctl"><label>Delivery</label><div class="mini-seg" id="delSeg"><button data-v="ship" class="on">Shipped</button><button data-v="pickup">Local pickup</button></div></div>
-        <div class="ctl"><label>Fee: fixed part <b id="vFixed"></b></label><input type="range" id="fixed" min="0" max="2.5" step="0.05" value="0.7"></div>
-        <div class="ctl"><label>Fee: percentage <b id="vPct"></b></label><input type="range" id="pct" min="0" max="12" step="0.5" value="5"></div>
+        <div class="ctl"><label>Fee: fixed part <b id="vFixed"></b></label><input type="range" aria-label="Fixed part of the fee" id="fixed" min="0" max="2.5" step="0.05" value="0.7"></div>
+        <div class="ctl"><label>Fee: percentage <b id="vPct"></b></label><input type="range" aria-label="Percentage fee" id="pct" min="0" max="12" step="0.5" value="5"></div>
         <div class="presets" id="presets"><button data-f="0.7,5" class="on">Vinted-style · 70¢ + 5%</button><button data-f="1,6">Suggested · $1 + 6%</button></div>
-        <div class="ctl" style="margin-top:22px"><label>Flat shipping price <b id="vShip"></b></label><input type="range" id="ship" min="3.5" max="9" step="0.25" value="5.5"></div>
+        <div class="ctl" style="margin-top:22px"><label>Flat shipping price <b id="vShip"></b></label><input type="range" aria-label="Flat shipping price" id="ship" min="3.5" max="9" step="0.25" value="5.5"></div>
         <p class="note" style="margin-top:0">Examples for planning. You set the real fee and shipping price, and can change them any time.</p>
       </div>
       <div class="card out">
@@ -579,6 +628,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="gdots" id="gDots"></div>
   <button class="gnext" id="gNext"><span class="nm" id="gNextName"></span>Next →</button>
 </nav>
+<button class="more" id="more" tabindex="-1">More below <i>↓</i></button>
 <audio id="aud" preload="none"></audio>
 
 <!-- Narration: one entry per chapter. Audio files go in gamesold/audio/ with these names. -->
@@ -607,7 +657,7 @@ $('#hiName').textContent = first;
 
 /* reveal */
 let pend = $$('.rv');
-function reveal(){ const lim = innerHeight*.94; pend = pend.filter(el => { if (el.getBoundingClientRect().top < lim){ el.classList.add('in'); return false; } return true; }); }
+function reveal(){ const lim = innerHeight*.94; pend = pend.filter(el => { if (!el.getClientRects().length) return true; if (el.getBoundingClientRect().top < lim){ el.classList.add('in'); return false; } return true; }); }
 reveal(); addEventListener('load', reveal); setTimeout(reveal, 300); setInterval(() => { if (pend.length) reveal(); }, 700);
 
 /* mobile note */
@@ -642,11 +692,29 @@ function play(i){
 aud.addEventListener('play', () => { guided = true; $$('.narr').forEach(c => c.classList.toggle('playing', +c.dataset.i===playing)); guideUI(); $('#gNext').classList.remove('pulse'); });
 aud.addEventListener('pause', () => { $$('.narr').forEach(c => c.classList.remove('playing')); guideUI(); });
 aud.addEventListener('timeupdate', () => { if (playing===cur && aud.duration) $('#gBar').style.width = (aud.currentTime/aud.duration*100)+'%'; });
-aud.addEventListener('ended', () => { $$('.narr').forEach(c => c.classList.remove('playing')); if (cur < CH.length-1) $('#gNext').classList.add('pulse'); guideUI(); });
+aud.addEventListener('ended', () => { $$('.narr').forEach(c => c.classList.remove('playing')); if (playing===0 && cur===0){ goTo(1, true); return; } if (cur < CH.length-1) $('#gNext').classList.add('pulse'); guideUI(); });
 
+// the top button only appears when the big one is out of sight and the walkthrough hasn't started
+function topCta(){ $('#startTop').classList.toggle('on', !guided && (cur > 0 || $('#startBig').getBoundingClientRect().bottom < 70)); }
+let onShow = () => {};
+function show(i, focus){
+  const back = i < cur; cur = i; seen.add(i);
+  CH.forEach((s,j) => { s.classList.toggle('now', j===i); s.classList.toggle('back', j===i && back); });
+  scrollTo({top:0, behavior:'instant'}); $('#gNext').classList.remove('pulse');
+  guideUI(); reveal(); onShow(i); onScroll();
+  if (focus){ const h = CH[i].querySelector('h1,h2'); h.tabIndex = -1; h.focus({preventScroll:true}); }
+}
+const fromHash = () => Math.max(0, CH.findIndex(s => '#'+s.id === location.hash));
+addEventListener('popstate', () => { const i = fromHash(); if (i !== cur){ if (playing !== -1) aud.pause(); show(i); } });
+addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest('input,textarea,select')) return;
+  if (e.key==='ArrowRight' && cur < CH.length-1) goTo(cur+1, guided);
+  if (e.key==='ArrowLeft' && cur > 0) goTo(cur-1, guided);
+});
 function goTo(i, autoplay){
   i = Math.max(0, Math.min(CH.length-1, i));
-  CH[i].scrollIntoView({behavior:'smooth'});
+  if (i !== cur){ show(i, true); try{ history.pushState(null, '', '#'+CH[i].id); }catch(e){} }
+  else scrollTo({top:0, behavior:'smooth'});
   if (autoplay && HAS[i]) setTimeout(() => play(i), 650);
   else if (autoplay && HAS[i] === false) { $('#ts'+i) && $('#ts'+i).classList.add('on'); if (playing !== -1) aud.pause(); }
   else if (playing !== -1 && playing !== i) aud.pause();
@@ -663,16 +731,24 @@ function guideUI(){
   const isPlaying = playing===cur && !aud.paused;
   p.textContent = isPlaying ? '❚❚' : (HAS[cur] ? '▶' : '📝');
   p.classList.toggle('off', !HAS[cur]);
+  const on0 = playing===0 && !aud.paused;
+  $('#sTitle').textContent = on0 ? 'Next chapter' : guided ? 'Continue the walkthrough' : 'Start the walkthrough';
+  $('#sSub').textContent = on0 ? 'Playing the welcome. Click to skip ahead' : 'Narrated, one chapter at a time, about 8 minutes';
+  $('#sIcon').setAttribute('d', on0 ? 'M5 4v16l10-8ZM16 4h3v16h-3Z' : 'M7 4v16l13-8Z');
+  document.body.classList.toggle('intro', cur===0 && !guided); topCta();
   p.setAttribute('aria-label', HAS[cur] ? (isPlaying?'Pause narration':'Play narration') : 'Read this chapter');
   if (playing!==cur) $('#gBar').style.width = (seen.size/CH.length*100)+'%';
   $$('#gDots button').forEach((b,i) => { b.classList.toggle('on', i===cur); b.classList.toggle('seen', seen.has(i)); });
 }
 $('#gDots').innerHTML = NARR.map((n,i)=>`<button title="${n.t}" data-goto="${i}">${i+1}</button>`).join('');
 $('#chapGrid').innerHTML = NARR.slice(1).map((n,i)=>`<button data-goto="${i+1}"><small>${String(i+2).padStart(2,'0')}</small><b>${n.t}</b><span>${n.s}</span></button>`).join('');
+CH.forEach((s,i) => { if (i===0 || i===CH.length-1) return;
+  s.querySelector('.wrap').insertAdjacentHTML('beforeend', `<div class="nextc"><button data-goto="${i+1}"><span><small>Next chapter</small><b>${NARR[i+1].t}</b></span><span class="ar">→</span></button></div>`); });
+$('#more').addEventListener('click', () => scrollBy({top:innerHeight*.7, behavior:'smooth'}));
 $('#gPrev').addEventListener('click', () => goTo(cur-1, guided));
 $('#gNext').addEventListener('click', () => { $('#gNext').classList.remove('pulse'); goTo(cur+1, guided); });
 $('#gPlay').addEventListener('click', () => play(cur));
-function start(){ guided = true; if (HAS[0]) { goTo(0); play(0); } else goTo(1, true); }
+function start(){ const again = guided && cur===0; guided = true; if (HAS[0] && !again) { goTo(0); play(0); } else goTo(1, true); }   // second click skips the welcome
 $('#startBig').addEventListener('click', start); $('#startTop').addEventListener('click', start);
 document.addEventListener('click', e => {
   const g = e.target.closest('[data-goto]'); if (g){ goTo(+g.dataset.goto, guided); return; }
@@ -682,14 +758,15 @@ document.addEventListener('click', e => {
 let rq = 0;
 function onScroll(){
   if (rq) return; rq = requestAnimationFrame(() => { rq = 0; reveal();
-    const h = document.documentElement; $('#prog').style.width = (h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
-    let c = 0; CH.forEach((s,i) => { if (s.getBoundingClientRect().top < innerHeight*.45) c = i; });
-    if (innerHeight + scrollY >= h.scrollHeight - 4) c = CH.length-1;
-    if (c !== cur){ cur = c; seen.add(c); guideUI(); }
+    const h = document.documentElement, room = h.scrollHeight - h.clientHeight, f = room > 4 ? Math.min(1, scrollY/room) : 1;
+    $('#prog').style.width = ((cur+f)/CH.length*100)+'%';
+    topCta();
+    $('#more').classList.toggle('on', cur > 0 && room > 160 && scrollY < 60);
+    if (cur > 0 && cur < CH.length-1 && f > .97 && (playing !== cur || aud.paused)) $('#gNext').classList.add('pulse');
   });
 }
 addEventListener('scroll', onScroll, {passive:true}); addEventListener('resize', onScroll);
-guideUI();
+show(fromHash());
 
 /* ===== demo tour ===== */
 const TOUR = [
@@ -702,16 +779,26 @@ const TOUR = [
   ['Run it as the owner','Fee revenue by month, latest orders, and sliders to set your fee.',{view:'owner'}],
   ['Your idea: sell with AI','Pick a photo. GameSold recognizes the game, finds buyers, brings the highest offer and completes the sale. An optional extra, $3,000 in chapter 8.',{reset:1,view:'ai'}]
 ];
-let tIdx = 0; const frame = $('#demoFrame');
+let tIdx = 0, hints = true; const frame = $('#demoFrame'), tried = new Set();
+function tourUI(i){
+  tIdx = i; tried.add(i);
+  $$('#tour .tstep').forEach((b,j)=>{ b.classList.toggle('on', j===i); b.classList.toggle('seen', tried.has(j)); });
+  $('#tCount').textContent = `Explored ${tried.size} of ${TOUR.length}`; $('#tBar').style.width = tried.size/TOUR.length*100+'%';
+}
+const VIEW_STEP = {browse:0, item:1, checkout:3, order:4, seller:5, owner:6, ai:7};
+addEventListener('message', e => { if (e.source !== frame.contentWindow || !e.data || !e.data.gsView) return;
+  const v = e.data.gsView; tourUI(v==='checkout' && e.data.multi ? 2 : VIEW_STEP[v]); });
+$('#hintBtn').addEventListener('click', e => { hints = !hints; e.target.setAttribute('aria-pressed', hints); e.target.textContent = 'Hints '+(hints?'on':'off');
+  frame.contentWindow.postMessage({gs:{hints}}, location.origin); });
 function tourGo(i){
-  tIdx = (i+TOUR.length)%TOUR.length;
-  $$('#tour .tstep').forEach((b,j)=>b.classList.toggle('on', j===tIdx));
+  tourUI((i+TOUR.length)%TOUR.length);
   const send = () => { try{ frame.contentWindow.postMessage({gs:TOUR[tIdx][2]}, location.origin==='null'?'*':location.origin); }catch(e){} };
   if (frame.dataset.ready) send(); else frame.addEventListener('load', send, {once:true});
 }
-$('#tour').innerHTML = TOUR.map((t,i)=>`<button class="tstep ${i===0?'on':''}" data-t="${i}"><i>${i===7?'★':i+1}</i><div><b>${t[0]}</b><span>${t[1]}</span></div></button>`).join('') + `<div class="tctl"><button id="tPrev">← Back</button><button class="nx" id="tNext">Next step →</button></div>`;
+$('#tour').innerHTML = `<div class="tprog"><span id="tCount"></span><span class="pb"><i id="tBar"></i></span></div>` + TOUR.map((t,i)=>`<button class="tstep ${i===7?'star':''}" data-t="${i}"><i>${i===7?'★':i+1}</i><div><b>${t[0]}</b><span>${t[1]}</span></div></button>`).join('') + `<div class="tctl"><button id="tPrev">← Back</button><button class="nx" id="tNext">Next step →</button></div>`;
 $('#tour').addEventListener('click', e => { const b=e.target.closest('[data-t]'); if(b) tourGo(+b.dataset.t); if(e.target.id==='tNext') tourGo(tIdx+1); if(e.target.id==='tPrev') tourGo(tIdx-1); });
 frame.addEventListener('load', () => { frame.dataset.ready = 1; });
+tourUI(0);
 let dev = 'desk';
 function fit(){
   const scr = $('#screen'), br = $('#browser'), phone = dev==='phone' || innerWidth < 760;
@@ -722,6 +809,8 @@ function fit(){
 }
 $('#devSeg').addEventListener('click', e => { const b=e.target.closest('button'); if(!b) return; dev=b.dataset.d; $$('#devSeg button').forEach(x=>x.classList.toggle('on',x===b)); fit(); });
 addEventListener('resize', fit); fit();
+onShow = i => { if (i >= 1) frame.loading = 'eager'; if (i === 2) fit(); };
+onShow(cur);
 
 /* ===== money ===== */
 const P = {price:20, ship:5.5, fixed:.7, pct:5, deliv:'ship'};

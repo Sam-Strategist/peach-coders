@@ -300,6 +300,20 @@ input[type=range]{width:100%;accent-color:var(--gold);height:6px}
 .split b{display:block;font-size:20px;color:var(--text)}.split .g b{color:var(--green)}
 .aipanel .tl{padding:0 0 6px}
 .ainote{font-size:13px;color:var(--muted);margin-top:18px;line-height:1.6}
+/* guide ring */
+#coach{position:absolute;left:0;top:0;z-index:75;pointer-events:none;display:none}
+#coach.on{display:block}
+#coach .ring{position:absolute;border:3px solid #FF9466;border-radius:16px;animation:ring 1.5s ease-out infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,148,102,.65)}100%{box-shadow:0 0 0 20px rgba(255,148,102,0)}}
+#coach .say{position:absolute;white-space:nowrap;background:#FF9466;color:#1a0f08;font-weight:700;font-size:15px;line-height:1.3;padding:9px 16px;border-radius:999px;box-shadow:0 12px 34px rgba(0,0,0,.55);animation:sayb 1.5s ease-in-out infinite}
+#coach .say.up{animation-name:sayu}
+@keyframes sayb{50%{transform:translateY(7px)}}
+@keyframes sayu{50%{transform:translateY(-7px)}}
+#coachgo{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:54;display:none;border:0;background:#FF9466;color:#1a0f08;font-weight:700;font-size:15px;padding:12px 20px;border-radius:999px;white-space:nowrap;box-shadow:0 12px 34px rgba(0,0,0,.55);animation:gob 1.4s ease-in-out infinite}
+#coachgo.on{display:block}
+@keyframes gob{50%{transform:translate(-50%,6px)}}
+body.embed #coachgo{bottom:24px}
+@media(min-width:1000px){body.embed #coach .say,body.embed #coachgo{font-size:22px;padding:12px 22px}body.embed #coach .ring{border-width:4px}}
 body.embed{padding-bottom:0}
 body.embed .cbar,body.embed .notes{display:none!important}
 @media (max-width:1000px){
@@ -329,6 +343,7 @@ body.embed .cbar,body.embed .notes{display:none!important}
   .ltitle{font-size:27px}
   .kpi b{font-size:22px}
 }
+@media (max-width:365px){.avatar{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -404,6 +419,8 @@ body.embed .cbar,body.embed .notes{display:none!important}
 
 <div class="paying" id="paying"><div class="box"><div class="spin"></div><b>Processing payment…</b><p class="muted" style="font-size:13px;margin-top:6px">Demo only. No card is charged.</p></div></div>
 <div class="toast" id="toast"></div>
+<div id="coach" aria-hidden="true"><div class="ring"></div><div class="say"></div></div>
+<button id="coachgo"></button>
 <div class="modal" id="labelm" role="dialog" aria-label="Prepaid shipping label"><div class="lblwrap">
   <div class="lbl">
     <div class="hd"><b>G</b><div style="text-align:right"><div class="big">GROUND · PREPAID</div>Postage paid by buyer via GameSold</div></div>
@@ -735,7 +752,7 @@ function aiAct(a, v){
   if (a==='mode'){ ai.mode = v; renderAI(); const b = $(`[data-ai=mode][data-v=${v}]`); if (b) b.focus({preventScroll:true}); return; }
   if (a==='find'){ ai.stage = 3; ai.n = 0; }
   if (a==='accept'){ ai.stage = 4; ai.sale = 1; }
-  if (a==='sale'){ ai.sale++; renderAI(); const b = $('#ai .airow .btn'); if (b) b.focus({preventScroll:true}); return; }
+  if (a==='sale'){ ai.sale++; if (ai.sale===4) aiRuns++; renderAI(); const b = $('#ai .airow .btn'); if (b) b.focus({preventScroll:true}); return; }
   if (a==='label'){ label('dennis', aiBest()[0][0].toUpperCase()+'<br>EXAMPLE ADDRESS'); $('#labelm').classList.add('on'); return; }
   if (a==='again') aiReset();
   renderAI(true); aiPlay();
@@ -808,6 +825,7 @@ function renderAI(focus){
 
 /* ---------- router ---------- */
 const VIEWS = {browse:()=>{renderPlats();renderGrid()}, item:renderItem, checkout:renderCheckout, order:renderOrder, seller:renderSeller, owner:renderOwner, ai:()=>{aiReset();renderAI()}};
+let booted = false;
 function go(v, id){
   clearTimeout(aiT);
   if (id && +id!==state.id){ state.id = +id; state.extra = []; state.delivery = 'ship'; }
@@ -819,7 +837,57 @@ function go(v, id){
   document.querySelectorAll('.cbar [data-go]').forEach(b => b.classList.toggle('on', b.dataset.go===v));
   const cb = $('.cbar'), on = $('.cbar .on'); if (cb.scrollWidth > cb.clientWidth && on) cb.scrollLeft = on.offsetLeft - 60;
   window.scrollTo({top:0, behavior:'instant'});
+  if (booted && parent !== window) parent.postMessage({gsView:v, multi:state.extra.length>0}, location.origin);
+  booted = true; coach();
 }
+
+/* ---------- guide ring: always points at the next thing to click ---------- */
+let hintsOn = true, aiRuns = 0; const did = new Set();
+const PATH = {
+  browse: () => [['.hero .btn-red','Start here'], ['#grid [data-id="2"]','Open this game']],
+  item: () => [['#item .actions .btn-red','Buy it, fully protected']],
+  checkout: () => [['#paybtn','Pay. No card is charged']],
+  order: () => state.step>=5 ? [['#order [data-go=owner]','See what GameSold earned',1]] : [['#next','Move the order along',1]],
+  owner: () => [['#ff','Drag to set your fee'], ['.hbtn.sell','Now sell a game']],
+  seller: () => [['#labelbtn','Get the prepaid label'], ['#seller [data-go=ai]','Try your AI idea',1]],
+  ai: () => [
+    [['#ai [data-ai=pick]','Pick this photo',1]],
+    [],
+    aiRuns ? [['#ai [data-ai=mode][data-v=auto]','Let GameSold accept for you'], ['#ai [data-ai=find]','Find the buyer',1]]
+           : [['#aimin','Drag to set your lowest price'], ['#ai [data-ai=find]','Find the buyer',1]],
+    [['#ai [data-ai=accept]','Accept the highest offer',1]],
+    ai.sale<4 ? [['#ai [data-ai=sale]','Move the sale along',1]]
+      : aiRuns<2 ? [['#ai .airow [data-ai=again]','Now try automatic selling',1]] : [['#ai [data-go=owner]','See what GameSold earned',1]]
+  ][ai.stage]
+};
+function coachTarget(){
+  if (!hintsOn || $('#paying').classList.contains('on') || $('#notes').classList.contains('on')) return null;
+  if ($('#labelm').classList.contains('on')) return ['#labelx','Close the label'];
+  const v = $('.view.on').id.slice(2);
+  return PATH[v]().find(h => (h[2] || !did.has(h[0])) && $(h[0])) || null;   // third value: never retire this hint
+}
+function coach(){
+  const c = $('#coach'), b = $('#coachgo'), h = coachTarget(), off = () => { c.classList.remove('on'); b.classList.remove('on'); };
+  if (!h) return off();
+  const el = $(h[0]), r = el.getBoundingClientRect(); if (!r.width) return off();
+  const inBar = el.closest('header,.modal'), top = inBar ? 0 : $('header').offsetHeight, low = innerHeight - (inBar || document.body.classList.contains('embed') ? 0 : 76);
+  const mid = r.top + Math.min(r.height, 260)/2, out = mid < top ? 'up' : mid > low - 10 ? 'down' : '';
+  c.classList.toggle('on', !out); b.classList.toggle('on', !!out);
+  if (out){ const t = (out==='up'?'↑ ':'↓ ')+h[1]; if (b.textContent!==t) b.textContent = t; return; }
+  const pad = 7, ring = c.children[0], say = c.children[1], slim = h[0].startsWith('#ff') || h[0]==='#aimin';
+  const x = r.left-pad, y = r.top+scrollY-pad-(slim?8:0), w = r.width+pad*2, ht = r.height+pad*2+(slim?16:0);
+  ring.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${ht}px;border-radius:${Math.min(22, (parseFloat(getComputedStyle(el).borderRadius)||8)+pad)}px`;
+  if (say.textContent!==h[1]) say.textContent = h[1];
+  const sw = say.offsetWidth, sh = say.offsetHeight, above = inBar ? false : r.top - sh - 24 > top;
+  say.classList.toggle('up', above);
+  say.style.left = Math.max(10, Math.min(innerWidth-sw-10, r.left+r.width/2-sw/2))+'px';
+  say.style.top = (above ? y-sh-12 : y+ht+12)+'px';
+}
+setInterval(coach, 150); addEventListener('scroll', coach, {passive:true}); addEventListener('resize', coach);
+const retire = e => { const h = coachTarget(); if (h && e.target.closest(h[0])) did.add(h[0]); };
+document.addEventListener('click', retire, true); document.addEventListener('input', retire, true);
+$('#coachgo').addEventListener('click', () => { const h = coachTarget(); if (h) $(h[0]).scrollIntoView({block:'center', behavior:'smooth'}); });
+
 
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-ai],[data-go],[data-plat],[data-quick],[data-del],[data-pay],[data-toast],[data-add],#paybtn,#next,#restart,#notesbtn,#labelbtn,#labelx');
@@ -848,6 +916,7 @@ if (QS.get('embed')) document.body.classList.add('embed');
 window.addEventListener('message', e => {
   if (e.origin !== location.origin || !e.data || !e.data.gs) return;
   const m = e.data.gs;
+  if ('hints' in m) { hintsOn = m.hints; coach(); }
   if (m.reset) { state.extra = []; state.delivery = 'ship'; state.quick = null; $('#labelm').classList.remove('on'); }
   if (m.extra) { state.id = m.id||state.id; state.extra = m.extra; state.delivery = 'pickup'; }
   if (m.view) go(m.view, m.extra ? null : m.id);
