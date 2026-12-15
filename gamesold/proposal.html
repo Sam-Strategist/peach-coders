@@ -312,6 +312,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .sum .meta{font-size:13px;color:var(--faint);margin-top:6px;line-height:1.5}
 .sum .btn{width:100%;margin-top:18px}
 .sum .btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.xtra{font-size:14px;color:var(--muted);margin:22px 0 10px}
+.item .inc{display:block;font-size:13.5px;line-height:1.55;margin-top:8px}
 .proceed{display:none;margin-top:18px;gap:10px}
 .proceed.on{display:grid;animation:pop .4s var(--ease)}
 .proceed input,.proceed textarea{width:100%;border-radius:14px;border:1px solid var(--line2);background:rgba(244,236,228,.04);padding:14px 16px;font-size:15px;outline:none}
@@ -506,8 +508,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="ptabs" id="ptabs"></div>
     <div class="feats" id="feats"></div>
     <div class="extra">
-      <div><b>Not in this proposal (easy to add later)</b>Saved searches and alerts, wishlists, featured listings, promo codes, bulk listing tools.</div>
-      <div><b>Paid directly by GameSold to third parties</b>Card processing (Stripe), postage (paid by buyers at checkout), hosting, and app store accounts if you choose the mobile app (Apple $99 a year, Google Play $25 once).</div>
+      <div><b>Not in these three parts</b>Saved searches, alerts and wish lists come with the optional Sell with AI feature in chapter 8. Featured listings, promo codes and bulk listing tools are easy to add later.</div>
+      <div><b>Paid directly by GameSold to third parties</b>Card processing (Stripe), postage (paid by buyers at checkout), hosting, app store accounts if you choose the mobile app (Apple $99 a year, Google Play $25 once), and the AI service's charge for each photo if you choose Sell with AI.</div>
     </div>
   </div>
 </section>
@@ -543,6 +545,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div>
         <div class="items" id="items"></div>
         <div class="hint" id="hint"></div>
+        <div class="xtra">Optional extra</div>
+        <div class="items" id="aiItem"></div>
       </div>
       <div class="card sum" id="sum">
         <div id="sumBody"></div>
@@ -556,7 +560,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <div class="done" id="done"><div class="ok">✓</div><h3>Thank you, <span id="dName"></span>!</h3><p class="note" style="font-size:14.5px;color:var(--muted)">Your choice is on its way to Sam. He'll reply with your agreement and next steps.</p></div>
       </div>
     </div>
-    <p class="note">Fixed prices for the scope in chapter 6. Payment schedule is set out in your agreement.</p>
+    <p class="note">Fixed prices for the scope in chapter 6 and the optional extra above. Payment schedule is set out in your agreement.</p>
     <div class="close rv">
       <h2>GameSold already has the community. <em>Let's give it the marketplace.</em></h2>
       <p class="lede" style="margin:0 auto">Questions before you choose? Reply to our email or write to <a href="mailto:sam@peachcoders.com?subject=GameSold%20proposal" style="color:var(--peach)">sam@peachcoders.com</a>.</p>
@@ -696,7 +700,7 @@ const TOUR = [
   ['Follow the order','Money is held until the buyer confirms. Click the red button to move the order along.',{view:'order',step:2}],
   ['Ship it as the seller','"You receive $25.00", and a prepaid label with a QR code. No postage to buy.',{view:'seller',label:1}],
   ['Run it as the owner','Fee revenue by month, latest orders, and sliders to set your fee.',{view:'owner'}],
-  ['Your idea: sell with AI','Pick a photo. GameSold recognizes the game, finds buyers, brings the highest offer and completes the sale. An addition to the plan below.',{reset:1,view:'ai'}]
+  ['Your idea: sell with AI','Pick a photo. GameSold recognizes the game, finds buyers, brings the highest offer and completes the sale. An optional extra, $3,000 in chapter 8.',{reset:1,view:'ai'}]
 ];
 let tIdx = 0; const frame = $('#demoFrame');
 function tourGo(i){
@@ -785,13 +789,15 @@ build();
 /* ===== pricing state ===== */
 let sel = new Set(['W','A','M']);
 const ORDER = ['W','A','M'];
+const AI_PRICE = 3000; let aiOn = false;   // optional extra, needs the Web Application
 function priceOf(s){
   const k = ORDER.filter(x=>s.has(x)).join('');
   const reg = ORDER.filter(x=>s.has(x)).reduce((a,x)=>a+PARTS[x].p,0);
   const offer = {WA:6000, WAM:12000}[k];
-  return {k, reg, price: offer ?? reg, offer: !!offer};
+  const x = aiOn ? AI_PRICE : 0;
+  return {k, reg: reg+x, price: (offer ?? reg)+x, offer: !!offer};
 }
-function pkgName(s){ const k=ORDER.filter(x=>s.has(x)); return k.length===3?'Website + Web App + Mobile App':k.map(x=>PARTS[x].n).join(' + ')||'Nothing selected'; }
+function pkgName(s){ const k=ORDER.filter(x=>s.has(x)); return (k.length===3?'Website + Web App + Mobile App':k.map(x=>PARTS[x].n).join(' + ')||'Nothing selected') + (aiOn?' + Sell with AI':''); }
 
 /* ===== timeline ===== */
 const PH = [
@@ -833,7 +839,7 @@ function timeline(){
   const p = placed[phSel];
   $('#gdetail').innerHTML = `<div><h4>${p.n}: what we do</h4>${p.d}</div><div><h4>What we need from you</h4>${p.y}</div>`;
   $('#launchDate').textContent = L.toLocaleDateString('en-US',{month:'long',year:'numeric'});
-  $('#launchP').textContent = `About ${total} weeks from kickoff.` + (sel.has('A') ? ' A private beta comes first, so launch day starts with real listings and reviews.' : '');
+  $('#launchP').textContent = `About ${total} weeks from kickoff.` + (sel.has('A') ? ' A private beta comes first, so launch day starts with real listings and reviews.' : '') + (aiOn ? ' Sell with AI adds time to this plan. We\'ll confirm the new date in your agreement.' : '');
   return {total, L};
 }
 $('#kick').addEventListener('click', e => { const b=e.target.closest('[data-k]'); if(b){ kSel=+b.dataset.k; timeline(); pricing(); } });
@@ -844,18 +850,19 @@ function pricing(){
   const P2 = priceOf(sel), T = timeline();
   $$('#bundles .bundle').forEach(b => b.classList.toggle('on', b.dataset.b===P2.k));
   $('#items').innerHTML = ORDER.map(k => `<button class="item ${sel.has(k)?'on':''}" data-it="${k}"><span class="box">✓</span><div><b>${PARTS[k].ic} ${PARTS[k].n}</b><span>${PARTS[k].d} · <span class="lk" data-see="${k}">what's included</span></span></div><span class="ip">${usd(PARTS[k].p,0)}</span></button>`).join('');
+  $('#aiItem').innerHTML = `<button class="item ${aiOn?'on':''}" data-aix aria-pressed="${aiOn}"><span class="box">✓</span><div><b>✨ Sell with AI</b><span>Recognizes the game from a photo, finds buyers and brings the highest offer · <span class="lk" data-aidemo>try the demo</span></span><span class="inc">Includes wish lists, saved searches, buyer alerts and automatic accept. Needs the Web Application. GameSold pays the AI service's charge for each photo.</span></div><span class="ip">${usd(AI_PRICE,0)}</span></button>`;
   // helpful nudges
   const h = $('#hint'); let msg = '', act = null;
   if (P2.k==='A'){ msg = '🎄 Add the Website at no extra cost. With the Christmas offer, both are $6,000.'; act = ['Add the Website','WA']; }
   else if (P2.k==='W'){ msg = 'The website alone can\'t take payments. Add the Web Application for $3,000 more and get the full marketplace.'; act = ['Add the Web App','WA']; }
   else if (P2.k==='AM'){ msg = '🎄 Add the Website and pay $3,000 less: all three are $12,000.'; act = ['Add the Website','WAM']; }
   h.classList.toggle('on', !!msg); h.innerHTML = msg ? `<span style="flex:1;min-width:200px">${msg}</span><button data-bset="${act[1]}">${act[0]}</button>` : '';
-  const lines = ORDER.filter(k=>sel.has(k)).map(k=>`<div class="sline"><span>${PARTS[k].n}</span><b>${usd(PARTS[k].p,0)}</b></div>`).join('');
+  const lines = ORDER.filter(k=>sel.has(k)).map(k=>`<div class="sline"><span>${PARTS[k].n}</span><b>${usd(PARTS[k].p,0)}</b></div>`).join('') + (aiOn?`<div class="sline"><span>Sell with AI</span><b>${usd(AI_PRICE,0)}</b></div>`:'');
   $('#sumBody').innerHTML = sel.size ? `<h3>Your package</h3>${lines}
       ${P2.offer?`<div class="sline sv"><span>🎄 Christmas offer</span><b>−${usd(P2.reg-P2.price,0)}</b></div>`:''}
       <div class="stotal"><span>Total</span><b>${usd(P2.price,0)}</b></div>
       ${P2.offer?`<div class="sline reg"><span>Regular price</span><s>${usd(P2.reg,0)}</s></div>`:''}
-      <p class="meta">Estimated launch: ${T.L.toLocaleDateString('en-US',{month:'long',year:'numeric'})} (kickoff ${new Date(...KICK[kSel],1).toLocaleDateString('en-US',{month:'long'})}).</p>
+      <p class="meta">Estimated launch: ${T.L.toLocaleDateString('en-US',{month:'long',year:'numeric'})} (kickoff ${new Date(...KICK[kSel],1).toLocaleDateString('en-US',{month:'long'})}).${aiOn?' Sell with AI adds time. We\'ll confirm the new date in your agreement.':''}</p>
       <button class="btn p" id="goProceed">Proceed with this package →</button>`
     : `<h3>Your package</h3><p class="meta" style="font-size:14px">Pick a bundle above, or tick the parts you want.</p>`;
 }
@@ -863,9 +870,11 @@ function setSel(k){ sel = new Set(k.split('')); $('#proceed').classList.remove('
 $('#bundles').addEventListener('click', e => { const b=e.target.closest('[data-b]'); if(b) setSel(b.dataset.b); });
 document.addEventListener('click', e => {
   const s = e.target.closest('[data-see]'); if (s){ e.stopPropagation(); bTab=s.dataset.see; build(); goTo(5); return; }
+  if (e.target.closest('[data-aidemo]')){ e.stopPropagation(); goTo(2); tourGo(7); return; }
+  if (e.target.closest('[data-aix]')){ aiOn = !aiOn; if (aiOn) sel.add('A'); $('#proceed').classList.remove('on'); pricing(); $('[data-aix]').focus({preventScroll:true}); return; }
   const it = e.target.closest('[data-it]'); if (it){ const k=it.dataset.it; sel.has(k)?sel.delete(k):sel.add(k);
     if (k==='M' && sel.has('M') && !sel.has('A')) sel.add('A');   // the apps run on the web application
-    if (k==='A' && !sel.has('A')) sel.delete('M');
+    if (k==='A' && !sel.has('A')){ sel.delete('M'); aiOn = false; }
     $('#proceed').classList.remove('on'); pricing(); return; }
   const bs = e.target.closest('[data-bset]'); if (bs){ setSel(bs.dataset.bset); return; }
   if (e.target.closest('#goProceed')){ $('#proceed').classList.add('on'); e.target.closest('#goProceed').style.display='none'; $('#pName').value = $('#pName').value || (saved&&saved.name)||''; ($('#pName').value?$('#pEmail'):$('#pName')).focus(); return; }
@@ -876,7 +885,7 @@ $('#pSend').addEventListener('click', async () => {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ err.textContent='Please check your email address.'; return; }
   err.textContent=''; const P2 = priceOf(sel), b=$('#pSend'); b.disabled=true; b.textContent='Sending…';
   const payload = {_subject:`GameSold: ${name} chose ${pkgName(sel)} (${usd(P2.price,0)})`, _template:'table', Name:name, Email:email,
-    Package:pkgName(sel), Price:usd(P2.price,0), 'Regular price':usd(P2.reg,0), 'Christmas offer':P2.offer?'Yes':'No',
+    Package:pkgName(sel), Price:usd(P2.price,0), 'Regular price':usd(P2.reg,0), 'Christmas offer':P2.offer?'Yes':'No', 'Sell with AI':aiOn?`Yes (${usd(AI_PRICE,0)})`:'No',
     'Preferred kickoff':new Date(...KICK[kSel],1).toLocaleDateString('en-US',{month:'long',year:'numeric'}),
     'Fee they liked':`${usd(P.fixed)} + ${P.pct}%`, Message:$('#pMsg').value.trim()||'(none)', Sent:new Date().toString()};
   let ok = false;
