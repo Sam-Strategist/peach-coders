@@ -328,6 +328,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .bundle .pr{display:flex;align-items:baseline;gap:12px;margin-top:18px;flex-wrap:wrap}
 .bundle .pr b{font-family:var(--display);font-size:52px;letter-spacing:-.05em;line-height:1}
 .bundle .pr s{font-size:20px;color:var(--faint)}
+.was{font-weight:500;font-size:.8em;opacity:.6;margin-right:4px}
 .bundle .save{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--green);background:rgba(47,208,123,.12);padding:5px 11px;border-radius:999px}
 .bundle .pick{position:absolute;left:26px;bottom:24px}
 .or{display:flex;align-items:center;gap:14px;margin:26px 0 14px;font-size:13px;color:var(--faint);letter-spacing:.12em;text-transform:uppercase}
@@ -407,6 +408,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .gnext{height:44px;padding:0 14px}.gnext .nm{display:none}
   .close{padding:34px 20px}
   .bundle .pr b{font-size:44px}
+  .item .ip{text-align:right}.item .ip .was{display:block;margin:0}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 </style>
@@ -583,11 +585,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <div class="chap"><div class="kicker"><span class="n">08</span>Pricing</div></div>
     <h2 class="rv">Simple, fixed prices. <em>Pick and proceed.</em></h2>
-    <div class="xmas rv">🎄 Christmas offer: save up to $6,000</div>
+    <div class="xmas rv">🎄 Christmas offer: 50% off the Website, Web Application and Sell with AI</div>
     <div class="narrwrap" style="margin-top:18px"></div>
     <div class="bundles" id="bundles">
-      <button class="bundle" data-b="WA"><span class="rib">Christmas</span><small>Launch the marketplace</small><h3>Website + Web Application</h3><div class="inc">Everything to buy, sell, pay, ship and run GameSold online.</div><div class="pr"><b>$6,000</b><s>$9,000</s></div><span class="save">You save $3,000</span></button>
-      <button class="bundle" data-b="WAM"><span class="rib">Best value</span><small>The complete GameSold</small><h3>Website + Web App + Mobile App</h3><div class="inc">The full marketplace, plus GameSold on iPhone and Android.</div><div class="pr"><b>$12,000</b><s>$18,000</s></div><span class="save">You save $6,000</span></button>
+      <button class="bundle" data-b="WA"><span class="rib">Christmas</span><small>Launch the marketplace</small><h3>Website + Web Application</h3><div class="inc">Everything to buy, sell, pay, ship and run GameSold online.</div><div class="pr"><b>$3,000</b><s>$6,000</s></div><span class="save">50% off: you save $3,000</span></button>
+      <button class="bundle" data-b="WAM"><span class="rib">Best value</span><small>The complete GameSold</small><h3>Website + Web App + Mobile App</h3><div class="inc">The full marketplace, plus GameSold on iPhone and Android.</div><div class="pr"><b>$12,000</b><s>$15,000</s></div><span class="save">You save $3,000</span></button>
     </div>
     <div class="or">or pick individual parts</div>
     <div class="picker">
@@ -641,7 +643,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  {"t":"Shipping","s":"The Vinted way","f":"audio/gs-05-shipping.mp3","x":"You asked how Vinted pays for shipping. The answer is simple: nobody at GameSold touches a package. The buyer pays a flat shipping price at checkout. GameSold buys the prepaid label automatically, at discounted business rates. The seller packs the game in a padded mailer, prints the label or shows a QR code at the post office, and drops it off. Tracking updates the order by itself, and the seller is paid when the buyer confirms. One game ships. Two or more games from the same seller become a local pickup, just as you described, still paid and protected with a four-digit code at the meetup."},
  {"t":"What we'll build","s":"Three parts","f":"audio/gs-06-build.mp3","x":"There are three parts we can build, and you choose which ones. The Website is GameSold's public face: the homepage, how it works, buyer protection, help and policy pages, all set up to be found on Google. The Web Application is the marketplace itself: accounts, listings, checkout, payments and payouts, shipping labels, local pickup, reviews, and your owner dashboard. And the Mobile Application puts GameSold on iPhone and Android, with listing straight from the phone's camera and instant notifications. Click each part to see exactly what's included."},
  {"t":"Timeline","s":"Kickoff to launch","f":"audio/gs-07-timeline.mp3","x":"Here's how long it takes. Pick a kickoff month, and the dates update. The plan follows the package you choose in the next chapter. The website and web application together take about five months. The mobile apps add about seven weeks. Click any phase to see what we do and what we'll need from you. Before launch, a private beta with your most active members means launch day starts with real listings and real reviews."},
- {"t":"Pricing","s":"Pick and proceed","f":"audio/gs-08-pricing.mp3","x":"And finally, pricing. Each part has a simple, fixed price. The Website is three thousand dollars, the Web Application six thousand, and the Mobile Application nine thousand. For Christmas, we're offering two bundles. The Website and Web Application together are six thousand dollars instead of nine thousand. And everything, the website, the web application and the mobile apps, is twelve thousand dollars instead of eighteen thousand. Pick what you'd like to build, check the summary, and click Proceed. I'll come back to you with your agreement and the next steps. Dennis, GameSold already has the community. Let's give it the marketplace it deserves. Talk soon."}
+ {"t":"Pricing","s":"Pick and proceed","f":"","x":"And finally, pricing. Each part has a simple, fixed price, and our Christmas offer takes fifty percent off three of them. The Website is fifteen hundred dollars instead of three thousand. The Web Application is also fifteen hundred instead of three thousand. And so is Sell with AI, the feature that came from your idea. Together, those three are four thousand five hundred dollars instead of nine thousand. The Mobile Application is nine thousand dollars, and you can add it whenever you're ready. Pick what you'd like to build, check the summary, and click Proceed. I'll come back to you with your agreement and the next steps. Dennis, GameSold already has the community. Let's give it the marketplace it deserves. Talk soon."}
 ]
 </script>
 
@@ -677,6 +679,7 @@ CH.forEach((sec, i) => {
 });
 // check which audio files exist
 NARR.forEach((n, i) => {
+  if (!n.f){ HAS[i] = false; return; }   // no recording yet: the chapter shows its text
   const a = new Audio(); a.preload = 'metadata';
   a.addEventListener('loadedmetadata', () => { HAS[i] = true; const m = Math.round(a.duration); $$(`.narr[data-i="${i}"]`).forEach(c => { c.classList.add('has'); c.querySelector('.lbl').textContent = `Listen · ${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`; }); guideUI(); });
   a.addEventListener('error', () => { HAS[i] = false; guideUI(); });
@@ -777,7 +780,7 @@ const TOUR = [
   ['Follow the order','Money is held until the buyer confirms. Click the red button to move the order along.',{view:'order',step:2}],
   ['Ship it as the seller','"You receive $25.00", and a prepaid label with a QR code. No postage to buy.',{view:'seller',label:1}],
   ['Run it as the owner','Fee revenue by month, latest orders, and sliders to set your fee.',{view:'owner'}],
-  ['Your idea: sell with AI','Pick a photo. GameSold recognizes the game, finds buyers, brings the highest offer and completes the sale. An optional extra, $3,000 in chapter 8.',{reset:1,view:'ai'}]
+  ['Your idea: sell with AI','Pick a photo. GameSold recognizes the game, finds buyers, brings the highest offer and completes the sale. An optional extra, $1,500 with the Christmas offer in chapter 8.',{reset:1,view:'ai'}]
 ];
 let tIdx = 0, hints = true; const frame = $('#demoFrame'), tried = new Set();
 function tourUI(i){
@@ -841,14 +844,14 @@ setInterval(() => { if (innerWidth < 760 || matchMedia('(prefers-reduced-motion:
 
 /* ===== build ===== */
 const PARTS = {
-  W:{n:'Website',ic:'🌐',p:3000,d:'GameSold\'s public face',f:[
+  W:{n:'Website',ic:'🌐',p:3000,c:1500,d:'GameSold\'s public face',f:[
     ['New homepage','Your GameSold look, refreshed, with clear "Shop" and "Sell" paths.'],
     ['How it works and Buyer Protection pages','Explain buying, selling, fees, shipping and pickup in plain words.'],
     ['Help center and FAQ','Answers to common questions, so you get fewer emails.'],
     ['Policy pages','Terms, Privacy, Buyer Protection and seller rules, ready for your lawyer to review.'],
     ['Found on Google','Fast pages, search-friendly titles and a sitemap, with old links redirected.'],
     ['Works on every screen','Phone, tablet and computer.']]},
-  A:{n:'Web Application',ic:'🛒',p:6000,d:'The marketplace itself',f:[
+  A:{n:'Web Application',ic:'🛒',p:3000,c:1500,d:'The marketplace itself',f:[
     ['Accounts and listings','Sign up, list a game in about a minute with photos, edit or remove it.'],
     ['Search and clean filters','One tidy list of platforms and genres. Games Near Me, Recently Added and Prized Games included.'],
     ['Checkout with Buyer Protection','Card, Apple Pay and Google Pay, with the buyer fee and sales tax added automatically.'],
@@ -859,7 +862,7 @@ const PARTS = {
     ['Reviews and claims','Ratings from real sales, and a refund if a game isn\'t as described.'],
     ['Owner dashboard','Revenue, orders, claims, members and fee settings in one place.'],
     ['Your existing members and listings','Moved over from the current site.']]},
-  M:{n:'Mobile Application',ic:'📱',p:9000,d:'GameSold on iPhone and Android',f:[
+  M:{n:'Mobile Application',ic:'📱',p:9000,c:9000,d:'GameSold on iPhone and Android',f:[
     ['iPhone and Android apps','Published on the App Store and Google Play under GameSold\'s name.'],
     ['List from the camera','Snap photos and list a game in seconds.'],
     ['Instant notifications','New offers, messages, sales and "your game shipped".'],
@@ -867,9 +870,10 @@ const PARTS = {
     ['Apple Pay and Google Pay','One-tap checkout with Buyer Protection.'],
     ['Pickup codes and labels in the app','Show the label QR code at the post office straight from the phone.']]}
 };
+const was = (reg, now) => (now<reg ? `<s class="was">${usd(reg,0)}</s> ` : '') + usd(now,0);   // Christmas offer: c is the price now, p the regular price
 let bTab = 'A';
 function build(){
-  $('#ptabs').innerHTML = Object.entries(PARTS).map(([k,p])=>`<button class="ptab ${k===bTab?'on':''}" data-pt="${k}"><span class="pr">${usd(p.p,0)}</span><span class="ic">${p.ic}</span><b>${p.n}</b><span>${p.d}</span></button>`).join('');
+  $('#ptabs').innerHTML = Object.entries(PARTS).map(([k,p])=>`<button class="ptab ${k===bTab?'on':''}" data-pt="${k}"><span class="pr">${was(p.p,p.c)}</span><span class="ic">${p.ic}</span><b>${p.n}</b><span>${p.d}</span></button>`).join('');
   $('#feats').innerHTML = PARTS[bTab].f.map((f,i)=>`<div class="feat" style="animation-delay:${i*.035}s"><i>✓</i><div><b>${f[0]}</b><p>${f[1]}</p></div></div>`).join('');
 }
 $('#ptabs').addEventListener('click', e => { const b=e.target.closest('[data-pt]'); if(b){ bTab=b.dataset.pt; build(); } });
@@ -878,13 +882,13 @@ build();
 /* ===== pricing state ===== */
 let sel = new Set(['W','A','M']);
 const ORDER = ['W','A','M'];
-const AI_PRICE = 3000; let aiOn = false;   // optional extra, needs the Web Application
+const AI_REG = 3000, AI_PRICE = 1500; let aiOn = false;   // optional extra, needs the Web Application
 function priceOf(s){
   const k = ORDER.filter(x=>s.has(x)).join('');
   const reg = ORDER.filter(x=>s.has(x)).reduce((a,x)=>a+PARTS[x].p,0);
-  const offer = {WA:6000, WAM:12000}[k];
-  const x = aiOn ? AI_PRICE : 0;
-  return {k, reg: reg+x, price: (offer ?? reg)+x, offer: !!offer};
+  const now = ORDER.filter(x=>s.has(x)).reduce((a,x)=>a+PARTS[x].c,0);
+  const R = reg+(aiOn?AI_REG:0), N = now+(aiOn?AI_PRICE:0);
+  return {k, reg: R, price: N, offer: N<R};
 }
 function pkgName(s){ const k=ORDER.filter(x=>s.has(x)); return (k.length===3?'Website + Web App + Mobile App':k.map(x=>PARTS[x].n).join(' + ')||'Nothing selected') + (aiOn?' + Sell with AI':''); }
 
@@ -938,15 +942,15 @@ $('#gantt').addEventListener('click', e => { const r=e.target.closest('[data-p]'
 function pricing(){
   const P2 = priceOf(sel), T = timeline();
   $$('#bundles .bundle').forEach(b => b.classList.toggle('on', b.dataset.b===P2.k));
-  $('#items').innerHTML = ORDER.map(k => `<button class="item ${sel.has(k)?'on':''}" data-it="${k}"><span class="box">✓</span><div><b>${PARTS[k].ic} ${PARTS[k].n}</b><span>${PARTS[k].d} · <span class="lk" data-see="${k}">what's included</span></span></div><span class="ip">${usd(PARTS[k].p,0)}</span></button>`).join('');
-  $('#aiItem').innerHTML = `<button class="item ${aiOn?'on':''}" data-aix aria-pressed="${aiOn}"><span class="box">✓</span><div><b>✨ Sell with AI</b><span>Recognizes the game from a photo, finds buyers and brings the highest offer · <span class="lk" data-aidemo>try the demo</span></span><span class="inc">Includes wish lists, saved searches, buyer alerts and automatic accept. Needs the Web Application. GameSold pays the AI service's charge for each photo.</span></div><span class="ip">${usd(AI_PRICE,0)}</span></button>`;
+  $('#items').innerHTML = ORDER.map(k => `<button class="item ${sel.has(k)?'on':''}" data-it="${k}"><span class="box">✓</span><div><b>${PARTS[k].ic} ${PARTS[k].n}</b><span>${PARTS[k].d} · <span class="lk" data-see="${k}">what's included</span></span></div><span class="ip">${was(PARTS[k].p,PARTS[k].c)}</span></button>`).join('');
+  $('#aiItem').innerHTML = `<button class="item ${aiOn?'on':''}" data-aix aria-pressed="${aiOn}"><span class="box">✓</span><div><b>✨ Sell with AI</b><span>Recognizes the game from a photo, finds buyers and brings the highest offer · <span class="lk" data-aidemo>try the demo</span></span><span class="inc">Includes wish lists, saved searches, buyer alerts and automatic accept. Needs the Web Application. GameSold pays the AI service's charge for each photo.</span></div><span class="ip">${was(AI_REG,AI_PRICE)}</span></button>`;
   // helpful nudges
   const h = $('#hint'); let msg = '', act = null;
-  if (P2.k==='A'){ msg = '🎄 Add the Website at no extra cost. With the Christmas offer, both are $6,000.'; act = ['Add the Website','WA']; }
-  else if (P2.k==='W'){ msg = 'The website alone can\'t take payments. Add the Web Application for $3,000 more and get the full marketplace.'; act = ['Add the Web App','WA']; }
-  else if (P2.k==='AM'){ msg = '🎄 Add the Website and pay $3,000 less: all three are $12,000.'; act = ['Add the Website','WAM']; }
+  if (P2.k==='A'){ msg = '🎄 Add the Website for $1,500. With the Christmas offer, both are $3,000.'; act = ['Add the Website','WA']; }
+  else if (P2.k==='W'){ msg = 'The website alone can\'t take payments. Add the Web Application for $1,500 more and get the full marketplace.'; act = ['Add the Web App','WA']; }
+  else if (P2.k==='AM'){ msg = '🎄 Add the Website for $1,500. With the Christmas offer, all three are $12,000.'; act = ['Add the Website','WAM']; }
   h.classList.toggle('on', !!msg); h.innerHTML = msg ? `<span style="flex:1;min-width:200px">${msg}</span><button data-bset="${act[1]}">${act[0]}</button>` : '';
-  const lines = ORDER.filter(k=>sel.has(k)).map(k=>`<div class="sline"><span>${PARTS[k].n}</span><b>${usd(PARTS[k].p,0)}</b></div>`).join('') + (aiOn?`<div class="sline"><span>Sell with AI</span><b>${usd(AI_PRICE,0)}</b></div>`:'');
+  const lines = ORDER.filter(k=>sel.has(k)).map(k=>`<div class="sline"><span>${PARTS[k].n}</span><b>${usd(PARTS[k].p,0)}</b></div>`).join('') + (aiOn?`<div class="sline"><span>Sell with AI</span><b>${usd(AI_REG,0)}</b></div>`:'');
   $('#sumBody').innerHTML = sel.size ? `<h3>Your package</h3>${lines}
       ${P2.offer?`<div class="sline sv"><span>🎄 Christmas offer</span><b>−${usd(P2.reg-P2.price,0)}</b></div>`:''}
       <div class="stotal"><span>Total</span><b>${usd(P2.price,0)}</b></div>
