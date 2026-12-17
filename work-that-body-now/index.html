@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Work That Body Now App Proposal | Kinetic Digital Publishers</title>
+<meta name="robots" content="noindex, nofollow">
+<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","wy5ac1sz4o");</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');</script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#C2405F;--pink-light:#F49EA9;--pink-deep:#B8375A;--pink-soft:#FCD9DE;--ink:#1F1C22;
+  --gradient:linear-gradient(135deg,#F49EA9 0%,#E06A82 50%,#C2405F 100%);
+  --gradient-soft:linear-gradient(135deg,rgba(244,158,169,0.08) 0%,rgba(194,64,95,0.04) 100%);
+  --glow:rgba(194,64,95,0.18);--glow-strong:rgba(224,106,130,0.30);
+  --green:#3E9B48;--gold:#B8862E;--red:#D6334A;--purple:#9B6FC0;--blue:#6495ED;
+  --bg:#FFF6F4;--bg-card:#fff;--bg-deep:#FFEEF0;
+  --text:#26222B;--text-dim:#55505F;--text-muted:#837E8F;--text-faint:#B4AFBF;
+  --border:rgba(194,64,95,0.09);--border-light:rgba(194,64,95,0.06);--border-accent:rgba(194,64,95,0.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.78;font-size:20px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--pink-soft);color:var(--pink-deep)}
+.container{max-width:920px;margin:0 auto;padding:0 28px}
+@keyframes ambientGlow{0%,100%{opacity:0.6}50%{opacity:1}}
+/* TOPBAR */
+.topbar{position:sticky;top:0;z-index:900;background:rgba(255,246,244,0.92);backdrop-filter:blur(24px);border-bottom:1px solid var(--border)}
+.topbar-inner{max-width:1100px;margin:0 auto;padding:12px 28px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:700;font-size:14px;letter-spacing:0.5px;text-transform:uppercase;color:var(--text-dim)}
+.brand em{font-style:normal;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin:0 4px}
+/* LEFT MENU + NARRATION */
+#side-nav{position:fixed;left:0;top:0;bottom:0;width:272px;z-index:950;background:var(--bg-card);border-right:1px solid var(--border-accent);display:flex;flex-direction:column}
+.sn-head{padding:18px 20px 14px;border-bottom:1px solid var(--border)}
+.sn-head h4{font-family:'DM Serif Display',serif;font-size:19px;line-height:1.2;font-weight:400;color:var(--text)}
+.sn-head p{font-size:12px;color:var(--text-muted);line-height:1.4;margin-top:2px}
+.sn-player{display:none;padding:12px 20px;border-bottom:1px solid var(--border);align-items:center;gap:12px}
+body.has-narration .sn-player{display:flex}
+.play-btn{width:40px;height:40px;border-radius:50%;background:var(--pink);color:#fff;border:none;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.play-btn:hover{background:var(--pink-deep)}
+.play-btn svg{width:17px;height:17px;fill:currentColor}
+.play-btn .i-pause,.is-playing .play-btn .i-play{display:none}
+.is-playing .play-btn .i-pause{display:block}
+.sn-prog{flex:1;min-width:0}
+.sn-now{font-size:12px;font-weight:600;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sn-bar{height:14px;display:flex;align-items:center;cursor:pointer}
+.sn-bar span{display:block;width:100%;height:4px;border-radius:2px;background:rgba(194,64,95,0.14);overflow:hidden}
+.sn-bar i{display:block;height:100%;width:0;background:var(--pink)}
+.sn-time{font-size:11px;line-height:1.2;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.sn-list{list-style:none;flex:1;overflow-y:auto;padding:8px 0 20px}
+.sn-list a{display:flex;align-items:baseline;gap:10px;padding:7px 20px;font-size:14px;line-height:1.35;color:var(--text-dim)}
+.sn-list a:hover{background:var(--bg);color:var(--pink)}
+.sn-list a.active{background:var(--bg-deep);color:var(--pink-deep);font-weight:600}
+.sn-list .n{width:20px;flex-shrink:0;font-size:12px;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.sn-list a.active .n{color:inherit}
+.sn-list a.speaking::after{content:'\25B6';font-size:9px;margin-left:auto}
+#side-nav a:focus-visible,.play-btn:focus-visible,.menu-btn:focus-visible{outline:2px solid var(--pink);outline-offset:-2px}
+.menu-btn{display:none;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 10px;border:1px solid var(--border-accent);border-radius:10px;background:var(--bg-card);color:var(--text);font:600 14px 'DM Sans',sans-serif;cursor:pointer}
+.menu-btn svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none}
+.topbar .play-btn{display:none}
+.nav-scrim{display:none;position:fixed;inset:0;z-index:940;background:rgba(31,28,34,0.4)}
+@media(min-width:1100px){body:not(.proposal-locked){padding-left:272px}}
+@media(max-width:1099px){
+  #side-nav{width:min(300px,86vw);transform:translateX(-100%);visibility:hidden;transition:transform 0.25s ease,visibility 0.25s}
+  body.menu-open #side-nav{transform:none;visibility:visible;box-shadow:0 0 40px rgba(31,28,34,0.18)}
+  body.menu-open .nav-scrim{display:block}
+  .menu-btn{display:inline-flex}
+  .topbar-inner{justify-content:flex-start;gap:14px;padding:8px 16px}
+  .brand{flex:1;min-width:0;font-size:12px;line-height:1.35}
+  body.has-narration .topbar .play-btn{display:flex}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#side-nav{transition:none}}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;min-height:100vh;display:flex;align-items:center}
+.hero-bg{position:absolute;inset:0}
+.hero-bg::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 20% 30%,rgba(244,158,169,0.2) 0%,transparent 55%),radial-gradient(ellipse at 80% 70%,rgba(255,214,222,0.2) 0%,transparent 55%),radial-gradient(ellipse at 50% 50%,rgba(224,106,130,0.06) 0%,transparent 70%);animation:ambientGlow 6s ease-in-out infinite}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,transparent 30%,transparent 70%,var(--bg) 100%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(194,64,95,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(194,64,95,0.03) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse at center,black 40%,transparent 80%)}
+.hero-inner{position:relative;z-index:2;padding:120px 0 100px;width:100%}
+.hero-tag{display:inline-flex;align-items:center;gap:10px;padding:7px 16px;border-radius:999px;background:rgba(244,158,169,0.08);border:1px solid var(--border-accent);color:var(--pink);font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:32px;font-family:'JetBrains Mono',monospace}
+.hero-tag .dot{width:6px;height:6px;border-radius:50%;background:var(--pink);box-shadow:0 0 10px var(--pink-light);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(42px,7vw,80px);line-height:1.05;margin-bottom:32px}
+.hero h1 em{font-style:italic;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:22px;color:var(--text-dim);max-width:680px;line-height:1.6;margin-bottom:48px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:32px;margin-top:48px;padding-top:32px;border-top:1px solid var(--border)}
+.hero-meta-item{display:flex;flex-direction:column;gap:6px}
+.hero-meta-item .label{font-size:10px;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;font-family:'JetBrains Mono',monospace}
+.hero-meta-item .value{font-size:15px;color:var(--text);font-weight:600}
+.hero-meta-item .value em{font-style:normal;color:var(--pink)}
+/* SECTIONS */
+section{padding:80px 0;position:relative}
+.section-label{display:inline-flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--pink);margin-bottom:14px}
+.section-label::before{content:'';width:24px;height:1px;background:var(--gradient)}
+.section-title{font-family:'DM Serif Display',serif;font-size:clamp(32px,4.5vw,52px);line-height:1.1;margin-bottom:20px}
+.section-title em{font-style:italic;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.section-lead{font-size:20px;color:var(--text-dim);line-height:1.65;margin-bottom:36px;max-width:760px}
+.section-body p{font-size:18px;color:var(--text-dim);line-height:1.75;margin-bottom:18px}
+.section-body p strong{color:var(--text);font-weight:600}
+.section-body p em{font-style:normal;color:var(--pink);font-weight:500}
+.section-body h3{font-family:'DM Serif Display',serif;font-size:24px;color:var(--text);margin-bottom:12px}
+.divider-spacer{padding:40px 0;display:flex;align-items:center;justify-content:center;position:relative}
+.divider-spacer::before{content:'';position:absolute;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent 0%,rgba(244,158,169,0.25) 20%,rgba(224,106,130,0.35) 50%,rgba(244,158,169,0.25) 80%,transparent 100%);box-shadow:0 0 12px rgba(244,158,169,0.12)}
+.divider-spacer::after{content:'';position:relative;z-index:1;width:6px;height:6px;border-radius:50%;background:var(--pink);box-shadow:0 0 12px var(--glow),0 0 30px rgba(244,158,169,0.15)}
+/* LETTER */
+.letter{background:var(--bg-card);border:1px solid var(--border);border-left:3px solid var(--pink-light);border-radius:0 16px 16px 0;padding:44px 40px;margin:36px 0;box-shadow:0 4px 24px rgba(194,64,95,0.04)}
+.letter p{font-size:20px;line-height:1.85;color:var(--text-dim);margin-bottom:16px}
+.letter p strong{color:var(--text)}.letter p em{font-style:normal;color:var(--pink);font-weight:500}
+.letter .signature{margin-top:28px;padding-top:20px;border-top:1px solid var(--border)}
+.letter .signature .name{font-family:'DM Serif Display',serif;font-size:22px;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:4px}
+.letter .signature .role{font-size:13px;color:var(--text-muted)}
+/* STAT GRID */
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:28px 0}
+@media(max-width:768px){.stat-grid{grid-template-columns:1fr}}
+.stat-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:24px 20px;text-align:left;transition:all 0.3s;box-shadow:0 2px 12px rgba(194,64,95,0.03)}
+.stat-card:hover{border-color:var(--border-accent);transform:translateY(-3px);box-shadow:0 8px 32px var(--glow)}
+.stat-card .num{font-family:'DM Serif Display',serif;font-size:42px;line-height:1;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px}
+.stat-card .lbl{font-size:16px;color:var(--text-dim);line-height:1.45}
+.stat-card .src{font-size:10px;color:var(--text-faint);margin-top:8px;font-family:'JetBrains Mono',monospace}
+/* TABLE */
+.data-table{width:100%;border-collapse:collapse;margin:18px 0;background:var(--bg-card);border:1px solid var(--border);border-radius:16px;overflow:hidden;font-size:15px;table-layout:fixed}
+.data-table th{background:rgba(244,158,169,0.06);color:var(--pink);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;padding:14px 18px;text-align:left;border-bottom:1px solid var(--border-accent);font-weight:700;white-space:nowrap}
+.data-table td{padding:14px 18px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top;font-size:14px;line-height:1.55;word-wrap:break-word}
+.data-table tr:last-child td{border-bottom:none}
+.data-table tr:hover td{background:rgba(244,158,169,0.02)}
+.data-table .co-name{color:var(--text);font-weight:600}
+.data-table .num{color:var(--pink);font-weight:600;font-family:'JetBrains Mono',monospace}
+.data-table-wrap{overflow-x:auto;margin:20px 0}
+@media(max-width:768px){.data-table{table-layout:auto}.data-table td{font-size:13px;padding:10px 12px}}
+/* CARDS */
+.niche-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:28px 0}
+@media(max-width:768px){.niche-grid{grid-template-columns:1fr}}
+.niche-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:28px 24px;position:relative;overflow:hidden;transition:all 0.3s;box-shadow:0 2px 12px rgba(194,64,95,0.03)}
+.niche-card:hover{border-color:var(--border-accent);transform:translateY(-2px);box-shadow:0 8px 32px var(--glow)}
+.niche-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gradient)}
+.niche-card .niche-icon{font-size:28px;margin-bottom:12px}
+.niche-card h4{font-family:'DM Serif Display',serif;font-size:22px;color:var(--text);margin-bottom:10px}
+.niche-card .pain{font-size:14px;color:var(--text-muted);margin-bottom:10px}
+.niche-card .pitch{font-size:17px;color:var(--text-dim);line-height:1.6}
+.niche-card .pitch strong{color:var(--pink)}
+.callout{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:32px 36px;margin:28px 0;position:relative;overflow:hidden;box-shadow:0 2px 12px rgba(194,64,95,0.03)}
+.callout::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gradient)}
+.deliv-list{list-style:none;padding:0;margin:12px 0}
+.deliv-list li{padding:12px 0 12px 28px;position:relative;font-size:17px;line-height:1.65;color:var(--text-dim);border-bottom:1px solid var(--border-light)}
+.deliv-list li:last-child{border-bottom:none}
+.deliv-list li::before{content:'✓';position:absolute;left:0;color:var(--pink);font-weight:700}
+.deliv-list li strong{color:var(--text);font-weight:600}
+/* PRICING */
+.pricing-single{background:var(--bg-card);border:2px solid var(--pink);border-radius:20px;padding:48px 40px;margin:28px 0;position:relative;overflow:hidden;box-shadow:0 16px 48px var(--glow),0 0 80px rgba(244,158,169,0.1);text-align:center}
+.pricing-single::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--gradient)}
+.pricing-single .tag{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--pink);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.pricing-single h4{font-family:'DM Serif Display',serif;font-size:26px;color:var(--text);margin-bottom:14px}
+.pricing-single .amt{font-family:'DM Serif Display',serif;font-size:64px;line-height:1;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:4px}
+.pricing-single .per{font-size:16px;color:var(--text-muted);margin-bottom:24px}
+/* COMPARE HEADING */
+.compare-heading{font-family:'DM Serif Display',serif;font-size:clamp(32px,4vw,48px);text-align:center;margin-bottom:8px;line-height:1.1}
+.compare-heading em{font-style:italic;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.compare-sub{text-align:center;font-size:18px;color:var(--text-dim);margin-bottom:24px;max-width:680px;margin-left:auto;margin-right:auto}
+/* INVEST VS RETURN */
+.invest-vs{display:grid;grid-template-columns:1fr 60px 1fr;gap:0;margin:28px 0;align-items:stretch}
+@media(max-width:768px){.invest-vs{grid-template-columns:1fr;gap:0}.invest-vs-arrow{transform:rotate(90deg)}}
+.invest-col{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:28px 24px;box-shadow:0 2px 12px rgba(194,64,95,0.03)}
+.invest-col.return-col{border-color:var(--pink);box-shadow:0 8px 32px var(--glow),0 0 60px rgba(244,158,169,0.1)}
+.invest-col h4{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:16px;text-align:center}
+.invest-col h4 em{font-style:italic;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.invest-item{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--border-light);font-size:14px;color:var(--text-dim);line-height:1.5}
+.invest-item:last-child{border-bottom:none}
+.invest-item .ii-icon{font-size:16px;flex-shrink:0;margin-top:2px}
+.invest-item strong{color:var(--text)}
+.invest-vs-arrow{display:flex;align-items:center;justify-content:center;font-size:28px;color:var(--pink)}
+/* TIMELINE */
+.timeline{position:relative;padding-left:38px;margin:28px 0}
+.timeline::before{content:'';position:absolute;left:13px;top:8px;bottom:8px;width:2px;background:var(--gradient);opacity:0.35}
+.tl-item{position:relative;margin-bottom:26px}
+.tl-item::before{content:'';position:absolute;left:-31px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--gradient);border:3px solid var(--bg);box-shadow:0 0 16px var(--glow)}
+.tl-week{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--pink);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px}
+.tl-item h5{font-family:'DM Serif Display',serif;font-size:20px;color:var(--text);margin-bottom:6px;line-height:1.15}
+.tl-item p{font-size:15px;color:var(--text-dim);line-height:1.6;margin:0}
+/* ROADMAP */
+.roadmap-phase{margin:16px 0;padding:24px 28px;background:var(--bg-card);border:1px solid var(--border);border-radius:16px;box-shadow:0 2px 12px rgba(194,64,95,0.03)}
+.roadmap-header{display:flex;align-items:flex-start;gap:18px;margin-bottom:12px}
+.roadmap-badge{width:44px;height:44px;border-radius:12px;background:var(--gradient);color:#fff;font-family:'DM Serif Display',serif;font-size:22px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.roadmap-period{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--pink);letter-spacing:2px;text-transform:uppercase;margin-bottom:2px}
+.roadmap-title{font-family:'DM Serif Display',serif;font-size:22px;color:var(--text);line-height:1.1}
+.roadmap-goals{list-style:none;padding:0;margin:8px 0}
+.roadmap-goals li{padding:8px 0 8px 24px;position:relative;font-size:15px;line-height:1.55;color:var(--text-dim);border-bottom:1px solid var(--border-light)}
+.roadmap-goals li:last-child{border-bottom:none}
+.roadmap-goals li::before{content:'→';position:absolute;left:0;color:var(--pink);font-weight:700}
+.roadmap-goals li strong{color:var(--text)}
+.roadmap-target{margin-top:12px;display:flex;align-items:center;gap:16px;background:rgba(244,158,169,0.06);border:1px solid var(--border-accent);border-radius:12px;padding:16px 20px}
+.roadmap-target .rt-num{font-family:'DM Serif Display',serif;font-size:40px;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;flex-shrink:0}
+.roadmap-target .rt-text{font-size:14px;color:var(--text-dim);line-height:1.5}
+.roadmap-target .rt-text strong{color:var(--text)}
+/* CASE STUDIES */
+.case-full{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;margin:18px 0;overflow:hidden;transition:all 0.3s;box-shadow:0 2px 12px rgba(194,64,95,0.03)}
+.case-full:hover{border-color:var(--border-accent)}
+.case-header{padding:20px 28px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
+.case-header h4{font-family:'DM Serif Display',serif;font-size:22px;color:var(--text)}
+.case-type{font-size:12px;color:var(--pink);font-family:'JetBrains Mono',monospace;letter-spacing:1px;text-transform:uppercase;margin-top:2px}
+.case-body{padding:18px 28px;font-size:16px;color:var(--text-dim);line-height:1.7}
+.case-details{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--border)}
+@media(max-width:768px){.case-details{grid-template-columns:repeat(2,1fr)}}
+.case-detail-item{padding:14px 18px;border-right:1px solid var(--border);border-bottom:1px solid var(--border)}
+.case-detail-item:last-child{border-right:none}
+.cd-label{font-size:10px;font-family:'JetBrains Mono',monospace;color:var(--text-muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px}
+.cd-value{font-size:14px;color:var(--text);font-weight:600;line-height:1.4}
+/* PHONE MOCKUP */
+.phone-wrap{margin:24px auto;max-width:340px;perspective:1200px}
+.phone-device{background:linear-gradient(160deg,#E8E4E0 0%,#D8D4D0 100%);border:1px solid rgba(200,196,192,0.4);border-radius:38px;padding:4px;box-shadow:0 30px 80px rgba(194,64,95,0.12),0 8px 24px rgba(0,0,0,0.04),inset 0 1px 0 rgba(255,255,255,0.6);position:relative}
+.phone-notch{width:72px;height:20px;background:#1a1a1a;border-radius:12px;position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:10}
+.phone-notch::after{content:'';width:6px;height:6px;border-radius:50%;background:rgba(30,30,40,0.6);position:absolute;right:14px;top:7px;box-shadow:inset 0 1px 2px rgba(0,0,0,0.4)}
+.phone-viewport{border-radius:35px;overflow:hidden;background:#fff;position:relative;border:0.5px solid rgba(0,0,0,0.08)}
+.phone-track{display:flex;transition:transform 0.45s cubic-bezier(0.25,0.46,0.45,0.94);width:100%}
+.phone-slide{min-width:100%;max-width:100%;flex-shrink:0;overflow:hidden}
+.ps{padding:0 14px;min-height:380px;max-height:420px;display:flex;flex-direction:column;overflow:hidden;background:#fff}
+.ps-status{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--text);padding:10px 4px 6px;font-weight:600}
+.ps-header{padding:2px 4px 4px;display:flex;align-items:center;justify-content:space-between}
+.ps-brand{font-family:'DM Serif Display',serif;font-size:16px;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.ps-avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#FCD9DE,#F7B9C2);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--pink)}
+.ps-tab{display:flex;justify-content:space-around;padding:8px 0 4px;margin-top:auto;border-top:1px solid var(--border);font-size:9px;color:var(--text-faint)}
+.ps-tab span{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 8px}
+.ps-tab span.on{color:var(--pink);font-weight:700}
+.ps-tab span::before{font-size:14px}
+.ps-home{width:100px;height:4px;border-radius:2px;background:rgba(45,42,62,0.1);margin:4px auto 6px}
+.phone-nav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px}
+.phone-arr{width:32px;height:32px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;color:var(--text-muted);transition:all 0.2s;background:var(--bg-card)}
+.phone-arr:hover{border-color:var(--pink);color:var(--pink)}
+.phone-dots{display:flex;gap:6px}
+.phone-dot{width:8px;height:8px;border-radius:50%;background:rgba(194,64,95,0.15);cursor:pointer;transition:all 0.2s}
+.phone-dot.on{background:var(--pink);box-shadow:0 0 8px var(--glow)}
+.phone-lbl{text-align:center;font-size:12px;color:var(--text-muted);margin-top:8px;font-family:'JetBrains Mono',monospace}
+/* DESKTOP DEMO */
+.demo-frame{background:var(--bg-card);border:1.5px solid rgba(194,64,95,0.18);border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(194,64,95,0.06),0 0 40px rgba(244,158,169,0.05);margin:24px 0}
+.demo-browser-bar{display:flex;align-items:center;gap:6px;padding:10px 16px;background:rgba(244,158,169,0.02);border-bottom:1px solid var(--border)}
+.demo-dot{width:10px;height:10px;border-radius:50%}.demo-dot.r{background:#E63946}.demo-dot.y{background:#D4A944}.demo-dot.g{background:#4CAF50}
+.demo-url{margin-left:12px;font-size:11px;color:var(--text-muted);font-family:'JetBrains Mono',monospace;background:rgba(194,64,95,0.04);padding:4px 12px;border-radius:6px;flex:1}
+.demo-screen{padding:20px;min-height:340px}
+.demo-screen.has-sidebar{display:flex;gap:0}
+.ds-sidebar{width:170px;padding:16px 14px;background:rgba(244,158,169,0.02);border-right:1px solid var(--border);display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--text-muted);flex-shrink:0}
+.ds-sidebar span{padding:6px 10px;border-radius:6px;cursor:pointer;font-size:12px}
+.ds-sidebar span.active{background:rgba(244,158,169,0.08);color:var(--pink);font-weight:600}
+.ds-list-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border-light)}
+.ds-avatar{width:26px;height:26px;border-radius:50%;background:rgba(244,158,169,0.08);color:var(--pink);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0}
+.ds-name{flex:1;font-size:12px;color:var(--text-dim);min-width:0}
+.ds-name strong{color:var(--text)}
+.ds-badge{font-size:9px;font-weight:700;padding:3px 8px;border-radius:999px;flex-shrink:0}
+.ds-badge.green{background:rgba(76,175,80,0.08);color:#4CAF50}
+.ds-badge.blue{background:rgba(100,149,237,0.08);color:#6495ED}
+.ds-badge.amber{background:rgba(212,169,68,0.08);color:#D4A944}
+.ds-badge.teal{background:rgba(244,158,169,0.08);color:var(--pink)}
+/* FEATURES */
+.feature-block{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;margin:24px 0;overflow:hidden;transition:all 0.3s;box-shadow:0 2px 12px rgba(194,64,95,0.03)}
+.feature-block:hover{border-color:var(--border-accent)}
+.feature-block-header{padding:24px 28px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--border)}
+.feature-block-header .fb-icon{font-size:24px}
+.feature-block-header h3{font-family:'DM Serif Display',serif;font-size:22px;color:var(--text);flex:1}
+.fb-tags{display:flex;gap:6px}
+.fb-tag{font-size:10px;font-weight:700;padding:3px 10px;border-radius:999px;letter-spacing:1px;text-transform:uppercase;font-family:'JetBrains Mono',monospace}
+.fb-tag.web{background:rgba(244,158,169,0.08);color:var(--pink)}
+.fb-tag.mobile{background:rgba(76,175,80,0.08);color:#4CAF50}
+.fb-tag.admin{background:rgba(212,169,68,0.08);color:var(--gold)}
+.feature-block .deliv-list{padding:8px 28px 24px}
+.feature-block .deliv-list li{font-size:16px;padding:10px 0 10px 24px}
+/* BENEFITS GRID */
+.benefits-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0}
+@media(max-width:768px){.benefits-grid{grid-template-columns:1fr}}
+.benefit-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:22px 18px;transition:all 0.3s;position:relative;overflow:hidden;box-shadow:0 2px 12px rgba(194,64,95,0.03)}
+.benefit-card:hover{border-color:var(--border-accent);transform:translateY(-2px);box-shadow:0 8px 32px var(--glow)}
+.benefit-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gradient)}
+.benefit-card .b-icon{font-size:24px;margin-bottom:10px}
+.benefit-card h4{font-family:'DM Serif Display',serif;font-size:18px;color:var(--text);margin-bottom:8px;line-height:1.1}
+.benefit-card p{font-size:14px;color:var(--text-dim);line-height:1.55}
+/* HIPAA */
+.hipaa-block{background:var(--bg-deep);border:1px solid var(--border-accent);border-radius:16px;padding:32px 36px;margin:28px 0;position:relative;overflow:hidden}
+.hipaa-block::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gradient)}
+.hipaa-items{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+@media(max-width:768px){.hipaa-items{grid-template-columns:1fr}}
+.hipaa-item{display:flex;gap:12px;align-items:flex-start;padding:12px;background:var(--bg-card);border-radius:10px;border:1px solid var(--border)}
+.hipaa-item .hi-icon{width:32px;height:32px;border-radius:8px;background:rgba(244,158,169,0.08);color:var(--pink);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;font-weight:700}
+.hipaa-item .hi-text{font-size:14px;color:var(--text-dim);line-height:1.5}
+.hipaa-item .hi-text strong{color:var(--text)}
+/* NAME OPTIONS */
+.name-options{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}
+@media(max-width:768px){.name-options{grid-template-columns:1fr}}
+.name-option{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:24px 20px;text-align:center;transition:all 0.3s}
+.name-option:hover{border-color:var(--border-accent);transform:translateY(-2px)}
+.name-option.featured{border-color:var(--pink);box-shadow:0 8px 32px var(--glow),0 0 60px rgba(244,158,169,0.08)}
+.name-option .app-name{font-family:'DM Serif Display',serif;font-size:30px;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:6px}
+.name-option .app-sub{font-size:13px;color:var(--text-muted);line-height:1.5}
+/* FORM */
+form{max-width:560px;margin:40px auto;padding:36px;background:var(--bg-card);border:1px solid var(--border);border-radius:16px;box-shadow:0 4px 24px rgba(194,64,95,0.04)}
+.form-row{margin-bottom:18px}
+.form-row label{display:block;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.5px;color:var(--pink);text-transform:uppercase;margin-bottom:6px}
+.form-row input,.form-row textarea,.form-row select{width:100%;padding:12px 16px;border-radius:10px;background:var(--bg);border:1px solid var(--border);color:var(--text);font-size:15px;font-family:'DM Sans',sans-serif;transition:border-color 0.2s;box-sizing:border-box}
+.form-row input:focus,.form-row textarea:focus,.form-row select:focus{outline:none;border-color:var(--pink)}
+.form-row textarea{min-height:120px;resize:vertical}
+.form-row select{cursor:pointer;appearance:none}
+.form-row select option{background:var(--bg-card);color:var(--text)}
+.form-submit{width:100%;padding:16px;border:none;border-radius:10px;background:var(--gradient);color:#fff;font-size:16px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;box-shadow:0 6px 20px rgba(224,106,130,0.25)}
+.form-submit:hover{transform:translateY(-1px);box-shadow:0 8px 24px var(--glow-strong)}
+footer{padding:48px 0;border-top:1px solid var(--border);text-align:center;font-size:14px;color:var(--text-muted)}
+footer strong{color:var(--text-dim)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1),transform 0.7s cubic-bezier(0.16,1,0.3,1)}
+.reveal.revealed{opacity:1;transform:none}
+@media(max-width:640px){section{padding:50px 0}.container{padding:0 20px}.hero-inner{padding:80px 0 60px}.letter,.callout,.hipaa-block{padding:28px 22px}.niche-grid,.name-options,.benefits-grid,.hipaa-items{grid-template-columns:1fr}.invest-vs{grid-template-columns:1fr}}
+
+
+/* ── ACCESS GATE LOCK ── */
+html.proposal-locked, body.proposal-locked{height:100%;overflow:hidden!important}
+body.proposal-locked .topbar,
+body.proposal-locked section,
+body.proposal-locked .divider-spacer,
+body.proposal-locked footer,
+body.proposal-locked #side-nav{display:none!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+.gate-backdrop{position:fixed;inset:0;z-index:2147483600;background:rgba(255,246,244,0.96);opacity:1;pointer-events:auto;backdrop-filter:blur(10px)}
+.gate-popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2147483601;background:var(--bg-card);border:1px solid var(--border-accent);border-radius:24px;padding:38px 36px;text-align:center;max-width:540px;width:92%;box-shadow:0 40px 110px rgba(194,64,95,0.22),0 0 80px rgba(244,158,169,0.12);display:none;overflow:hidden}
+.gate-popup.show{display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+.gate-popup::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--gradient)}
+.gate-popup .gate-sub{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--pink);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.gate-popup h3{font-family:'DM Serif Display',serif;font-size:34px;line-height:1.08;margin-bottom:12px;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.gate-popup p{font-size:14px;color:var(--text-dim);line-height:1.65;margin-bottom:18px}
+.gate-note{background:rgba(244,158,169,0.06);border:1px solid var(--border-accent);border-radius:14px;padding:16px 18px;margin:18px 0 20px;text-align:left}
+.gate-note-title{font-family:'DM Serif Display',serif;font-size:18px;color:var(--pink);margin-bottom:6px}
+#gate-form{max-width:none;margin:0;padding:0;background:transparent;border:none;border-radius:0;box-shadow:none;text-align:left}
+.gate-field{margin-bottom:12px}
+.gate-field label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.5px;color:var(--pink);text-transform:uppercase;display:block;margin-bottom:4px}
+.gate-field input{width:100%;padding:11px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--border);color:var(--text);font-size:14px;font-family:'DM Sans',sans-serif;box-sizing:border-box;transition:border-color 0.2s,box-shadow 0.2s}
+.gate-field input:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 3px rgba(244,158,169,0.10)}
+.gate-check{display:flex;align-items:flex-start;gap:9px;margin:14px 0 16px}
+.gate-check input{margin-top:3px;accent-color:var(--pink)}
+.gate-check label{font-size:12px;color:var(--text-dim);line-height:1.5;cursor:pointer}
+.gate-btn{width:100%;padding:15px;border:none;border-radius:12px;background:var(--gradient);color:#fff;font-size:15px;font-weight:800;cursor:pointer;font-family:'DM Sans',sans-serif;letter-spacing:0.4px;transition:all 0.2s;box-shadow:0 8px 24px rgba(224,106,130,0.25)}
+.gate-btn:hover{transform:translateY(-1px);box-shadow:0 12px 30px var(--glow-strong)}
+.gate-btn:disabled{opacity:0.7;cursor:wait;transform:none}
+.gate-message{font-size:12px;color:var(--gold);line-height:1.45;margin:10px 0 0;text-align:center;display:none}
+.gate-message.show{display:block}
+.gate-return-actions{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.gate-secondary{width:100%;padding:13px;border-radius:12px;background:transparent;color:var(--pink);border:1px solid var(--pink);font-size:14px;font-weight:800;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s}
+.gate-secondary:hover{background:rgba(244,158,169,0.06)}
+body:not(.proposal-locked) .gate-backdrop,
+body:not(.proposal-locked) .gate-popup{display:none!important;visibility:hidden!important;pointer-events:none!important}
+@media(max-width:560px){.gate-popup{padding:30px 22px}.gate-popup h3{font-size:28px}}
+
+
+.chapter-anchor{scroll-margin-top:90px}
+section{scroll-margin-top:90px}
+.app-demo{margin:0 auto;width:300px;position:relative}
+.app-demo .ph-body{background:linear-gradient(160deg,#E8E4E0 0%,#D8D4D0 100%);border-radius:38px;padding:4px;box-shadow:0 30px 80px rgba(194,64,95,0.15),0 8px 24px rgba(0,0,0,0.06),inset 0 1px 0 rgba(255,255,255,0.6);border:1px solid rgba(200,196,192,0.4);position:relative}
+.app-demo .ph-body::before{content:'';position:absolute;top:12px;left:50%;transform:translateX(-50%);width:72px;height:20px;background:#1a1a1a;border-radius:12px;z-index:10}
+.app-demo .ph-body::after{content:'';position:absolute;top:18px;left:50%;transform:translateX(-50%);width:6px;height:6px;border-radius:50%;background:rgba(30,30,40,0.6);z-index:11;margin-left:24px;box-shadow:inset 0 1px 2px rgba(0,0,0,0.4)}
+.app-demo .scr{border-radius:35px;overflow:hidden;background:#fff;position:relative;border:0.5px solid rgba(0,0,0,0.08)}
+.app-demo .scr-inner{min-height:370px;display:flex;flex-direction:column}
+.app-demo .sb{display:flex;justify-content:space-between;align-items:center;padding:8px 18px 4px;font-size:11px;font-weight:600;color:#26222B}
+.app-demo .ah{padding:2px 18px 4px;display:flex;align-items:center;justify-content:space-between}
+.app-demo .al{font-family:'DM Serif Display',serif;font-size:16px;background:linear-gradient(135deg,#F49EA9,#E06A82);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.app-demo .av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#FCD9DE,#F7B9C2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#C2405F}
+.app-demo .hc{margin:4px 14px;padding:14px 12px;background:linear-gradient(135deg,#FFF1F3 0%,#FFE3E8 50%,#FCD9DE 100%);border-radius:20px;text-align:center;position:relative;overflow:hidden;border:1px solid rgba(247,185,194,0.2)}
+.app-demo .hc::before{content:'';position:absolute;top:-20px;right:-20px;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,0.4)}
+.app-demo .hc .wk{font-family:'DM Serif Display',serif;font-size:24px;color:#26222B;line-height:1}
+.app-demo .hc .tr{font-size:10px;color:#C2405F;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-top:2px}
+.app-demo .hc .em{font-size:32px;margin:6px 0 2px}
+.app-demo .hc .sz{font-size:12px;color:#8A8698}
+.app-demo .hc .wt{font-size:13px;color:#C2405F;font-weight:700;margin-top:2px}
+.app-demo .sr{display:flex;gap:6px;margin:4px 14px}
+.app-demo .sp{flex:1;background:#fff;border:1px solid rgba(194,64,95,0.1);border-radius:12px;padding:6px 4px;text-align:center;box-shadow:0 2px 8px rgba(194,64,95,0.04)}
+.app-demo .sp .v{font-family:'DM Serif Display',serif;font-size:17px;color:#26222B;line-height:1}
+.app-demo .sp .l{font-size:9px;color:#8A8698;margin-top:2px}
+.app-demo .dn{margin:4px 14px;padding:8px 12px;background:#fff;border:1px solid rgba(194,64,95,0.1);border-left:3px solid #F49EA9;border-radius:0 14px 14px 0;box-shadow:0 2px 8px rgba(194,64,95,0.04)}
+.app-demo .dn .fr{font-size:9px;color:#C2405F;font-weight:700;letter-spacing:1px;margin-bottom:3px}
+.app-demo .dn .tx{font-size:11px;color:#5A5768;line-height:1.55;font-style:italic}
+.app-demo .cb{margin:4px 14px;padding:9px;background:linear-gradient(135deg,#F49EA9,#E06A82);border-radius:14px;text-align:center;font-size:12px;font-weight:700;color:#fff;letter-spacing:0.5px;box-shadow:0 6px 20px rgba(224,106,130,0.3)}
+.app-demo .tb{margin-top:auto;padding:8px 12px 4px;display:flex;justify-content:space-around;border-top:1px solid rgba(194,64,95,0.08)}
+.app-demo .t{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:9px;color:#B8B4C4;padding:4px 8px}
+.app-demo .t.on{color:#C2405F;font-weight:700}
+.app-demo .t .i{font-size:16px}
+.app-demo .hb{width:100px;height:4px;border-radius:2px;background:rgba(45,42,62,0.12);margin:4px auto 6px}
+.app-demo .ti{display:flex;align-items:center;gap:8px;margin:0 14px;padding:7px 10px;background:#fff;border:1px solid rgba(194,64,95,0.06);border-radius:14px;margin-bottom:4px;box-shadow:0 1px 4px rgba(194,64,95,0.03)}
+.app-demo .tc{width:28px;height:28px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.app-demo .tl{flex:1;min-width:0}
+.app-demo .tl strong{font-size:12px;color:#26222B;display:block}
+.app-demo .tl small{font-size:10px;color:#8A8698}
+.app-demo .bd{font-size:9px;font-weight:700;padding:4px 10px;border-radius:999px;flex-shrink:0}
+.app-demo .bd-p{background:rgba(244,158,169,0.12);color:#C2405F}
+.app-demo .bd-g{background:rgba(76,175,80,0.1);color:#4CAF50}
+.app-demo .bd-b{background:rgba(100,149,237,0.1);color:#6495ED}
+.app-demo .bd-a{background:rgba(240,192,96,0.1);color:#D4A944}
+.app-demo .pn{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px}
+.app-demo .pd{width:8px;height:8px;border-radius:50%;background:rgba(194,64,95,0.15);cursor:pointer;transition:all 0.2s}
+.app-demo .pd.on{background:#C2405F;box-shadow:0 0 8px rgba(194,64,95,0.4)}
+.app-demo .pa{width:30px;height:30px;border-radius:50%;border:1px solid rgba(194,64,95,0.15);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px;color:#8A8698;transition:all 0.2s;background:#fff}
+.app-demo .pa:hover{border-color:#C2405F;color:#C2405F}
+.app-demo .pl{text-align:center;font-size:11px;color:#8A8698;margin-top:6px}
+.app-demo .st{display:flex;transition:transform 0.45s cubic-bezier(0.25,0.46,0.45,0.94);width:100%}
+.app-demo .ss{min-width:100%;max-width:100%;flex-shrink:0;overflow:hidden}
+.demo-card{background:var(--bg-card);border:1.5px solid rgba(194,64,95,0.18);border-radius:20px;padding:32px 28px;margin:24px 0;box-shadow:0 8px 32px rgba(194,64,95,0.04);overflow:hidden}
+.demo-card .dc-header{display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.demo-card .dc-icon{font-size:28px}
+.demo-card .dc-title{font-family:'DM Serif Display',serif;font-size:24px;color:var(--text)}
+.demo-card .dc-desc{font-size:15px;color:var(--text-dim);line-height:1.6;margin-bottom:0}
+/* WORK THAT BODY NOW ADDITIONS */
+.ink-band{background:var(--ink);color:#fff;border-radius:16px;padding:30px 34px;margin:28px 0;position:relative;overflow:hidden}
+.ink-band::before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--gradient)}
+.ink-band h3{font-family:'DM Serif Display',serif;font-size:26px;line-height:1.15;margin-bottom:10px;color:#fff}
+.ink-band h3 em{font-style:italic;color:var(--pink-light)}
+.ink-band p{font-size:17px;line-height:1.7;color:rgba(255,255,255,0.82);margin:0}
+.book-hero{display:grid;grid-template-columns:240px 1fr;gap:36px;align-items:center;margin:28px 0;background:var(--bg-card);border:1px solid var(--border);border-radius:20px;padding:32px;box-shadow:0 8px 32px rgba(194,64,95,0.06);position:relative;overflow:hidden}
+.book-hero::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--gradient)}
+.book-hero img{width:100%;border-radius:8px;box-shadow:0 18px 40px rgba(31,28,34,0.22),0 2px 8px rgba(31,28,34,0.12);display:block}
+.book-hero h3{font-family:'DM Serif Display',serif;font-size:30px;line-height:1.1;margin-bottom:6px}
+.book-hero .sub{font-size:15px;color:var(--text-muted);margin-bottom:16px}
+.book-badges{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.book-badge{background:rgba(244,158,169,0.12);border:1px solid var(--border-accent);border-radius:10px;padding:8px 14px;text-align:center;min-width:92px}
+.book-badge .v{font-family:'DM Serif Display',serif;font-size:22px;line-height:1.1;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.book-badge .l{font-size:11px;color:var(--text-muted);margin-top:2px}
+.book-badge.gold{background:var(--ink);border-color:var(--ink)}
+.book-badge.gold .v{background:none;-webkit-text-fill-color:#E3B85C;color:#E3B85C}
+.book-badge.gold .l{color:rgba(255,255,255,0.75)}
+.book-hero .pitch{font-size:17px;color:var(--text-dim);line-height:1.65}
+.book-hero .pitch strong{color:var(--pink)}
+@media(max-width:720px){.book-hero{grid-template-columns:1fr;padding:24px}.book-hero img{max-width:220px;margin:0 auto}}
+.map-table td:first-child{color:var(--text);font-weight:600}
+.map-table td:nth-child(2){color:var(--pink);font-family:'JetBrains Mono',monospace;font-size:13px;text-align:center}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:28px 0;align-items:stretch}
+@media(max-width:860px){.pricing-grid{grid-template-columns:1fr}}
+.price-card{background:var(--bg-card);border:1px solid var(--border-accent);border-radius:20px;padding:30px 24px;position:relative;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 4px 20px rgba(194,64,95,0.05)}
+.price-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gradient)}
+.price-card.featured{border:2px solid var(--pink);box-shadow:0 16px 48px var(--glow),0 0 60px rgba(244,158,169,0.12)}
+.price-card .ribbon{position:absolute;top:14px;right:14px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;background:var(--gradient);color:#fff;padding:4px 10px;border-radius:999px;font-weight:700}
+.price-card .tag{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--pink);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.price-card h4{font-family:'DM Serif Display',serif;font-size:24px;line-height:1.1;margin-bottom:14px;padding-right:70px}
+.price-card .was{font-size:15px;color:var(--text-faint);text-decoration:line-through;margin-bottom:2px}
+.price-card .amt{font-family:'DM Serif Display',serif;font-size:50px;line-height:1;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:6px}
+.price-card .terms{font-size:14px;color:var(--text-dim);line-height:1.55;margin-bottom:14px}
+.price-card .save{display:inline-block;font-size:12px;font-weight:700;color:var(--green);background:rgba(76,175,80,0.08);border:1px solid rgba(76,175,80,0.18);border-radius:999px;padding:4px 12px;margin-bottom:14px;align-self:flex-start}
+.price-card .save.share{color:var(--pink);background:rgba(244,158,169,0.1);border-color:var(--border-accent)}
+.price-card .note{font-size:14px;color:var(--text-dim);line-height:1.6;margin-top:auto;padding-top:14px;border-top:1px solid var(--border)}
+.price-card .note strong{color:var(--text)}
+.offer-strip{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--ink);color:#fff;border-radius:14px;padding:16px 22px;margin:20px 0 6px}
+.offer-strip .os-tag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;background:var(--gradient);padding:5px 12px;border-radius:999px;font-weight:700}
+.offer-strip p{font-size:15px;color:rgba(255,255,255,0.85);margin:0;flex:1;min-width:240px}
+.offer-strip p strong{color:#fff}
+.partner-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+@media(max-width:768px){.partner-steps{grid-template-columns:1fr}}
+.partner-step{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:18px 18px}
+.partner-step .ps-n{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--pink);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+.partner-step h5{font-family:'DM Serif Display',serif;font-size:19px;margin-bottom:6px;line-height:1.15}
+.partner-step p{font-size:14px;color:var(--text-dim);line-height:1.55;margin:0}
+.portfolio-links{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px}
+.portfolio-links a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:var(--bg-card);border:1px solid var(--border-accent);font-size:14px;font-weight:600;color:var(--pink);transition:all 0.2s}
+.portfolio-links a:hover{background:var(--gradient);color:#fff;border-color:transparent}
+.footnote{font-size:13px;color:var(--text-muted);line-height:1.6;margin-top:10px}
+.footnote a{color:var(--pink);text-decoration:underline}
+/* phone demo extras */
+.app-demo .chip-row{display:flex;flex-wrap:wrap;gap:4px;margin:2px 14px 6px}
+.app-demo .chip{font-size:9px;font-weight:700;padding:4px 8px;border-radius:999px;background:rgba(244,158,169,0.14);color:#C2405F}
+.app-demo .chip.ink{background:#1F1C22;color:#fff}
+.app-demo .chip.off{background:#F6F2F3;color:#8A8698;font-weight:600}
+.app-demo .ttl{padding:2px 14px 2px;font-family:'DM Serif Display',serif;font-size:19px;color:#26222B;line-height:1.15}
+.app-demo .kick{padding:0 14px 6px;font-size:9px;color:#B8B4C4;letter-spacing:1.5px;text-transform:uppercase}
+.app-demo .shape{display:flex;align-items:center;gap:10px;margin:0 14px 5px;padding:8px 10px;border:1px solid rgba(194,64,95,0.08);border-radius:14px;background:#fff}
+.app-demo .shape.on{border:1.5px solid #E06A82;background:linear-gradient(135deg,#FFF1F3,#FFE3E8)}
+.app-demo .shape .se{font-size:20px;width:30px;text-align:center}
+.app-demo .shape strong{display:block;font-size:12px;color:#26222B}
+.app-demo .shape small{font-size:10px;color:#8A8698}
+.app-demo .shape .ck{margin-left:auto;font-size:12px;color:#C2405F;font-weight:700}
+.app-demo .ring{width:118px;height:118px;border-radius:50%;margin:8px auto 6px;background:conic-gradient(#E06A82 0 62%,#FCE3E7 62% 100%);display:flex;align-items:center;justify-content:center}
+.app-demo .ring div{width:96px;height:96px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.app-demo .ring b{font-family:'DM Serif Display',serif;font-size:26px;color:#26222B;line-height:1}
+.app-demo .ring span{font-size:9px;color:#8A8698;margin-top:2px}
+.app-demo .btn-row{display:flex;gap:6px;margin:6px 14px}
+.app-demo .btn-row div{flex:1;text-align:center;font-size:11px;font-weight:700;padding:9px 6px;border-radius:12px}
+.app-demo .btn-ghost{border:1px solid rgba(194,64,95,0.25);color:#C2405F}
+.app-demo .btn-fill{background:linear-gradient(135deg,#F49EA9,#C2405F);color:#fff}
+.app-demo .jr{display:grid;grid-template-columns:48px 1fr 34px 38px;gap:4px;align-items:center;margin:0 14px;padding:7px 8px;border-bottom:1px solid rgba(194,64,95,0.07);font-size:10px;color:#5A5768}
+.app-demo .jr.h{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:1px;color:#C2405F;text-transform:uppercase;border-bottom:1px solid rgba(194,64,95,0.15)}
+.app-demo .jr .ta{font-weight:700;color:#26222B;font-size:9px}
+.app-demo .habit{margin:8px 14px 4px;padding:10px 12px;border-radius:14px;background:#1F1C22;color:#fff;display:flex;align-items:center;justify-content:space-between}
+.app-demo .habit b{font-family:'DM Serif Display',serif;font-size:18px}
+.app-demo .habit small{font-size:9px;color:rgba(255,255,255,0.7);display:block}
+.app-demo .dots{display:flex;gap:3px}
+.app-demo .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.25);display:block}
+.app-demo .dots i.f{background:#F49EA9}
+
+</style>
+</head>
+<body class="proposal-locked">
+<div class="gate-backdrop" id="gateBackdrop"></div>
+<div class="gate-popup show" id="gatePopup">
+  <div class="gate-sub">Mobile App Development Proposal</div>
+  <h3>Welcome, Mary</h3>
+  <p>This private proposal covers the Work That Body Now app strategy, the features built from your book, nurse-led safety, timeline, revenue model, and your three investment options.</p>
+  <div class="gate-note">
+    <div class="gate-note-title">🤝 A Note on This Proposal</div>
+    <p style="font-size:12px;line-height:1.6;margin:0">Every proposal we prepare is custom-built around the author's vision, audience, and growth opportunity. Because this strategy is tailored specifically for Work That Body Now, we kindly ask that this document remain confidential and not be shared with third parties without approval from Kinetic Digital Publishers.</p>
+  </div>
+  <form id="gate-form" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="76aac073-a971-494e-8e91-2c9d276ce80a">
+    <input type="hidden" name="subject" value="Work That Body Now App Proposal Accessed by Mary Whitfield">
+    <input type="hidden" name="from_name" value="Proposal Gate - Work That Body Now">
+    <input type="hidden" name="proposal" value="Work That Body Now: Mobile App Development Proposal">
+    <input type="hidden" name="intended_recipient" value="teamkineticemail@gmail.com">
+    <input type="hidden" name="message" value="Proposal access gate completed for Work That Body Now app proposal. Intended recipient: teamkineticemail@gmail.com.">
+    <div class="gate-field"><label>Your Name</label><input type="text" name="name" required placeholder="Mary A. Whitfield"></div>
+    <div class="gate-field"><label>Email</label><input type="email" name="email" required placeholder="your@email.com"></div>
+    <div class="gate-field"><label>Phone</label><input type="tel" name="phone" required placeholder="(555) 123-4567"></div>
+    <div class="gate-check"><input type="checkbox" id="acceptGateTerms" name="confidentiality_acknowledged" value="Yes" required><label for="acceptGateTerms">I acknowledge this proposal is confidential and agree not to share it with third parties without prior approval from Kinetic Digital Publishers.</label></div>
+    <button type="submit" id="gateSubmitBtn" class="gate-btn">▶ Accept &amp; Begin Walkthrough</button>
+    <div id="gateMessage" class="gate-message"></div>
+  </form>
+</div>
+<div class="gate-popup" id="resumePopup">
+  <div class="gate-sub">Welcome Back</div>
+  <h3>Good To See You Again</h3>
+  <p>You were reviewing the Work That Body Now app proposal. Would you like to pick up where you left off, or start fresh from the beginning?</p>
+  <div class="gate-return-actions">
+    <button onclick="chooseResumeMode()" class="gate-btn">↻ Resume Where I Left Off</button>
+    <button onclick="chooseStartFreshMode()" class="gate-secondary">▶ Start From The Beginning</button>
+  </div>
+  <p style="font-size:12px;color:var(--text-muted);line-height:1.55;margin-top:14px;margin-bottom:0">For confidentiality, you will be asked to complete the access form again before the proposal opens.</p>
+</div>
+
+<div class="topbar"><div class="topbar-inner"><button type="button" class="menu-btn" id="menuBtn" onclick="toggleMenu()" aria-controls="side-nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><div class="brand">Kinetic <em>×</em> Work That Body Now</div><button type="button" class="play-btn" onclick="togglePlay()" aria-label="Play or pause the narration"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg></button></div></div>
+<div class="nav-scrim" onclick="toggleMenu(false)"></div>
+<nav id="side-nav" aria-label="Proposal sections">
+  <div class="sn-head"><h4>Work That Body Now</h4><p>App proposal for Mary A. Whitfield</p></div>
+  <div class="sn-player"><button type="button" class="play-btn" onclick="togglePlay()" aria-label="Play or pause the narration"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg></button><div class="sn-prog"><div class="sn-now" id="snNow">Narrated by Sam</div><div class="sn-bar" id="snBar" onclick="seekAudio(event)"><span><i id="snFill"></i></span></div><div class="sn-time" id="snTime">0:00</div></div></div>
+  <ul class="sn-list" id="snList"></ul>
+</nav>
+<audio id="narrationAudio" preload="auto"></audio>
+
+<section class="hero" id="hero"><div class="hero-bg"><div class="hero-grid"></div></div><div class="hero-inner"><div class="container">
+<div class="hero-tag"><span class="dot"></span> Confidential · Prepared for Mary A. Whitfield, MSN</div>
+<h1>35 Years in Healthcare.<br>One Award-Winning Book.<br><em>One App Away From Training Every Reader, Every Day.</em></h1>
+<p class="hero-sub">A complete mobile app proposal. Turning <strong>Work That Body Now!</strong> into a nurse-built fitness companion that gives women of any age, shape or size your body-shape method, your routines and your voice, every single day, while building a recurring revenue stream that a one-time book sale never can.</p>
+<div class="hero-meta"><div class="hero-meta-item"><span class="label">Prepared By</span><span class="value">Sam, <em>Sr. Strategist</em></span></div><div class="hero-meta-item"><span class="label">Agency</span><span class="value">Kinetic Digital Publishers</span></div><div class="hero-meta-item"><span class="label">Engagement</span><span class="value">Mobile App Development</span></div><div class="hero-meta-item"><span class="label">Date</span><span class="value">October 2026</span></div></div>
+</div></div></section>
+<div class="divider-spacer"></div>
+
+<section id="intro"><div class="container">
+<div class="reveal"><div class="section-label">01 · Introduction</div><h2 class="section-title">Let's Be <em>Direct</em></h2></div>
+<div class="letter reveal">
+<p>Mary, you are not a first-time author with a fitness hobby. You spent <strong>35 years in healthcare</strong>. You worked as an operating room nurse, taught <em>Endocrinology, Anatomy and Physiology</em> to nursing students, and trained women of every age, shape and size as a personal trainer and health coach. You hold a Master's of Science in Nursing and Healthcare Management. You came through breast cancer, nine surgeries and twenty-four months of recovery, and you kept moving through all of it. And <em>Work That Body Now!</em> is an <strong>International Impact Book Awards winner</strong>.</p>
+<p>Here is the problem. <strong>A reader finishes your book, closes it, and her trainer goes back on the shelf.</strong> Your real gift, the one you call your claim to fame, is sitting across from a woman, asking her what her best asset is, and building a routine around her shape, her goals and her pace. A book can describe that. It cannot do it for her every morning, remind her to warm up, count her reps, or cheer when she shows up on day twelve.</p>
+<p>When we first talked about an app in August 2025, your book was just stepping into the world. Today it carries an award, a live website at workthatbodynow.com, and a growing library of reels and workout videos produced with our team. The pieces are in place. <strong>What we are proposing is the step that puts your method in her pocket</strong>: the body-shape assessment, the best-asset approach, your signature routines with timers and cues, the Work That Body Journal, and your voice cheering her on. Nothing like it exists from a nurse who has trained real women for decades.</p>
+<div class="signature"><div class="name">SAM</div><div class="role">Sam, Sr. Strategist<br>Kinetic Digital Publishers</div></div>
+</div></div></section>
+<div class="divider-spacer"></div>
+
+<section id="book"><div class="container">
+<div class="reveal"><div class="section-label">02 · Published Authority</div><h2 class="section-title">One Book. <em>A Complete Training System, Already Written.</em></h2><p class="section-lead">Most app founders start with a blank page and a guess. You start with an award-winning book that already contains the assessment, the routines, the tracking and the motivation an app needs.</p></div>
+<div class="book-hero reveal">
+<img src="data:image/jpeg;base64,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" alt="Work That Body Now! book cover by Mary A. Whitfield, MSN">
+<div>
+<h3>Work That Body Now!</h3>
+<div class="sub">Looking and Feeling Your Best at Any Age, Shape or Size</div>
+<div class="book-badges">
+<div class="book-badge gold"><div class="v">Winner</div><div class="l">International Impact Book Awards</div></div>
+<div class="book-badge"><div class="v">4</div><div class="l">Body Shapes</div></div>
+<div class="book-badge"><div class="v">4</div><div class="l">Signature Routines</div></div>
+<div class="book-badge"><div class="v">15</div><div class="l">Client Stories</div></div>
+</div>
+<div class="pitch">Eight sections that move a woman from <em>What Shape Is My Body?</em> to a routine built for her. Real Standing Ovations stories from women you trained. The Abdominal and Leg Specialization routines, the Park Circuit Workout, Resistance Band and Barbell exercises, and the Work That Body Journal. <strong>This is the content backbone of the app, chapter for chapter.</strong></div>
+</div>
+</div>
+
+<div class="callout reveal"><div class="section-body"><h3>Book to App: The Content Pipeline</h3><p>Every feature in the app traces back to a page you have already written. Here is how the book becomes the product.</p></div>
+<div class="data-table-wrap"><table class="data-table map-table"><thead><tr><th style="width:40%">In Your Book</th><th style="width:8%"></th><th style="width:52%">In The App</th></tr></thead><tbody>
+<tr><td>What Shape Is My Body? and You Are a Curvaceous Fruit?</td><td>→</td><td>Body Shape Quiz that places her as Appetizing Apple, Lean Banana, Juicy Pear or Timeless Hourglass</td></tr>
+<tr><td>Principle 7: Your Best Asset</td><td>→</td><td>Best Asset and Focus Area picker, your one-on-one intake method, built into onboarding</td></tr>
+<tr><td>Abdominal Specialization, Leg Specialization, Park Circuit, Resistance Band and Barbell</td><td>→</td><td>Guided workout library with timers, reps, sets, form cues and beginner swaps</td></tr>
+<tr><td>Standing Ovations: Carmen, Lisa, Marietta, Bonnie, Jan and more</td><td>→</td><td>Life-moment programs: Honeymoon Ready, Fresh Start, Baby Prep, Formal Affair, Stress Reset</td></tr>
+<tr><td>Work That Body Journal</td><td>→</td><td>Digital journal by target area: exercise, lbs, sets, reps and cardio, with streaks</td></tr>
+<tr><td>Section Four: FIT Principle, BMI, Should My Heart Beat This Fast?</td><td>→</td><td>Health tools: BMI calculator, target heart-rate zones and a FIT weekly planner</td></tr>
+<tr><td>Section Five: Stretch, Warm-Up, Work, Cool Down and your "10 To Win" routine</td><td>→</td><td>Every session wrapped in warm-up and cool-down, plus a daily 10 To Win stretch</td></tr>
+<tr><td>Section Six: Wear Something That Stimulates You, Virtual Experience, Work Out With a Pooch</td><td>→</td><td>Motivation toolkit: mood colors, personal affirmations, visualization and pooch walks</td></tr>
+<tr><td>Section Seven: Should I Even Wear a Bathing Suit?</td><td>→</td><td>Style and Swim Guide matched to her body shape and measurements</td></tr>
+<tr><td>Did You Know??? and your Zumba, Treadmill, Elliptical and Spinning tips</td><td>→</td><td>Daily tip cards and push notifications in your voice</td></tr>
+</tbody></table></div></div>
+</div></section>
+<div class="divider-spacer"></div>
+
+<section id="bigidea"><div class="container">
+<div class="reveal"><div class="section-label">03 · The Big Idea</div><h2 class="section-title">She Finishes the Book. <em>She Never Has to Finish the Journey.</em></h2><p class="section-lead">Right now your readers meet you on Amazon, on social media and in the pages of your book. Each of those is a platform someone else controls. This app gives you your own.</p></div>
+<div class="benefits-grid reveal">
+<div class="benefit-card"><div class="b-icon">📱</div><h4>Your Platform, Your Readers</h4><p>Every download is a woman in your own community. Not Amazon's customer list, not a social feed. You own the relationship.</p></div>
+<div class="benefit-card"><div class="b-icon">🔄</div><h4>Revenue Beyond Royalties</h4><p>A book sells once. A subscription renews every month she keeps training with you, from content you have already written.</p></div>
+<div class="benefit-card"><div class="b-icon">🏋🏽‍♀️</div><h4>Your Method, At Scale</h4><p>You could only train a few women one-on-one. The app runs your best-asset intake and builds her plan for thousands at once.</p></div>
+<div class="benefit-card"><div class="b-icon">🔔</div><h4>A Direct Line to Her</h4><p>Push notifications, tips and challenges reach her phone directly. No algorithm deciding whether she sees your message.</p></div>
+<div class="benefit-card"><div class="b-icon">🌎</div><h4>Beyond California</h4><p>Your book already reaches readers nationwide. The app lets any woman, anywhere, train with you, not just the ones at your gym.</p></div>
+<div class="benefit-card"><div class="b-icon">📊</div><h4>Know What Works</h4><p>See which routines women finish, which programs they pick and when they train. Insight that shapes your next book and coaching.</p></div>
+</div>
+<div class="callout reveal"><div class="section-body">
+<h3>The Flywheel Effect</h3>
+<p><strong>Your readers are the launch audience.</strong> Each reader who downloads the app finds her shape, starts her plan and logs her first week. Each woman who shares her Standing Ovation brings in friends who discover the book. Each new user who loves the app buys the book to go deeper. <em>The book feeds the app. The app sells the book. Your coaching rides on both.</em> Today, that loop stops at the last page.</p>
+</div></div>
+</div></section>
+<div class="divider-spacer"></div>
+
+<section id="benefits"><div class="container">
+<div class="reveal"><div class="section-label">04 · Why This Works For You</div><h2 class="section-title">Built On <em>Your Book. Powered By Your Experience.</em></h2><p class="section-lead">This is not an app built from scratch. It is built on a career in nursing and fitness, an award-winning book and a method women already loved in person.</p></div>
+<div class="niche-grid reveal">
+<div class="niche-card"><div class="niche-icon">🎯</div><h4>A Method That's Already Proven</h4><div class="pitch">You ask every client what her best asset is, then she chooses the areas to isolate and improve. In your words, <strong>they love this concept; it is the opposite of what they'd experienced with other trainers.</strong> That intake becomes the app's onboarding.</div></div>
+<div class="niche-card"><div class="niche-icon">🩺</div><h4>Clinical Credibility</h4><div class="pitch">An RN with 35 years in healthcare who taught Endocrinology, Anatomy and Physiology. <strong>Most fitness apps are built by tech teams or influencers.</strong> Yours is built by a nurse who knows how the body really works.</div></div>
+<div class="niche-card"><div class="niche-icon">🏆</div><h4>An Award Behind It</h4><div class="pitch">Work That Body Now! is an <strong>International Impact Book Awards winner</strong>. That seal goes on the App Store listing, the website and every launch post, and it earns trust before she reads a word.</div></div>
+<div class="niche-card"><div class="niche-icon">🤝</div><h4>A Team That Already Knows You</h4><div class="pitch">Kinetic Digital Publishers published your book, keeps workthatbodynow.com up to date and produces your social content. <strong>We already know your voice, your brand and your readers</strong>, so the app starts on day one, not month two.</div></div>
+</div>
+<div class="ink-band reveal">
+<h3>The Personal Connection: <em>Survivor and Warrior</em></h3>
+<p>You wrote that exercise gave you the strength to rebound from a seven-hour reconstructive surgery in record time, and that when you wear pink, you feel like a survivor and a warrior. That story is something no competitor can copy. It lives in your book, in your training and now in an app that carries your empathy and your grit into the hands of every woman who downloads it.</p>
+</div>
+</div></section>
+<div class="divider-spacer"></div>
+
+<section id="problem"><div class="container">
+<div class="reveal"><div class="section-label">05 · The Problem</div><h2 class="section-title">Most Fitness Apps Were Built For Someone Else. <em>Not For Every Age, Shape or Size.</em></h2><p class="section-lead">Women are told to download an app, then handed routines designed for a body type, age and fitness level that is not theirs. Many quit within weeks, exactly the pattern you describe every January at the gym.</p></div>
+<div class="stat-grid reveal">
+<div class="stat-card"><div class="num">40.3%</div><div class="lbl">Of U.S. adults live with obesity, according to CDC data for August 2021 to August 2023</div><div class="src">CDC · NCHS Data Brief 508</div></div>
+<div class="stat-card"><div class="num">1 in 5</div><div class="lbl">U.S. women (20.9%) meet both the aerobic and muscle-strengthening activity guidelines</div><div class="src">CDC · National Health Statistics Report</div></div>
+<div class="stat-card" style="border-color:var(--pink);box-shadow:0 4px 16px var(--glow)"><div class="num" style="font-size:36px">ONE GAP</div><div class="lbl">A nurse-built fitness companion that starts with her shape, her best asset and her pace, in a voice she can name and trust: <strong style="color:var(--pink)">your app fills it</strong></div></div>
+</div>
+<div class="callout reveal"><div class="section-body"><h3>The Competitive Landscape</h3></div>
+<div class="data-table-wrap"><table class="data-table"><thead><tr><th style="width:18%">App</th><th style="width:22%">Built By</th><th style="width:16%">Model</th><th style="width:44%">What It Doesn't Have</th></tr></thead><tbody>
+<tr><td class="co-name">Peloton</td><td>Fitness hardware company</td><td class="num">Subscription</td><td>Class-led, often equipment-led. No body-shape assessment, no nurse voice.</td></tr>
+<tr><td class="co-name">Nike Training Club</td><td>Sportswear brand</td><td class="num">Free</td><td>Athletic brand content. No best-asset method, no life-moment programs.</td></tr>
+<tr><td class="co-name">Sweat</td><td>Trainer-influencer brand</td><td class="num">Subscription</td><td>Program-driven plans. No clinical background behind the guidance.</td></tr>
+<tr><td class="co-name">Noom</td><td>Health-tech startup</td><td class="num">Subscription</td><td>Weight-loss psychology and food logging. Not a training method.</td></tr>
+<tr><td class="co-name">MyFitnessPal</td><td>Tracking platform</td><td class="num">Freemium</td><td>Calorie and activity logging. No guided routines built around her shape.</td></tr>
+</tbody></table></div></div>
+</div></section>
+<div class="divider-spacer"></div>
+
+<section id="market"><div class="container">
+<div class="reveal"><div class="section-label">06 · Market Research</div><h2 class="section-title">The Market Is <em>Growing Fast</em></h2></div>
+<div class="stat-grid reveal">
+<div class="stat-card"><div class="num">$12.1B</div><div class="lbl">Global fitness app market size in 2025</div><div class="src">Grand View Research</div></div>
+<div class="stat-card"><div class="num">$33.6B</div><div class="lbl">Projected global fitness app market by 2033, nearly triple today's size</div><div class="src">Grand View Research</div></div>
+<div class="stat-card"><div class="num">13.4%</div><div class="lbl">Expected annual growth rate from 2026 to 2033, faster than most consumer categories</div><div class="src">Grand View Research</div></div>
+</div>
+<div class="niche-grid reveal">
+<div class="niche-card"><div class="niche-icon">🎯</div><h4>Your Unfair Advantage</h4><div class="pitch">You are not a tech founder learning fitness. You are a <strong>nurse and trainer who has already done the hardest part</strong>: developing, practicing and publishing a method. The app simply gives it a screen.</div></div>
+<div class="niche-card"><div class="niche-icon">🏗️</div><h4>Built-In Launch Audience</h4><div class="pitch">An award-winning book on Amazon, <strong>workthatbodynow.com</strong>, and a growing library of reels and workout videos already produced with our team. Most app founders spend years building that distribution.</div></div>
+</div>
+</div></section>
+<div class="divider-spacer"></div>
+
+<section id="naming"><div class="container">
+<div class="reveal"><div class="section-label">07 · The Name</div><h2 class="section-title">Three Directions. <em>Your Call.</em></h2><p class="section-lead">The name should extend the book's recognition, not compete with it.</p></div>
+<div class="name-options reveal">
+<div class="name-option featured"><div class="app-name">Work That Body Now</div><div class="app-sub">Straight from your award-winning title. Instantly recognizable, one brand across book, website and app. Zero brand awareness work needed.</div></div>
+<div class="name-option"><div class="app-name">Move With Mary</div><div class="app-sub">Personal and warm. Puts your name, your RN credibility and your trainer's voice front and center.</div></div>
+<div class="name-option"><div class="app-name">Standing Ovations</div><div class="app-sub">From your favorite section. Every workout, every milestone, every small win gets the applause it deserves.</div></div>
+</div>
+<div class="section-body reveal"><p>Throughout this proposal, we use <em>Work That Body Now</em> as the working name. It is already your book, your website and the phrase your readers know.</p></div>
+</div></section>
+<div class="divider-spacer"></div>
+
+<section id="safety"><div class="container">
+<div class="reveal"><div class="section-label">08 · Nurse-Built Safety</div><h2 class="section-title">Safety First. <em>Because a Nurse Built It.</em></h2><p class="section-lead">Your book opens with a simple rule: consult your healthcare provider before starting any exercise program. The app is built the same way, with safety at the foundation, not bolted on after launch.</p></div>
+<div class="hipaa-block reveal">
+<div class="section-body"><h3>Built-In Safety and Privacy</h3></div>
+<div class="hipaa-items">
+<div class="hipaa-item"><div class="hi-icon">✅</div><div class="hi-text"><strong>Readiness Check</strong> A short health-readiness screen before her first plan, with your healthcare-provider disclaimer and a gentler starting path when she flags a concern.</div></div>
+<div class="hipaa-item"><div class="hi-icon">🛑</div><div class="hi-text"><strong>Exercise Rage Guard</strong> Your own term. The app paces beginners and blocks sudden jumps in intensity, so no one burns out in week one.</div></div>
+<div class="hipaa-item"><div class="hi-icon">❤️</div><div class="hi-text"><strong>Target Heart-Rate Zones</strong> Built from your 50% to 85% guidance in Section Five, so she trains hard enough to benefit and never too hard to be safe.</div></div>
+<div class="hipaa-item"><div class="hi-icon">🧘🏾‍♀️</div><div class="hi-text"><strong>Warm-Up and Cool-Down, Always</strong> Every session starts and ends the way you teach it. The cool-down can't be skipped by accident.</div></div>
+<div class="hipaa-item"><div class="hi-icon">🔄</div><div class="hi-text"><strong>A Swap for Every Body</strong> Beginner, seated and low-impact alternatives on every move, including gentler paths after joint replacement or surgery.</div></div>
+<div class="hipaa-item"><div class="hi-icon">🔐</div><div class="hi-text"><strong>Private by Design</strong> Encrypted accounts, health sync only with her permission, data never sold, and export or delete any time she asks.</div></div>
+</div></div>
+</div></section>
+<div class="divider-spacer"></div>
+
+<section id="revenue"><div class="container">
+<div class="reveal"><div class="section-label">09 · Revenue Model</div><h2 class="section-title">Free To Start. <em>Premium To Unlock.</em></h2><p class="section-lead">Freemium is the dominant model in fitness apps. It removes the download barrier, builds trust, and turns engaged women into paying subscribers.</p></div>
+<div class="niche-grid reveal">
+<div class="niche-card"><div class="niche-icon">🆓</div><h4>Free Tier: Work That Body Basic</h4><div class="pain">Available to every woman, no payment required</div><div class="pitch">Body Shape Quiz and Best Asset profile. Daily 10 To Win stretch. BMI and heart-rate tools. Did You Know tips. Starter journal. Push encouragement from you. <strong>This tier drives downloads, builds trust and fills the funnel.</strong></div></div>
+<div class="niche-card" style="border-color:var(--pink);box-shadow:0 8px 32px var(--glow)"><div class="niche-icon">👑</div><h4>Premium: Work That Body+</h4><div class="pain">Suggested $4.99/month or $39.99/year</div><div class="pitch">All four signature routines with timers and cues. Every Standing Ovations program. Full journal with progress charts. Video tips from you. Style and Swim Guide. Paid challenges. <strong>This is where your book becomes recurring revenue.</strong></div></div>
+</div>
+
+<div class="reveal chapter-anchor" id="bookvsapp" style="margin-top:32px">
+<div class="compare-heading">Book vs. App: <em>The Revenue Shift</em></div>
+<div class="compare-sub">You already sell a book. Here is what changes when the same reader keeps training with you.</div>
+<div class="invest-vs">
+<div class="invest-col">
+<h4>📖 The Book <em>Today</em></h4>
+<div class="invest-item"><span class="ii-icon">📕</span><div><strong>One Purchase Per Reader</strong> She buys it once, reads it, and the transaction ends there.</div></div>
+<div class="invest-item"><span class="ii-icon">✂️</span><div><strong>Retailer Takes Its Share</strong> Amazon and print costs come out first. You keep a royalty, not the full price.</div></div>
+<div class="invest-item"><span class="ii-icon">🔄</span><div><strong>No Second Transaction</strong> No renewal, no upgrade, no ongoing relationship with her.</div></div>
+<div class="invest-item"><span class="ii-icon">📉</span><div><strong>No Data, No Connection</strong> You don't know who she is, what she tried, or how to reach her again.</div></div>
+<div style="margin-top:12px;padding:14px;background:rgba(230,57,70,0.04);border:1px solid rgba(230,57,70,0.12);border-radius:10px;text-align:center"><div style="font-family:'DM Serif Display',serif;font-size:30px;color:var(--red)">1 Sale, 1 Time</div><div style="font-size:12px;color:var(--text-muted)">Per reader · Royalty only · Relationship ends at the last page</div></div>
+</div>
+<div class="invest-vs-arrow">→</div>
+<div class="invest-col return-col">
+<h4>📱 The App <em>Changes Everything</em></h4>
+<div class="invest-item"><span class="ii-icon">👥</span><div><strong>Readers Become Members</strong> Book buyers, website visitors and social followers download free on day one.</div></div>
+<div class="invest-item"><span class="ii-icon">💳</span><div><strong>$5 a Month, Every Month</strong> The same reader who paid once now pays about $60 a year to keep training with you.</div></div>
+<div class="invest-item"><span class="ii-icon">💰</span><div><strong>1,000 Subscribers = $5,000/Month</strong> That is $60,000 a year in gross subscription revenue from one modest goal.</div></div>
+<div class="invest-item"><span class="ii-icon">📈</span><div><strong>Recurring and Compounding</strong> Every month adds new members on top of the ones who stay. Revenue builds instead of resetting.</div></div>
+<div class="invest-item"><span class="ii-icon">🏦</span><div><strong>Digital Margins</strong> No printing, no shipping, no inventory. App stores keep 15% under their small-developer programs.</div></div>
+<div style="margin-top:12px;padding:14px;background:rgba(244,158,169,0.1);border:1px solid rgba(244,158,169,0.2);border-radius:10px;text-align:center"><div style="font-family:'DM Serif Display',serif;font-size:30px;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">$60,000 / Year</div><div style="font-size:12px;color:var(--text-muted)">At 1,000 subscribers · Recurring · Growing with every download</div></div>
+</div>
+</div>
+</div>
+
+<div class="callout reveal"><div class="section-body"><h3>Illustrative Revenue at Scale</h3></div>
+<div class="data-table-wrap"><table class="data-table"><thead><tr><th>Downloads</th><th>Premium (5%)</th><th>Monthly at $4.99</th><th>Annual at $4.99/mo</th><th>Annual at $39.99/yr</th></tr></thead><tbody>
+<tr><td class="co-name">10,000</td><td class="num">500</td><td class="num">$2,495</td><td class="num">$29,940</td><td class="num">$19,995</td></tr>
+<tr><td class="co-name">25,000</td><td class="num">1,250</td><td class="num">$6,238</td><td class="num">$74,850</td><td class="num">$49,988</td></tr>
+<tr><td class="co-name">50,000</td><td class="num">2,500</td><td class="num">$12,475</td><td class="num">$149,700</td><td class="num">$99,975</td></tr>
+</tbody></table></div>
+<div class="section-body"><p><em>These projections are illustrative and assume steady-state conversion at a 5% premium rate. Figures are gross, before app store fees. Actual results depend on marketing, organic growth, app store optimization and content quality.</em></p></div>
+</div></div></section>
+<div class="divider-spacer"></div>
+
+<section id="features"><div class="container">
+<div class="reveal"><div class="section-label">10 · Core Features</div><h2 class="section-title">What Women <em>Get</em></h2><p class="section-lead">Every feature follows your book's promise: work with the shape you have, start where you are, and keep it fun.</p></div>
+
+<div class="demo-card reveal">
+<div class="dc-header"><div class="dc-icon">📱</div><div><div class="dc-title">The Work That Body Now App</div><div style="display:flex;gap:6px;margin-top:6px"><span class="fb-tag mobile">iOS</span><span class="fb-tag mobile">Android</span></div></div></div>
+<ul class="deliv-list">
+<li><strong>Shape and Best Asset Onboarding</strong> Her body shape, best asset, focus area, level and goal, the same profile you wrote for Carmen, Lisa and Bonnie</li>
+<li><strong>Today Dashboard</strong> Her workout for the day, her streak, and a note from you</li>
+<li><strong>Guided Workout Player</strong> Your routines station by station, with timers, reps, form checks and easier swaps</li>
+<li><strong>Work That Body Journal</strong> Target area, exercise, lbs, sets, reps and cardio, with a 60-day habit tracker</li>
+<li><strong>Standing Ovations Programs</strong> Plans for the moments in her life, modeled on the women in your book</li>
+</ul>
+<div class="app-demo" style="margin-top:22px">
+<div class="ph-body"><div class="scr"><div class="st" id="appTrack">
+
+<div class="ss"><div class="scr-inner">
+<div class="sb"><span>9:41</span><span style="font-size:10px">●●●●○ 5G</span></div>
+<div class="ah"><div class="al">Work That Body</div><div class="av">DW</div></div>
+<div class="ttl">Good morning, Denise</div>
+<div class="chip-row"><span class="chip">🍐 Juicy Pear</span><span class="chip">Best Asset: Legs</span><span class="chip ink">Focus: Upper Body</span></div>
+<div class="hc"><div class="tr">Today · Day 12 of 60</div><div class="wk" style="margin-top:6px">Upper Body Tone</div><div class="sz" style="margin-top:4px">Warm-Up · Workout · Cool-Down</div><div class="wt">28 minutes · Beginner</div></div>
+<div class="sr"><div class="sp"><div class="v">12</div><div class="l">Day Streak</div></div><div class="sp"><div class="v">9</div><div class="l">Workouts</div></div><div class="sp"><div class="v" style="color:#C2405F">Pink</div><div class="l">Today's Color</div></div></div>
+<div class="dn"><div class="fr">💗 MARY'S NOTE</div><div class="tx">"Your shape is your shape and your size is your size. Work with what you got."</div></div>
+<div class="cb">Start Today's Workout →</div>
+<div class="tb"><div class="t on"><div class="i">🏠</div>Today</div><div class="t"><div class="i">🏋🏽‍♀️</div>Workouts</div><div class="t"><div class="i">📓</div>Journal</div><div class="t"><div class="i">👏</div>Ovations</div><div class="t"><div class="i">👤</div>Me</div></div><div class="hb"></div>
+</div></div>
+
+<div class="ss"><div class="scr-inner">
+<div class="sb"><span>9:41</span><span style="font-size:10px">●●●●○ 5G</span></div>
+<div class="ah"><div class="al">Work That Body</div><div class="av">DW</div></div>
+<div class="ttl">What Shape Is My Body?</div>
+<div class="kick">Step 2 of 5 · Your Fruit</div>
+<div class="shape"><div class="se">🍎</div><div><strong>Appetizing Apple</strong><small>V shape · broad shoulders, narrow hips</small></div></div>
+<div class="shape"><div class="se">🍌</div><div><strong>Lean Banana</strong><small>Straight line · rectangular</small></div></div>
+<div class="shape on"><div class="se">🍐</div><div><strong>Juicy Pear</strong><small>A shape · fuller hips and thighs</small></div><div class="ck">✓</div></div>
+<div class="shape"><div class="se">⏳</div><div><strong>Timeless Hourglass</strong><small>X shape · narrow waist</small></div></div>
+<div class="kick" style="padding-top:6px">What's your best asset?</div>
+<div class="chip-row"><span class="chip ink">Legs</span><span class="chip off">Arms</span><span class="chip off">Shoulders</span><span class="chip off">Abs</span><span class="chip off">Back</span></div>
+<div class="cb">Build My Plan →</div>
+<div class="tb"><div class="t on"><div class="i">🏠</div>Today</div><div class="t"><div class="i">🏋🏽‍♀️</div>Workouts</div><div class="t"><div class="i">📓</div>Journal</div><div class="t"><div class="i">👏</div>Ovations</div><div class="t"><div class="i">👤</div>Me</div></div><div class="hb"></div>
+</div></div>
+
+<div class="ss"><div class="scr-inner">
+<div class="sb"><span>9:41</span><span style="font-size:10px">●●●●○ 5G</span></div>
+<div class="ah"><div class="al">Work That Body</div><div class="av">DW</div></div>
+<div class="kick" style="padding-top:2px">Park Circuit · Station 3 of 10</div>
+<div class="ttl" style="text-align:center;font-size:22px">Stair Stepping</div>
+<div style="text-align:center;font-size:11px;color:#8A8698">15 to 20 steps · bleachers or a park bench</div>
+<div class="ring"><div><b>0:45</b><span>remaining</span></div></div>
+<div class="dn"><div class="fr">🧠 FORM CHECK</div><div class="tx">"How do my legs feel? Is my posture good? Do I remember to tighten my abdominals?"</div></div>
+<div class="btn-row"><div class="btn-ghost">Easier Swap</div><div class="btn-fill">Next Station →</div></div>
+<div class="tb"><div class="t"><div class="i">🏠</div>Today</div><div class="t on"><div class="i">🏋🏽‍♀️</div>Workouts</div><div class="t"><div class="i">📓</div>Journal</div><div class="t"><div class="i">👏</div>Ovations</div><div class="t"><div class="i">👤</div>Me</div></div><div class="hb"></div>
+</div></div>
+
+<div class="ss"><div class="scr-inner">
+<div class="sb"><span>9:41</span><span style="font-size:10px">●●●●○ 5G</span></div>
+<div class="ah"><div class="al">Work That Body</div><div class="av">DW</div></div>
+<div class="ttl">Work That Body Journal</div>
+<div class="kick">Thursday · Upper Body Tone</div>
+<div class="jr h"><span>Target</span><span>Exercise</span><span>Lbs</span><span>Sets</span></div>
+<div class="jr"><span class="ta">ARMS</span><span>Shoulder Press</span><span>5</span><span>3 × 10</span></div>
+<div class="jr"><span class="ta">CHEST</span><span>Dumbbell Fly</span><span>5</span><span>3 × 10</span></div>
+<div class="jr"><span class="ta">BACK</span><span>One-Arm Row</span><span>8</span><span>3 × 10</span></div>
+<div class="jr"><span class="ta">ABS</span><span>Reverse Crunch</span><span>-</span><span>2 × 10</span></div>
+<div class="jr"><span class="ta">CARDIO</span><span>Zumba</span><span>-</span><span>45 min</span></div>
+<div class="habit"><div><small>60-Day Habit Builder</small><b>Day 12</b></div><div class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></div></div>
+<div class="cb">+ Log Today's Workout</div>
+<div class="tb"><div class="t"><div class="i">🏠</div>Today</div><div class="t"><div class="i">🏋🏽‍♀️</div>Workouts</div><div class="t on"><div class="i">📓</div>Journal</div><div class="t"><div class="i">👏</div>Ovations</div><div class="t"><div class="i">👤</div>Me</div></div><div class="hb"></div>
+</div></div>
+
+<div class="ss"><div class="scr-inner">
+<div class="sb"><span>9:41</span><span style="font-size:10px">●●●●○ 5G</span></div>
+<div class="ah"><div class="al">Work That Body</div><div class="av">DW</div></div>
+<div class="ttl">Standing Ovations</div>
+<div class="kick">Pick your moment</div>
+<div class="ti"><div class="tc" style="background:rgba(244,158,169,0.14)">💍</div><div class="tl"><strong>Honeymoon Ready</strong><small>Carmen's plan · upper body tone</small></div><div class="bd bd-p">Start</div></div>
+<div class="ti"><div class="tc" style="background:rgba(100,149,237,0.1)">🌅</div><div class="tl"><strong>Fresh Start</strong><small>Lisa's plan · total body</small></div><div class="bd bd-b">Start</div></div>
+<div class="ti"><div class="tc" style="background:rgba(76,175,80,0.1)">👶</div><div class="tl"><strong>Baby Prep</strong><small>Marietta's plan · core strength</small></div><div class="bd bd-g">Start</div></div>
+<div class="ti"><div class="tc" style="background:rgba(212,169,68,0.12)">👗</div><div class="tl"><strong>Formal Affair</strong><small>Bonnie's plan · shoulders and back</small></div><div class="bd bd-a">Start</div></div>
+<div class="ti"><div class="tc" style="background:rgba(155,111,192,0.1)">🧘🏾‍♀️</div><div class="tl"><strong>Stress Reset</strong><small>Jan's plan · cardio for calm</small></div><div class="bd bd-p">Start</div></div>
+<div class="tb"><div class="t"><div class="i">🏠</div>Today</div><div class="t"><div class="i">🏋🏽‍♀️</div>Workouts</div><div class="t"><div class="i">📓</div>Journal</div><div class="t on"><div class="i">👏</div>Ovations</div><div class="t"><div class="i">👤</div>Me</div></div><div class="hb"></div>
+</div></div>
+
+</div></div></div>
+<div class="pn"><div class="pa" onclick="appNav(-1)">←</div><div style="display:flex;gap:6px"><div class="pd on" onclick="appTo(0)"></div><div class="pd" onclick="appTo(1)"></div><div class="pd" onclick="appTo(2)"></div><div class="pd" onclick="appTo(3)"></div><div class="pd" onclick="appTo(4)"></div></div><div class="pa" onclick="appNav(1)">→</div></div>
+<div class="pl" id="appLabel">1 / 5 · Today Dashboard</div>
+</div>
+<div style="text-align:center;margin-top:14px;font-size:12px;color:var(--text-muted);line-height:1.5"><strong style="color:var(--pink)">Note:</strong> Sample concept screens. The actual design is created collaboratively with you after onboarding, with your approval at every stage.</div>
+</div>
+
+<div class="demo-card reveal">
+<div class="dc-header"><div class="dc-icon">🌐</div><div><div class="dc-title">App Landing Page on Your Website</div><div style="font-size:13px;color:var(--text-dim);margin-top:4px">workthatbodynow.com/app</div></div></div>
+<p class="dc-desc">A dedicated page on the website you already have, connecting book readers to the app with download buttons, a preview of the body-shape quiz and your award front and center.</p>
+<div class="demo-frame" style="margin-top:20px"><div class="demo-browser-bar"><div class="demo-dot r"></div><div class="demo-dot y"></div><div class="demo-dot g"></div><div class="demo-url">workthatbodynow.com/app</div></div>
+<div class="demo-screen" style="padding:0;min-height:auto">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:14px 24px;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:8px"><div style="font-family:'DM Serif Display',serif;font-size:18px;color:var(--ink)">Work That Body <span style="color:var(--pink)">Now!</span></div><div style="display:flex;gap:16px;font-size:11px;color:var(--text-dim);align-items:center;flex-wrap:wrap"><span>The Book</span><span>The App</span><span>About Mary</span><span>Ovations</span><span style="background:var(--gradient);color:#fff;padding:6px 14px;border-radius:8px;font-weight:700;font-size:10px">Download Free</span></div></div>
+<div style="padding:40px 28px 32px;background:linear-gradient(180deg,#FCE3E7 0%,#fff 100%);position:relative;overflow:hidden"><div style="position:absolute;top:-60px;right:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(244,158,169,0.25) 0%,transparent 70%)"></div><div style="position:relative;z-index:1;max-width:560px"><div style="font-size:10px;color:var(--pink);font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px">From the Award-Winning Book</div><div style="font-family:'DM Serif Display',serif;font-size:clamp(26px,4vw,38px);line-height:1.1;color:var(--text);margin-bottom:14px">Your Trainer Is Now<br><span style="background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">In Your Pocket.</span></div><div style="font-size:14px;color:var(--text-dim);line-height:1.65;margin-bottom:18px">Find your shape, pick your best asset and start a plan built for you by Mary A. Whitfield, MSN. Any age, shape or size.</div><div style="display:flex;gap:10px;flex-wrap:wrap"><div style="background:var(--ink);padding:10px 20px;border-radius:10px;font-size:12px;font-weight:700;color:#fff">Download for iOS</div><div style="border:1px solid var(--border-accent);padding:10px 20px;border-radius:10px;font-size:12px;font-weight:600;color:var(--pink)">Google Play</div></div></div></div>
+<div style="display:flex;border-top:1px solid var(--border);border-bottom:1px solid var(--border)"><div style="flex:1;text-align:center;padding:14px 8px;border-right:1px solid var(--border)"><div style="font-family:'DM Serif Display',serif;font-size:22px;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">35 Yrs</div><div style="font-size:10px;color:var(--text-muted)">In Healthcare</div></div><div style="flex:1;text-align:center;padding:14px 8px;border-right:1px solid var(--border)"><div style="font-family:'DM Serif Display',serif;font-size:22px;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Winner</div><div style="font-size:10px;color:var(--text-muted)">Impact Book Awards</div></div><div style="flex:1;text-align:center;padding:14px 8px;border-right:1px solid var(--border)"><div style="font-family:'DM Serif Display',serif;font-size:22px;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">4</div><div style="font-size:10px;color:var(--text-muted)">Body Shapes</div></div><div style="flex:1;text-align:center;padding:14px 8px"><div style="font-family:'DM Serif Display',serif;font-size:22px;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">RN</div><div style="font-size:10px;color:var(--text-muted)">Nurse-Built</div></div></div>
+<div style="padding:24px 28px"><div style="font-family:'DM Serif Display',serif;font-size:18px;color:var(--text);margin-bottom:4px;text-align:center">Which Fruit Are You?</div><div style="font-size:11px;color:var(--text-muted);text-align:center;margin-bottom:14px">Take the quiz free in the app</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px"><div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px 6px;text-align:center"><div style="font-size:20px;margin-bottom:4px">🍎</div><div style="font-size:10px;color:var(--text-dim);font-weight:600">Apple</div></div><div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px 6px;text-align:center"><div style="font-size:20px;margin-bottom:4px">🍌</div><div style="font-size:10px;color:var(--text-dim);font-weight:600">Banana</div></div><div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px 6px;text-align:center"><div style="font-size:20px;margin-bottom:4px">🍐</div><div style="font-size:10px;color:var(--text-dim);font-weight:600">Pear</div></div><div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px 6px;text-align:center"><div style="font-size:20px;margin-bottom:4px">⏳</div><div style="font-size:10px;color:var(--text-dim);font-weight:600">Hourglass</div></div></div></div>
+<div style="padding:14px 28px;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--text-muted);flex-wrap:wrap;gap:6px"><span>© 2026 Mary A. Whitfield</span><span>Published by Kinetic Digital Publishers</span></div>
+</div></div>
+</div>
+
+<div class="demo-card reveal">
+<div class="dc-header"><div class="dc-icon">🔧</div><div><div class="dc-title">Web App Admin Panel</div><div style="font-size:13px;color:var(--text-dim);margin-top:4px">admin.workthatbodynow.com</div></div></div>
+<p class="dc-desc">A secure dashboard where you and your team manage routines, programs, tips and push messages, moderate the Standing Ovations Wall and watch subscriptions grow, all without touching code.</p>
+<div class="demo-frame" style="margin-top:20px"><div class="demo-browser-bar"><div class="demo-dot r"></div><div class="demo-dot y"></div><div class="demo-dot g"></div><div class="demo-url">admin.workthatbodynow.com</div></div>
+<div class="demo-screen has-sidebar" style="min-height:340px">
+<div class="ds-sidebar" style="width:170px;padding:14px 10px;gap:2px">
+<div style="font-family:'DM Serif Display',serif;font-size:14px;color:var(--ink);padding:4px 10px 10px;border-bottom:1px solid var(--border);margin-bottom:4px">Work That Body <span style="color:var(--pink)">Now!</span></div>
+<span class="active">📊 Dashboard</span><span>🏋🏽‍♀️ Workouts</span><span>👏 Programs</span><span>📓 Journal Templates</span><span>💬 Ovations Wall</span><span>🔔 Push Messages</span><span>👥 Users</span><span>💳 Subscriptions</span><span>📈 Analytics</span><span>⚙️ Settings</span>
+</div>
+<div style="flex:1;padding:18px 22px;min-width:0">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><div style="font-size:15px;font-weight:700;color:var(--text)">Dashboard Overview</div><div style="font-size:10px;color:var(--text-muted);font-family:'JetBrains Mono',monospace">Last 30 days</div></div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px"><div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px 12px"><div style="font-size:10px;color:var(--text-muted);margin-bottom:4px">Total Users</div><div style="font-family:'DM Serif Display',serif;font-size:24px;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1">3,412</div><div style="font-size:9px;color:#4CAF50;margin-top:2px">↑ 14.2%</div></div><div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px 12px"><div style="font-size:10px;color:var(--text-muted);margin-bottom:4px">Premium</div><div style="font-family:'DM Serif Display',serif;font-size:24px;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1">286</div><div style="font-size:9px;color:#4CAF50;margin-top:2px">↑ 9.1%</div></div><div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px 12px"><div style="font-size:10px;color:var(--text-muted);margin-bottom:4px">MRR</div><div style="font-family:'DM Serif Display',serif;font-size:24px;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1">$1,427</div><div style="font-size:9px;color:#4CAF50;margin-top:2px">↑ $215</div></div><div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px 12px"><div style="font-size:10px;color:var(--text-muted);margin-bottom:4px">Avg Streak</div><div style="font-family:'DM Serif Display',serif;font-size:24px;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1">9 days</div><div style="font-size:9px;color:#4CAF50;margin-top:2px">↑ 2 days</div></div></div>
+<div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:14px"><div style="font-size:11px;font-weight:700;color:var(--text);margin-bottom:10px">Most Popular Routines</div>
+<div style="display:flex;flex-direction:column;gap:7px;font-size:11px;color:var(--text-dim)">
+<div style="display:flex;align-items:center;gap:10px"><span style="width:130px;flex-shrink:0">Park Circuit</span><div style="flex:1;height:8px;border-radius:4px;background:rgba(244,158,169,0.15)"><div style="width:86%;height:100%;border-radius:4px;background:var(--gradient)"></div></div></div>
+<div style="display:flex;align-items:center;gap:10px"><span style="width:130px;flex-shrink:0">Abdominal Special.</span><div style="flex:1;height:8px;border-radius:4px;background:rgba(244,158,169,0.15)"><div style="width:72%;height:100%;border-radius:4px;background:var(--gradient)"></div></div></div>
+<div style="display:flex;align-items:center;gap:10px"><span style="width:130px;flex-shrink:0">10 To Win Stretch</span><div style="flex:1;height:8px;border-radius:4px;background:rgba(244,158,169,0.15)"><div style="width:64%;height:100%;border-radius:4px;background:var(--gradient)"></div></div></div>
+<div style="display:flex;align-items:center;gap:10px"><span style="width:130px;flex-shrink:0">Leg Specialization</span><div style="flex:1;height:8px;border-radius:4px;background:rgba(244,158,169,0.15)"><div style="width:51%;height:100%;border-radius:4px;background:var(--gradient)"></div></div></div>
+</div></div>
+<div style="font-size:11px;font-weight:700;color:var(--text);margin-bottom:8px">Recent Activity</div>
+<div class="ds-list-item" style="padding:7px 0"><div class="ds-avatar">CM</div><div class="ds-name"><strong>Carla M.</strong> upgraded to Work That Body+</div><div class="ds-badge green">Premium</div></div>
+<div class="ds-list-item" style="padding:7px 0"><div class="ds-avatar">DW</div><div class="ds-name"><strong>Denise W.</strong> finished Park Circuit, day 12</div><div class="ds-badge blue">Streak</div></div>
+<div class="ds-list-item" style="padding:7px 0"><div class="ds-avatar">TR</div><div class="ds-name"><strong>Toni R.</strong> posted to the Ovations Wall</div><div class="ds-badge amber">Review</div></div>
+<div class="ds-list-item" style="padding:7px 0"><div class="ds-avatar" style="font-size:12px">🔔</div><div class="ds-name"><strong>Push sent:</strong> "Wear pink today, warrior"</div><div class="ds-badge teal">3,412</div></div>
+</div></div></div>
+</div>
+
+<div style="text-align:center;margin-top:16px;padding:12px 18px;background:rgba(194,64,95,0.04);border:1px solid rgba(194,64,95,0.1);border-radius:10px;font-size:13px;color:var(--text-muted);line-height:1.6"><strong style="color:var(--pink)">Note:</strong> All demos above are sample layouts to illustrate scope and functionality. The actual design, branding and user experience are developed collaboratively with you after onboarding, with sign-off at every milestone.</div>
+
+<div class="feature-block reveal"><div class="feature-block-header"><div class="fb-icon">🍐</div><h3>Shape and Best Asset Onboarding</h3><div class="fb-tags"><span class="fb-tag web">Free</span></div></div>
+<ul class="deliv-list">
+<li><strong>Body Shape Quiz</strong> Bust, waist and hip guidance from your book places her as Apple, Banana, Pear or Hourglass</li>
+<li><strong>Best Asset and Focus Area</strong> Your signature intake question, then the areas she wants to isolate and improve</li>
+<li><strong>Her Profile Card</strong> Age, shape, motivation, best asset, focus, level and goal, just like your Standing Ovations profiles</li>
+</ul></div>
+<div class="feature-block reveal"><div class="feature-block-header"><div class="fb-icon">🏋🏽‍♀️</div><h3>Signature Routines Library</h3><div class="fb-tags"><span class="fb-tag web">Premium</span></div></div>
+<ul class="deliv-list">
+<li><strong>Abdominal and Leg Specialization</strong> Every move from crunches to toe raises, with sets, reps and suggested weights</li>
+<li><strong>Park Circuit Workout</strong> Your ten-station outdoor circuit, with landmark swaps when a park has no stations</li>
+<li><strong>Resistance Band and Barbell</strong> Curls and triceps extensions with photo or video demos and form cues</li>
+</ul></div>
+<div class="feature-block reveal"><div class="feature-block-header"><div class="fb-icon">👏</div><h3>Standing Ovations Programs</h3><div class="fb-tags"><span class="fb-tag web">Premium</span></div></div>
+<ul class="deliv-list">
+<li><strong>Plans for Life's Moments</strong> Honeymoon, fresh start, baby prep, formal affair, stress reset, interview confidence and better sleep</li>
+<li><strong>Built on Real Stories</strong> Each program opens with the woman who inspired it and the plan you designed for her</li>
+<li><strong>Standing Ovations Wall</strong> Members share their own wins, moderated by your team, exactly as your book invites</li>
+</ul></div>
+<div class="feature-block reveal"><div class="feature-block-header"><div class="fb-icon">💗</div><h3>Motivation Toolkit</h3><div class="fb-tags"><span class="fb-tag mobile">iOS</span><span class="fb-tag mobile">Android</span></div></div>
+<ul class="deliv-list">
+<li><strong>Today's Color</strong> Your mood-color idea: red for energy, purple for focus, yellow for creativity, blue to relax, pink for warriors</li>
+<li><strong>Affirmations and Visualization</strong> She writes her own lines, the way you coach in Section Six, and hears them before a workout</li>
+<li><strong>Work Out With a Pooch</strong> Walk and jog sessions for women who train with their dog, the way you did</li>
+<li><strong>Health Sync and Coaching</strong> Steps from Apple Health and Google Health Connect, video tips from you and premium consult booking</li>
+</ul></div>
+</div></section>
+<div class="divider-spacer"></div>
+
+<section id="techstack"><div class="container">
+<div class="reveal"><div class="section-label">11 · Tech Stack</div><h2 class="section-title">What Powers <em>Everything</em></h2><p class="section-lead">Proven technology selected for performance, security and room to grow.</p></div>
+<div class="data-table-wrap reveal"><table class="data-table"><thead><tr><th style="width:22%">Layer</th><th style="width:28%">Technology</th><th style="width:50%">Why</th></tr></thead><tbody>
+<tr><td class="co-name">Mobile App</td><td class="num">React Native</td><td>One codebase for iOS and Android. Faster development, lower cost, native performance.</td></tr>
+<tr><td class="co-name">Backend API</td><td class="num">Node.js + Express</td><td>Fast, scalable server handling accounts, plans, journals and programs. Rate limiting and input validation built in.</td></tr>
+<tr><td class="co-name">Database</td><td class="num">PostgreSQL</td><td>Reliable storage for profiles, workouts and journal entries, with encryption for personal data.</td></tr>
+<tr><td class="co-name">Cloud Hosting</td><td class="num">AWS</td><td>Auto-scaling infrastructure with strong uptime, so launch-day traffic never slows the app down.</td></tr>
+<tr><td class="co-name">Health Data</td><td class="num">Apple HealthKit + Health Connect</td><td>Step and activity sync from her phone or watch, only with her permission.</td></tr>
+<tr><td class="co-name">Video</td><td class="num">Streaming Video CDN</td><td>Smooth playback of your workout demos and tips on any connection.</td></tr>
+<tr><td class="co-name">Payments</td><td class="num">RevenueCat + Stripe</td><td>Subscription management across the App Store and Google Play, with trials, upgrades, coupons and bundles.</td></tr>
+<tr><td class="co-name">CMS</td><td class="num">Custom Admin Panel</td><td>You manage routines, programs, tips and push messages without a developer. Role-based access for your team.</td></tr>
+<tr><td class="co-name">Analytics</td><td class="num">Mixpanel + Firebase</td><td>Engagement, funnels, retention and subscription reporting, so every decision is based on real data.</td></tr>
+</tbody></table></div>
+</div></section>
+<div class="divider-spacer"></div>
+
+<section id="timeline"><div class="container">
+<div class="reveal"><div class="section-label">12 · Development Timeline</div><h2 class="section-title">12 Weeks. <em>Six Milestones. One Launch.</em></h2><p class="section-lead">A focused process from kickoff to App Store launch, with your review built into every milestone.</p></div>
+<div class="timeline reveal">
+<div class="tl-item"><div class="tl-week">Weeks 1 to 2</div><h5>Discovery and Design</h5><p>Kickoff session with you. Finalize features, branding and user flows. Content audit of the book. Wireframes for iOS, Android and the Admin Panel. Your first review round.</p></div>
+<div class="tl-item"><div class="tl-week">Weeks 3 to 4</div><h5>Core Build: Onboarding and Workouts</h5><p>App foundations for iOS and Android. Body Shape Quiz and Best Asset onboarding. Workout player with your Abdominal, Leg, Park Circuit and Resistance Band routines.</p></div>
+<div class="tl-item"><div class="tl-week">Weeks 5 to 6</div><h5>Journal, Programs and Notifications</h5><p>Digital Work That Body Journal with streaks and the 60-day habit builder. Standing Ovations programs. Health tools. Push notifications in your voice.</p></div>
+<div class="tl-item"><div class="tl-week">Weeks 7 to 8</div><h5>Admin Panel and Subscriptions</h5><p>Web Admin Dashboard with content management, push messaging, Ovations Wall moderation, analytics and subscription management. Premium paywall and payments.</p></div>
+<div class="tl-item"><div class="tl-week">Weeks 9 to 10</div><h5>Testing and Beta</h5><p>QA across iOS and Android phones and tablets. Closed beta with a small group of your readers. Bug fixes and performance tuning.</p></div>
+<div class="tl-item"><div class="tl-week">Weeks 11 to 12</div><h5>Store Launch and Training</h5><p>App Store and Google Play listings with descriptions, screenshots and keywords. Submission and approval. App landing page on workthatbodynow.com. Admin Panel training. Public launch and the start of 60 days of support.</p></div>
+</div></div></section>
+<div class="divider-spacer"></div>
+
+<section id="investment"><div class="container">
+<div class="reveal"><div class="section-label">13 · Investment</div><h2 class="section-title">Three Ways <em>To Get Started</em></h2><p class="section-lead">The standard project fee for the complete build (iOS, Android, Web Admin Panel, testing and launch) is $24,900. As a published Kinetic Digital Publishers author, you have three pathways forward.</p></div>
+<div class="offer-strip reveal"><span class="os-tag">Returning Author Offer</span><p><strong>Reserved for authors we already publish.</strong> Your book, your website and your marketing are already with us, so your app pricing reflects that relationship.</p></div>
+<div class="pricing-grid reveal">
+<div class="price-card featured"><div class="ribbon">Best Value</div><div class="tag">Option 1</div><h4>One-Time Payment</h4><div class="was">$24,900</div><div class="amt">$17,900</div><div class="terms">100% upfront, one-time</div><span class="save">Save $7,000</span><div class="note"><strong>Maximum discount.</strong> The lowest total cost and the fastest path to keeping 100% of your app revenue.</div></div>
+<div class="price-card"><div class="tag">Option 2</div><h4>Flexible Payment Plan</h4><div class="was">$24,900</div><div class="amt">$21,400</div><div class="terms">25% upfront ($5,350), then 6 monthly payments of $2,675</div><span class="save">Save $3,500</span><div class="note"><strong>Easier monthly cash flow.</strong> Spread the investment across the build while the app is being created.</div></div>
+<div class="price-card"><div class="tag">Option 3</div><h4>Partnership Program</h4><div class="was" style="text-decoration:none">$24,900 total, split 50/50</div><div class="amt">$12,450</div><div class="terms">Your share. We invest the other $12,450 alongside you.</div><span class="save share">50/50 Partnership</span><div class="note"><strong>Lowest upfront cost.</strong> Revenue is shared 50/50 until our share returns 2× our investment. After that, 100% of profits go to you.</div></div>
+</div>
+<div class="callout reveal"><div class="section-body"><h3>What's Included in All Options</h3></div>
+<ul class="deliv-list">
+<li><strong>iOS and Android App</strong> development and deployment from one codebase</li>
+<li><strong>Web Admin Panel</strong> with full content, user, program and subscription management</li>
+<li><strong>Design and Branding</strong> aligned with your book's cover and identity</li>
+<li><strong>Testing and QA</strong> across multiple phones and tablets, plus a closed reader beta</li>
+<li><strong>Store Listings</strong> on the App Store and Google Play with descriptions, screenshots and keywords</li>
+<li><strong>App Landing Page</strong> on workthatbodynow.com with download links</li>
+<li><strong>Admin Panel Training</strong> so you and your team can run the app independently</li>
+<li><strong>60 Days of Post-Launch Support</strong> for fixes and adjustments, with an optional monthly maintenance plan after</li>
+</ul></div>
+
+<div class="reveal chapter-anchor" id="partnership" style="margin-top:36px">
+<div class="compare-heading">How the <em>Partnership</em> Works</div>
+<div class="compare-sub">Option 3 in three steps, using the 1,000-subscriber example below.</div>
+<div class="partner-steps">
+<div class="partner-step"><div class="ps-n">Step 1</div><h5>We Both Invest $12,450</h5><p>The $24,900 build is split evenly. You put in half, we put in half, and the full app gets built.</p></div>
+<div class="partner-step"><div class="ps-n">Step 2</div><h5>Revenue Splits 50/50</h5><p>At $5,000 a month, you each receive $2,500. Your $12,450 is back in about 5 months.</p></div>
+<div class="partner-step"><div class="ps-n">Step 3</div><h5>Then It's All Yours</h5><p>Once our share reaches $24,900 (2× our investment, around month 10), 100% of profits go to you.</p></div>
+</div>
+</div>
+
+<div class="reveal chapter-anchor" id="investmentreturn" style="margin-top:36px">
+<div class="compare-heading">Investment vs. <em>Return</em></div>
+<div class="compare-sub">At 1,000 subscribers paying $5 a month, the app generates $5,000 a month in gross revenue. Here is how quickly each option pays for itself.</div>
+<div class="data-table-wrap"><table class="data-table"><thead><tr><th style="width:24%">Option</th><th style="width:18%">Your Investment</th><th style="width:26%">Break-Even</th><th style="width:32%">After Break-Even</th></tr></thead><tbody>
+<tr><td class="co-name">One-Time Payment</td><td class="num">$17,900</td><td>About 3.6 months</td><td>Full subscription revenue is yours</td></tr>
+<tr><td class="co-name">Flexible Payment Plan</td><td class="num">$21,400</td><td>About 4.3 months</td><td>Full subscription revenue is yours</td></tr>
+<tr><td class="co-name">Partnership Program</td><td class="num">$12,450</td><td>About 5 months, on your 50% share</td><td>50/50 until around month 10, then 100% to you</td></tr>
+</tbody></table></div>
+<p class="footnote">Break-even uses gross subscription revenue at 1,000 subscribers and $5 a month, before app store fees (15% under the Apple and Google small-developer programs). Illustrative, not a guarantee.</p>
+
+<div class="invest-vs" style="margin-top:24px">
+<div class="invest-col">
+<h4>Your Investment: <em>from $12,450</em></h4>
+<div class="invest-item"><span class="ii-icon">💻</span><div><strong>Complete Mobile App</strong> iOS and Android, subscription-ready</div></div>
+<div class="invest-item"><span class="ii-icon">🎨</span><div><strong>Full Design and Branding</strong> Wireframes, prototype and production design matched to your cover</div></div>
+<div class="invest-item"><span class="ii-icon">🔧</span><div><strong>Admin Panel</strong> Content, programs, push messages, analytics and subscriptions</div></div>
+<div class="invest-item"><span class="ii-icon">🌐</span><div><strong>App Landing Page</strong> On workthatbodynow.com with download links</div></div>
+<div class="invest-item"><span class="ii-icon">🛡️</span><div><strong>Nurse-Built Safety</strong> Readiness check, pacing guardrails, private by design</div></div>
+<div class="invest-item"><span class="ii-icon">📱</span><div><strong>Store Launch</strong> Listings, submission, training and 60 days of support</div></div>
+</div>
+<div class="invest-vs-arrow">→</div>
+<div class="invest-col return-col">
+<h4>What You <em>Get Back</em></h4>
+<div class="invest-item"><span class="ii-icon">💰</span><div><strong>$60,000 a Year at 1,000 Subscribers</strong> Recurring gross revenue from a modest, achievable goal.</div></div>
+<div class="invest-item"><span class="ii-icon">📖</span><div><strong>A Book Sales Multiplier</strong> Every app member discovers the book. Bundles like Book + App codes or a signed copy + app lift sales further.</div></div>
+<div class="invest-item"><span class="ii-icon">🗓️</span><div><strong>Premium Consults</strong> In-app booking for one-on-one or group coaching with you.</div></div>
+<div class="invest-item"><span class="ii-icon">🏁</span><div><strong>Paid Challenges</strong> 7-day and 30-day group challenges with extra accountability.</div></div>
+<div class="invest-item"><span class="ii-icon">👥</span><div><strong>A Community You Own</strong> Every download is a direct relationship, not a follower on someone else's platform.</div></div>
+<div class="invest-item"><span class="ii-icon">🎤</span><div><strong>Authority at Scale</strong> A nurse-built, award-winning fitness app opens doors to media, speaking and partnerships.</div></div>
+</div>
+</div>
+<div style="margin-top:16px;padding:18px 24px;background:rgba(244,158,169,0.1);border:1px solid rgba(244,158,169,0.2);border-radius:12px">
+<div class="section-body"><p style="margin:0"><strong style="color:var(--pink)">This investment pays for itself.</strong> At 1,000 subscribers, every option is paid back within the first half-year, and from there the revenue keeps coming while the build cost stays at zero. <em>You're not buying an app. You're giving your book a second life that earns every month.</em></p></div>
+</div>
+</div>
+</div></section>
+<div class="divider-spacer"></div>
+
+<section id="casestudies"><div class="container">
+<div class="reveal"><div class="section-label">14 · Case Studies</div><h2 class="section-title">We've Done This <em>Before</em></h2><p class="section-lead">Recent projects that show our range across mobile apps, subscription platforms and digital growth.</p></div>
+
+<div class="case-full reveal">
+<div class="case-header"><div><h4>Neighbors Interactive App</h4><div class="case-type">Mobile App · Social Platform</div></div></div>
+<div class="case-body">A neighbor-to-neighbor social app connecting local communities with real-time chat, event planning, safety alerts and a service marketplace. Built with React Native and Firebase, featuring geofenced communities and a push notification system.</div>
+<div class="case-details"><div class="case-detail-item"><div class="cd-label">Platform</div><div class="cd-value">iOS + Android</div></div><div class="case-detail-item"><div class="cd-label">Stack</div><div class="cd-value">React Native, Firebase</div></div><div class="case-detail-item"><div class="cd-label">Duration</div><div class="cd-value">5 months</div></div><div class="case-detail-item"><div class="cd-label">Status</div><div class="cd-value">Live on App Store</div></div></div>
+</div>
+
+<div class="case-full reveal">
+<div class="case-header"><div><h4>Growmatic SaaS Platform</h4><div class="case-type">Web Application · Marketing Tech</div></div></div>
+<div class="case-body">Full-stack development of a marketing automation SaaS platform with multi-tenant architecture, Stripe subscription billing, automated reporting dashboards and white-label client portals.</div>
+<div class="case-details"><div class="case-detail-item"><div class="cd-label">Platform</div><div class="cd-value">Web SaaS</div></div><div class="case-detail-item"><div class="cd-label">Stack</div><div class="cd-value">Node.js, React, PostgreSQL</div></div><div class="case-detail-item"><div class="cd-label">Duration</div><div class="cd-value">6 months</div></div><div class="case-detail-item"><div class="cd-label">Features</div><div class="cd-value">Multi-tenant, Stripe</div></div></div>
+</div>
+
+<div class="case-full reveal">
+<div class="case-header"><div><h4>PI Business Networking</h4><div class="case-type">Mobile App · Professional Networking</div></div></div>
+<div class="case-body">A business networking app with QR-code digital business cards, contact management, an event check-in system and CRM integration. Built for professional conferences and B2B relationship management.</div>
+<div class="case-details"><div class="case-detail-item"><div class="cd-label">Platform</div><div class="cd-value">iOS + Android</div></div><div class="case-detail-item"><div class="cd-label">Stack</div><div class="cd-value">React Native, Node.js</div></div><div class="case-detail-item"><div class="cd-label">Duration</div><div class="cd-value">4 months</div></div><div class="case-detail-item"><div class="cd-label">Features</div><div class="cd-value">QR, CRM, Events</div></div></div>
+</div>
+
+<div class="case-full reveal">
+<div class="case-header"><div><h4>Talkobotic AI Platform</h4><div class="case-type">Web Application · AI/Conversational</div></div></div>
+<div class="case-body">A conversational AI platform with a custom chatbot builder, analytics dashboard, multi-channel deployment (web, WhatsApp, Messenger) and enterprise API integrations for customer support automation.</div>
+<div class="case-details"><div class="case-detail-item"><div class="cd-label">Platform</div><div class="cd-value">Web + API</div></div><div class="case-detail-item"><div class="cd-label">Stack</div><div class="cd-value">Python, React, NLP</div></div><div class="case-detail-item"><div class="cd-label">Duration</div><div class="cd-value">4 months</div></div><div class="case-detail-item"><div class="cd-label">Channels</div><div class="cd-value">Web, WhatsApp, Meta</div></div></div>
+</div>
+
+<div class="case-full reveal">
+<div class="case-header"><div><h4>Cambly Language Platform</h4><div class="case-type">Web Application · Ed-Tech</div></div></div>
+<div class="case-body">Marketing strategy and digital presence overhaul for a language learning platform connecting students with native English tutors globally. SEO optimization, content marketing and conversion funnel redesign.</div>
+<div class="case-details"><div class="case-detail-item"><div class="cd-label">Platform</div><div class="cd-value">Web + Marketing</div></div><div class="case-detail-item"><div class="cd-label">Focus</div><div class="cd-value">SEO + CRO</div></div><div class="case-detail-item"><div class="cd-label">Duration</div><div class="cd-value">Ongoing</div></div><div class="case-detail-item"><div class="cd-label">Impact</div><div class="cd-value">Lead gen pipeline</div></div></div>
+</div>
+
+<div class="section-body reveal" style="margin-top:26px"><h3>Explore More of Our Work</h3></div>
+<div class="portfolio-links reveal">
+<a href="https://teamsam.my.canva.site/kdp-app-portfolio" target="_blank" rel="noopener">Web and App Portfolio ↗</a>
+<a href="https://teamsam.my.canva.site/kdp-mobile-app-portfolio" target="_blank" rel="noopener">Mobile Application Portfolio ↗</a>
+<a href="https://teamsam.my.canva.site/kdp-web-portfolio" target="_blank" rel="noopener">Website Redesign Portfolio ↗</a>
+<a href="https://teamsam.my.canva.site/kdp-website-portfolio" target="_blank" rel="noopener">Website Design Portfolio ↗</a>
+<a href="https://teamsam.my.canva.site/kdp-seo-marketing-portfolio" target="_blank" rel="noopener">SEO and Marketing Portfolio ↗</a>
+</div>
+</div></section>
+<div class="divider-spacer"></div>
+
+<section id="roadmap"><div class="container">
+<div class="reveal"><div class="section-label">15 · Year One Roadmap</div><h2 class="section-title">From Launch to <em>15,000+ Downloads</em></h2><p class="section-lead">A three-phase growth plan that starts with the readers and followers you already have, then grows through content, partnerships and organic discovery.</p></div>
+
+<div class="roadmap-phase reveal">
+<div class="roadmap-header"><div class="roadmap-badge">1</div><div><div class="roadmap-period">Months 1 to 4 · Foundation</div><div class="roadmap-title">Launch to Your Readers</div></div></div>
+<ul class="roadmap-goals">
+<li><strong>App landing page on workthatbodynow.com</strong> with the award seal and a free body-shape quiz preview</li>
+<li><strong>Launch campaign across your social channels</strong> using the reels and workout videos our team already produces for you</li>
+<li><strong>QR code in the book</strong> on the next print run, sending every new reader straight to the free download</li>
+<li><strong>Email and Amazon author page updates</strong> announcing the app to existing readers</li>
+<li><strong>Founding Member offer</strong> with a discounted first year for early subscribers</li>
+</ul>
+<div class="roadmap-target"><div class="rt-num">2K</div><div class="rt-text"><strong>Target: 2,000 downloads</strong> from readers, followers and website visitors. Focus on activation, first workouts and early feedback.</div></div>
+</div>
+
+<div class="roadmap-phase reveal">
+<div class="roadmap-header"><div class="roadmap-badge">2</div><div><div class="roadmap-period">Months 5 to 8 · Growth</div><div class="roadmap-title">Challenges and Organic Discovery</div></div></div>
+<ul class="roadmap-goals">
+<li><strong>App Store Optimization</strong> targeting women's fitness, body shape workouts, fitness over 50 and beginner strength training</li>
+<li><strong>30-Day Standing Ovation Challenge</strong> that members share publicly, bringing friends into the app</li>
+<li><strong>Referral program</strong> where members invite friends and earn free premium time</li>
+<li><strong>Partnerships</strong> with Zumba and group fitness instructors, women's gyms and community wellness programs</li>
+<li><strong>Press and podcast outreach</strong> positioning you as the award-winning nurse behind a fitness app for every body</li>
+</ul>
+<div class="roadmap-target"><div class="rt-num">7K</div><div class="rt-text"><strong>Target: 7,000 downloads</strong> with a 5% to 7% premium conversion rate. Organic growth engine running.</div></div>
+</div>
+
+<div class="roadmap-phase reveal">
+<div class="roadmap-header"><div class="roadmap-badge">3</div><div><div class="roadmap-period">Months 9 to 12 · Scale</div><div class="roadmap-title">National Reach and Revenue Optimization</div></div></div>
+<ul class="roadmap-goals">
+<li><strong>Paid acquisition</strong> on Instagram and Facebook targeting women 35 and up who want a fresh start</li>
+<li><strong>Survivor and wellness communities</strong> with gentle, nurse-built programs for women rebuilding strength</li>
+<li><strong>Employer and senior wellness programs</strong> offering Work That Body+ as a member benefit</li>
+<li><strong>Premium content expansion</strong> with new routines, seasonal programs and an exclusive video series from you</li>
+<li><strong>Revenue optimization</strong> through annual plan promotions, bundles and retention campaigns</li>
+</ul>
+<div class="roadmap-target"><div class="rt-num">15K+</div><div class="rt-text"><strong>Target: 15,000+ downloads</strong> and a premium base approaching 1,000 subscribers. The app runs as its own revenue stream.</div></div>
+</div>
+</div></section>
+<div class="divider-spacer"></div>
+
+<section id="commitment"><div class="container">
+<div class="reveal"><div class="section-label">16 · Our Commitment</div><h2 class="section-title">How We <em>Work</em></h2><p class="section-lead">You are not hiring a developer. You are extending a partnership with the team that already publishes and markets your book.</p></div>
+<div class="niche-grid reveal">
+<div class="niche-card"><div class="niche-icon">🧑‍💼</div><h4>Dedicated Project Manager</h4><div class="pitch">One point of contact from start to finish. Weekly status updates. No chasing, no ambiguity. <strong>You will always know where things stand.</strong></div></div>
+<div class="niche-card"><div class="niche-icon">🏕️</div><h4>Basecamp for Communication</h4><div class="pitch">The same Basecamp project you already use with our team. Every conversation, file and decision in one place. <strong>Transparent, searchable and organized.</strong></div></div>
+<div class="niche-card"><div class="niche-icon">🧪</div><h4>Dedicated QA Team</h4><div class="pitch">Every feature tested across devices and edge cases before you see it. We don't ship until QA approves. <strong>Your readers deserve a polished product.</strong></div></div>
+<div class="niche-card"><div class="niche-icon">📄</div><h4>You Own Everything</h4><div class="pitch">Full IP ownership transfers to you on completion. Source code, design files, brand assets and content. <strong>No vendor lock-in. No ongoing licensing fees.</strong></div></div>
+</div>
+</div></section>
+<div class="divider-spacer"></div>
+
+<section id="nextsteps"><div class="container">
+<div class="reveal"><div class="section-label">17 · Next Steps</div><h2 class="section-title">Let's Build <em>This</em></h2><p class="section-lead">You've seen the strategy, the features, the safety plan and the numbers. Choose your option below and we will prepare the agreement and schedule your kickoff.</p></div>
+<div class="timeline reveal" style="margin-bottom:10px">
+<div class="tl-item"><div class="tl-week">Step 1</div><h5>Choose Your Option</h5><p>One-Time Payment ($17,900), Flexible Payment Plan ($21,400) or Partnership Program ($12,450 shared investment).</p></div>
+<div class="tl-item"><div class="tl-week">Step 2</div><h5>Sign and Kick Off</h5><p>We finalize the agreement for your option and schedule a kickoff to confirm design direction, priorities and your personal touches.</p></div>
+<div class="tl-item"><div class="tl-week">Step 3</div><h5>Build, Preview and Launch</h5><p>Twelve weeks of development with previews and beta builds for your feedback, then training and public launch on both stores.</p></div>
+</div>
+<form action="https://api.web3forms.com/submit" method="POST" class="reveal" id="ctaForm">
+<input type="hidden" name="access_key" value="76aac073-a971-494e-8e91-2c9d276ce80a">
+<input type="hidden" name="subject" value="Work That Body Now App - Mary Whitfield READY TO START">
+<input type="hidden" name="from_name" value="Work That Body Now Proposal - Commitment">
+<input type="hidden" name="proposal" value="Work That Body Now: Mobile App Development Proposal">
+<input type="hidden" name="intended_recipients" value="sam@kineticdigitalpublishers.com, teamkineticemail@gmail.com">
+<input type="hidden" name="booking_redirect" value="https://calendar.app.google/GJ7K3jeX5gwihydj9">
+<div class="form-row"><label>Your Name</label><input type="text" name="name" required placeholder="Mary A. Whitfield"></div>
+<div class="form-row"><label>Email</label><input type="email" name="email" required placeholder="your@email.com"></div>
+<div class="form-row"><label>Phone</label><input type="tel" name="phone" placeholder="(555) 123-4567"></div>
+<div class="form-row"><label>Investment Option</label><select name="investment_option" required><option value="">Which option works best for you?</option><option>One-Time Payment ($17,900)</option><option>Flexible Payment Plan ($21,400)</option><option>Partnership Program ($12,450 shared)</option><option>I'd like to talk it through first</option></select></div>
+<div class="form-row"><label>Preferred App Name</label><select name="app_name"><option value="">Pick a direction</option><option>Work That Body Now</option><option>Move With Mary</option><option>Standing Ovations</option><option>Open to suggestions</option></select></div>
+<div class="form-row"><label>Preferred Kickoff Week</label><select name="kickoff_week"><option value="">When would you like to start?</option><option>This week</option><option>Next week</option><option>Within 2 weeks</option><option>Within this month</option></select></div>
+<div class="form-row"><label>Anything Else?</label><textarea name="message" placeholder="Questions, specific requests, or anything you'd like addressed before we begin..."></textarea></div>
+<button type="submit" class="form-submit" id="ctaSubmitBtn">I'm Ready. Let's Start Building →</button>
+<div id="ctaMessage" style="font-size:13px;color:var(--pink);line-height:1.45;margin:12px 0 0;text-align:center;display:none"></div>
+</form>
+</div></section>
+
+<footer><div class="container">
+<p><strong>Work That Body Now App: Development Proposal</strong></p>
+<p style="margin-top:6px">Prepared exclusively for Mary A. Whitfield, MSN by Sam, Sr. Strategist, Kinetic Digital Publishers</p>
+<p style="margin-top:6px;font-size:13px">sam@kineticdigitalpublishers.com · (401) 325-1321 · 2121 N Pearl St, Floor 3, Dallas, TX 75201</p>
+<p style="margin-top:10px;font-size:12px;color:var(--text-muted)">Market sources: <a href="https://www.grandviewresearch.com/industry-analysis/fitness-app-market" target="_blank" rel="noopener" style="text-decoration:underline">Grand View Research, Fitness App Market</a> · <a href="https://www.cdc.gov/nchs/products/databriefs/db508.htm" target="_blank" rel="noopener" style="text-decoration:underline">CDC NCHS Data Brief 508</a> · CDC National Health Statistics Reports, June 2018</p>
+<p style="margin-top:6px;font-size:12px;color:var(--text-muted)">This document is confidential and intended solely for the named recipient. © 2026 Kinetic Digital Publishers. All rights reserved.</p>
+</div></footer>
+
+<script>
+/* SECTIONS, in order: menu and narration.
+   a: the recorded clip for that section, e.g. 'audio/00.mp3'. Leave null until it is recorded.
+   The player appears once one clip is set; clips play in order and the page moves to each section. */
+const chapters=[
+{n:"",l:"Welcome",id:"hero",a:"audio/wtb-00-welcome.mp3"},
+{n:"1",l:"Introduction",id:"intro",a:null},
+{n:"2",l:"The Book",id:"book",a:"audio/wtb-02-book.mp3"},
+{n:"3",l:"The Big Idea",id:"bigidea",a:"audio/wtb-03-big-idea.mp3"},
+{n:"4",l:"Why This Works For You",id:"benefits",a:"audio/wtb-04-why-you.mp3"},
+{n:"5",l:"The Problem",id:"problem",a:"audio/wtb-05-problem.mp3"},
+{n:"6",l:"The Market",id:"market",a:"audio/wtb-06-market.mp3"},
+{n:"7",l:"The Name",id:"naming",a:"audio/wtb-07-name.mp3"},
+{n:"8",l:"Nurse-Built Safety",id:"safety",a:"audio/wtb-08-safety.mp3"},
+{n:"9",l:"Revenue Model",id:"revenue",a:"audio/wtb-09-revenue.mp3"},
+{n:"",l:"Book vs. App",id:"bookvsapp",a:"audio/wtb-10-book-vs-app.mp3"},
+{n:"10",l:"Core Features",id:"features",a:"audio/wtb-11-features.mp3"},
+{n:"11",l:"Tech Stack",id:"techstack",a:"audio/wtb-12-tech.mp3"},
+{n:"12",l:"Timeline",id:"timeline",a:"audio/wtb-13-timeline.mp3"},
+{n:"13",l:"Investment",id:"investment",a:"audio/wtb-14-investment.mp3"},
+{n:"",l:"The Partnership",id:"partnership",a:"audio/wtb-15-partnership.mp3"},
+{n:"",l:"Investment vs. Return",id:"investmentreturn",a:"audio/wtb-16-return.mp3"},
+{n:"14",l:"Case Studies",id:"casestudies",a:"audio/wtb-17-case-studies.mp3"},
+{n:"15",l:"Year One Roadmap",id:"roadmap",a:"audio/wtb-18-roadmap.mp3"},
+{n:"16",l:"Our Commitment",id:"commitment",a:"audio/wtb-19-commitment.mp3"},
+{n:"17",l:"Next Steps",id:"nextsteps",a:"audio/wtb-20-next-steps.mp3"}
+];
+const audio=document.getElementById('narrationAudio');
+const hasAudio=chapters.some(c=>c.a);
+const snList=document.getElementById('snList');
+let isPlaying=false,current=-1;
+const WTB_SESSION_KEY='wtbn_app_proposal_has_prior_session';
+const WTB_SCROLL_KEY='wtbn_app_proposal_scroll_y';
+const WTB_AUDIO_KEY='wtbn_app_proposal_audio_pos';
+function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function recall(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function fmtTime(s){s=isFinite(s)?s:0;return Math.floor(s/60)+':'+(Math.floor(s%60)+'').padStart(2,'0')}
+function scrollToSection(id){
+  const el=document.getElementById(id);if(!el)return;
+  const offset=document.querySelector('.topbar').offsetHeight+18;
+  window.scrollTo({top:id==='hero'?0:Math.max(0,el.getBoundingClientRect().top+window.pageYOffset-offset)});
+}
+function toggleMenu(open){
+  open=document.body.classList.toggle('menu-open',open);
+  document.getElementById('menuBtn').setAttribute('aria-expanded',String(open));
+}
+chapters.forEach((c,i)=>{
+  const li=document.createElement('li'),a=document.createElement('a'),n=document.createElement('span');
+  a.href='#'+c.id;n.className='n';n.textContent=c.n;a.append(n,c.l);
+  a.addEventListener('click',e=>{e.preventDefault();toggleMenu(false);if(c.a)playChapter(i);else{audio.pause();scrollToSection(c.id);}});
+  li.appendChild(a);snList.appendChild(li);c.link=a;
+});
+if(hasAudio)document.body.classList.add('has-narration');
+/* Highlight the section on screen */
+let spyIndex=-1,spyQueued=false;
+function updateSpy(){
+  spyQueued=false;
+  if(document.body.classList.contains('proposal-locked'))return;
+  let k=0;
+  chapters.forEach((c,i)=>{const el=document.getElementById(c.id);if(el&&el.getBoundingClientRect().top<=window.innerHeight*0.35)k=i;});
+  if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)k=chapters.length-1;
+  if(k===spyIndex)return;
+  spyIndex=k;
+  chapters.forEach((c,i)=>{c.link.classList.toggle('active',i===k);if(i===k)c.link.setAttribute('aria-current','true');else c.link.removeAttribute('aria-current');});
+  const r=chapters[k].link.getBoundingClientRect(),b=snList.getBoundingClientRect();
+  if(r.top<b.top)snList.scrollTop-=b.top-r.top+20;else if(r.bottom>b.bottom)snList.scrollTop+=r.bottom-b.bottom+20;
+}
+window.addEventListener('scroll',()=>{if(!spyQueued){spyQueued=true;requestAnimationFrame(updateSpy);}},{passive:true});
+window.addEventListener('resize',updateSpy);
+/* Narration */
+function loadChapter(i,at){
+  current=i;audio.src=chapters[i].a;
+  if(at)audio.addEventListener('loadedmetadata',()=>{audio.currentTime=at;},{once:true});
+  document.getElementById('snNow').textContent=chapters[i].l;
+}
+function playChapter(i,at,keepScroll){
+  loadChapter(i,at);
+  if(!keepScroll)scrollToSection(chapters[i].id);
+  audio.play().catch(()=>{});
+}
+function nextRecorded(from){for(let i=from;i<chapters.length;i++)if(chapters[i].a)return i;return -1}
+function togglePlay(){
+  if(!hasAudio)return;
+  if(isPlaying)audio.pause();
+  else if(current<0)playChapter(nextRecorded(0));
+  else audio.play().catch(()=>{});
+}
+function setPlaying(p){
+  isPlaying=p;document.body.classList.toggle('is-playing',p);
+  chapters.forEach((c,i)=>c.link.classList.toggle('speaking',p&&i===current));
+}
+audio.addEventListener('play',()=>setPlaying(true));
+audio.addEventListener('pause',()=>setPlaying(false));
+audio.addEventListener('ended',()=>{const n=nextRecorded(current+1);if(n>0)playChapter(n);else{current=-1;setPlaying(false);}});
+audio.addEventListener('error',()=>{if(!audio.getAttribute('src'))return;const n=nextRecorded(current+1);if(n>0)playChapter(n);else setPlaying(false);});
+audio.addEventListener('timeupdate',()=>{
+  if(!audio.duration)return;
+  document.getElementById('snFill').style.width=(audio.currentTime/audio.duration*100)+'%';
+  document.getElementById('snTime').textContent=fmtTime(audio.currentTime)+' / '+fmtTime(audio.duration);
+});
+function seekAudio(e){if(!audio.duration)return;const r=document.getElementById('snBar').getBoundingClientRect();audio.currentTime=(e.clientX-r.left)/r.width*audio.duration}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleMenu(false)});
+/* APP DEMO NAV */
+const appLabels=['Today Dashboard','Body Shape Quiz','Guided Workout','Work That Body Journal','Standing Ovations'];
+let appCur=0;
+function appUpdate(){const n=appLabels.length;document.getElementById('appTrack').style.transform=`translateX(-${appCur*100}%)`;document.querySelectorAll('.app-demo .pd').forEach((d,i)=>d.classList.toggle('on',i===appCur));document.getElementById('appLabel').textContent=`${appCur+1} / ${n} · ${appLabels[appCur]}`}
+function appNav(d){const n=appLabels.length;appCur=(appCur+d+n)%n;appUpdate()}
+function appTo(i){appCur=i;appUpdate()}
+
+/* PROPOSAL ACCESS GATE */
+let gateMode='fresh';
+function showGateMessage(msg,isError=false){const el=document.getElementById('gateMessage');if(el){el.textContent=msg;el.style.color=isError?'var(--red)':'var(--gold)';el.classList.add('show')}}
+function resetGateFormForMode(mode){
+  gateMode=mode||'fresh';
+  const form=document.getElementById('gate-form');const btn=document.getElementById('gateSubmitBtn');const msg=document.getElementById('gateMessage');
+  if(form)form.reset();
+  if(msg){msg.textContent='';msg.classList.remove('show')}
+  if(btn){btn.disabled=false;btn.textContent=gateMode==='resume'?'↻ Confirm Access & Resume Walkthrough':'▶ Accept & Begin Walkthrough'}
+}
+function showGateForm(mode){resetGateFormForMode(mode);document.getElementById('resumePopup')?.classList.remove('show');document.getElementById('gatePopup')?.classList.add('show');}
+function chooseResumeMode(){showGateForm('resume')}
+function chooseStartFreshMode(){store(WTB_SCROLL_KEY,'0');store(WTB_AUDIO_KEY,'');showGateForm('fresh');}
+function unlockProposal(){
+  document.documentElement.classList.remove('proposal-locked');
+  document.body.classList.remove('proposal-locked');
+  document.getElementById('gateBackdrop')?.remove();
+  document.getElementById('gatePopup')?.remove();
+  document.getElementById('resumePopup')?.remove();
+  updateSpy();
+}
+function restorePositionAndAudio(){
+  const resume=gateMode==='resume';
+  const y=resume?parseInt(recall(WTB_SCROLL_KEY)||'0',10)||0:0;
+  const [ci,ct]=(resume&&recall(WTB_AUDIO_KEY)||'').split('|');
+  unlockProposal();
+  window.scrollTo({top:Math.max(0,y),behavior:'instant'});
+  if(!hasAudio)return;
+  if(ci&&chapters[+ci]?.a)playChapter(+ci,parseFloat(ct)||0,true);
+  else if(!resume||y<50)playChapter(nextRecorded(0));
+}
+function addOrUpdateHidden(form,name,value){let input=form.querySelector(`input[name="${name}"]`);if(!input){input=document.createElement('input');input.type='hidden';input.name=name;form.appendChild(input);}input.value=value==null?'':String(value);}
+async function submitWeb3FormAjax(form,extraFields){
+  Object.entries(extraFields||{}).forEach(([k,v])=>addOrUpdateHidden(form,k,v));
+  const formData=new FormData(form);
+  if(!formData.get('access_key')){formData.append('access_key','76aac073-a971-494e-8e91-2c9d276ce80a');}
+  const response=await fetch('https://api.web3forms.com/submit',{method:'POST',body:formData});
+  let data={};
+  try{data=await response.json();}catch(e){data={success:false,message:'Could not read Web3Forms response.'};}
+  if(!response.ok||data.success===false){throw new Error(data.message||'Web3Forms rejected the submission.');}
+  return data;
+}
+async function submitGateAndStart(event){
+  if(event)event.preventDefault();
+  const form=document.getElementById('gate-form');const btn=document.getElementById('gateSubmitBtn');
+  if(!form||!form.checkValidity()){form?.reportValidity();return false;}
+  const originalText=btn?btn.textContent:'▶ Accept & Begin Walkthrough';
+  if(btn){btn.disabled=true;btn.textContent='Sending...';}
+  showGateMessage('Submitting your access details. The proposal will open in a moment.');
+  try{
+    await submitWeb3FormAjax(form,{page_url:window.location.href||'Direct proposal file',accessed_at:new Date().toLocaleString(),access_mode:gateMode,message:'Proposal access gate completed for Work That Body Now app proposal. Intended recipient: teamkineticemail@gmail.com.'});
+    store(WTB_SESSION_KEY,'yes');
+    try{if(typeof gtag==='function')gtag('event','proposal_gate_unlocked',{proposal:'Work That Body Now App',mode:gateMode});}catch(e){}
+    restorePositionAndAudio();
+  }catch(err){
+    console.warn('Gate submission issue:',err);
+    showGateMessage('Error: '+(err.message||'The access form did not submit. Please try again.'),true);
+    if(btn){btn.disabled=false;btn.textContent=originalText;}
+  }
+  return false;
+}
+const BOOK_APPOINTMENT_URL='https://calendar.app.google/GJ7K3jeX5gwihydj9';
+function showCtaMessage(msg,isError=false){const el=document.getElementById('ctaMessage');if(el){el.textContent=msg;el.style.display='block';el.style.color=isError?'var(--red)':'var(--pink)';}}
+async function submitFinalCTA(event){
+  if(event)event.preventDefault();
+  const form=document.getElementById('ctaForm');const btn=document.getElementById('ctaSubmitBtn');
+  if(!form||!form.checkValidity()){form?.reportValidity();return false;}
+  const originalText=btn?btn.textContent:"I'm Ready. Let's Start Building →";
+  if(btn){btn.disabled=true;btn.textContent='Sending...';}
+  showCtaMessage('Submitting your response. You will be redirected to book an appointment in a moment.');
+  try{
+    const typedMessage=form.querySelector('[name="message"]')?.value||'';
+    await submitWeb3FormAjax(form,{page_url:window.location.href||'Direct proposal file',submitted_at:new Date().toLocaleString(),message:typedMessage||'Final proposal form submitted. Client is ready to discuss next steps.',final_form_destination_note:'Please notify Sam and team. Intended recipients: sam@kineticdigitalpublishers.com and teamkineticemail@gmail.com.'});
+    try{if(typeof gtag==='function')gtag('event','proposal_final_form_submitted',{proposal:'Work That Body Now App'});}catch(e){}
+    window.location.href=BOOK_APPOINTMENT_URL;
+  }catch(err){
+    console.warn('Final form submission issue:',err);
+    showCtaMessage('Error: '+(err.message||'The final form did not submit. Please try again.'),true);
+    if(btn){btn.disabled=false;btn.textContent=originalText;}
+  }
+  return false;
+}
+window.addEventListener('beforeunload',()=>{
+  if(!document.body.classList.contains('proposal-locked')){store(WTB_SCROLL_KEY,String(window.scrollY||0));store(WTB_AUDIO_KEY,current>=0?current+'|'+audio.currentTime:'');store(WTB_SESSION_KEY,'yes');}
+});
+document.addEventListener('DOMContentLoaded',function(){
+  document.documentElement.classList.add('proposal-locked');
+  document.body.classList.add('proposal-locked');
+  const gate=document.getElementById('gatePopup');const resume=document.getElementById('resumePopup');
+  if(recall(WTB_SESSION_KEY)==='yes'){gate?.classList.remove('show');resume?.classList.add('show');}
+  else{resume?.classList.remove('show');gate?.classList.add('show');resetGateFormForMode('fresh');}
+  document.getElementById('gate-form')?.addEventListener('submit',submitGateAndStart);
+  document.getElementById('ctaForm')?.addEventListener('submit',submitFinalCTA);
+});
+/* REVEAL ON SCROLL */
+const obs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('revealed');obs.unobserve(e.target)}})},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
