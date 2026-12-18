@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Quick List · Cashvania clickable example by Peach Coders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#141210;--card:#1f1b18;--card2:#26211d;--text:#f4ece4;--muted:rgba(244,236,228,.62);--line:rgba(244,236,228,.12);--line2:rgba(244,236,228,.22);
+  --peach:#ff9466;--cash:#2FD07B;--cash2:#7CF0B0;--gold:#F5C04A;--warn:#FFB547;
+  --ease:cubic-bezier(.2,.7,.1,1);--display:"Bricolage Grotesque",Geist,sans-serif;--sans:Geist,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.45;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.page{max-width:1100px;margin:0 auto;padding:48px 32px;display:grid;grid-template-columns:1fr 400px;gap:56px;align-items:center;min-height:100vh}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:17px;letter-spacing:-.03em;color:var(--muted)}
+.peachdot{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd2b8,#ff8a5b 70%)}
+h1{font-family:var(--display);font-size:52px;line-height:1.02;letter-spacing:-.04em;margin:22px 0 18px}
+h1 em{font-style:normal;color:var(--cash)}
+.lede{font-size:18px;color:var(--muted);max-width:520px}
+.steps{list-style:none;margin:28px 0;display:grid;gap:12px;counter-reset:s}
+.steps li{display:flex;gap:14px;align-items:flex-start;font-size:15.5px;max-width:520px}
+.steps li::before{counter-increment:s;content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--card2);border:1px solid var(--line2);display:grid;place-items:center;font-weight:700;font-size:13px}
+.note{font-size:13px;color:var(--muted);max-width:520px;border-top:1px solid var(--line);padding-top:16px}
+
+/* phone */
+.phone{width:390px;height:800px;border-radius:52px;background:#0b0a09;border:10px solid #2a2622;box-shadow:0 40px 120px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06);position:relative;overflow:hidden}
+.notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:110px;height:30px;border-radius:20px;background:#000;z-index:20}
+.app{position:absolute;inset:0;display:flex;flex-direction:column;background:#100f0e}
+.bar{padding:52px 20px 12px;display:flex;align-items:center;gap:10px}
+.logo{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.04em}
+.logo b{color:var(--cash)}
+.bar .r{margin-left:auto;font-size:13px;color:var(--muted)}
+.view{display:none;flex:1;flex-direction:column;min-height:0}
+.view.on{display:flex}
+
+/* start */
+.startv{padding:8px 20px 24px;gap:14px}
+.hello{font-size:14px;color:var(--muted)}
+.big{font-family:var(--display);font-size:30px;line-height:1.05;letter-spacing:-.03em}
+.opt{border:1px solid var(--line2);border-radius:20px;padding:18px;text-align:left;display:flex;gap:14px;align-items:center;background:var(--card)}
+.opt .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none;background:var(--card2);font-size:22px}
+.opt b{display:block;font-size:16px;color:var(--text)}
+.opt span{font-size:13px;color:var(--muted)}
+.opt.hl{border-color:var(--cash);background:linear-gradient(160deg,rgba(47,208,123,.16),rgba(47,208,123,.04))}
+.opt.hl .ic{background:var(--cash);color:#0d1a12}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cash);margin-bottom:3px}
+.opt.dim{opacity:.55}
+.tip{margin-top:auto;font-size:12.5px;color:var(--muted);background:var(--card);border-radius:14px;padding:12px 14px}
+
+/* camera */
+.cam{flex:1;position:relative;background:radial-gradient(ellipse at 50% 30%,#3a2f25,#15110e 70%);overflow:hidden}
+.shelf{position:absolute;left:0;right:0;bottom:22%;height:14px;background:linear-gradient(#5a4330,#2e2218);box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.frame{position:absolute;left:50%;top:44%;width:210px;height:280px;transform:translate(-50%,-50%)}
+.frame i{position:absolute;width:34px;height:34px;border:3px solid #fff;opacity:.9}
+.frame i:nth-child(1){left:-14px;top:-14px;border-right:0;border-bottom:0;border-radius:10px 0 0 0}
+.frame i:nth-child(2){right:-14px;top:-14px;border-left:0;border-bottom:0;border-radius:0 10px 0 0}
+.frame i:nth-child(3){left:-14px;bottom:-14px;border-right:0;border-top:0;border-radius:0 0 0 10px}
+.frame i:nth-child(4){right:-14px;bottom:-14px;border-left:0;border-top:0;border-radius:0 0 10px 0}
+.case{position:absolute;inset:0;border-radius:8px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.55);transition:transform .35s var(--ease),opacity .35s}
+.case.out{transform:translateX(-140%) rotate(-12deg);opacity:0}
+.case.in{transform:translateX(140%) rotate(10deg);opacity:0}
+.cv{position:absolute;inset:0;display:flex;flex-direction:column}
+.cv .band{height:24px;flex:none;display:flex;align-items:center;padding:0 10px;font-size:10px;font-weight:800;letter-spacing:.14em}
+.cv .art{flex:1;position:relative;padding:14px 12px;display:flex;align-items:flex-end;overflow:hidden}
+.cv .ct{position:relative;font-family:var(--display);font-weight:800;font-size:24px;line-height:1;letter-spacing:-.02em;text-shadow:0 2px 14px rgba(0,0,0,.5);color:#fff}
+.cv .gl{position:absolute;right:-12px;top:6px;font-size:130px;font-weight:800;line-height:1;opacity:.16;color:#fff}
+.camhint{position:absolute;top:14px;left:0;right:0;text-align:center;font-size:12.5px;color:rgba(255,255,255,.8)}
+.camhint b{display:inline-block;background:rgba(0,0,0,.45);padding:6px 12px;border-radius:999px;font-weight:600}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.flash.go{animation:fl .3s ease-out}
+@keyframes fl{0%{opacity:.85}100%{opacity:0}}
+.tray{display:flex;gap:6px;padding:10px 14px;overflow-x:auto;background:#0b0a09;min-height:70px;scrollbar-width:none}
+.tray::-webkit-scrollbar{display:none}
+.th{width:38px;height:50px;border-radius:6px;flex:none;position:relative;overflow:hidden;animation:pop .3s var(--ease)}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.th .cv .band{height:8px;font-size:0;padding:0}.th .cv .ct{font-size:7px}.th .cv .gl{display:none}.th .cv .art{padding:3px}
+.th .st{position:absolute;right:2px;bottom:2px;width:15px;height:15px;border-radius:50%;display:grid;place-items:center;font-size:9px;font-weight:800}
+.th .st.wait{border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .8s linear infinite}
+.th .st.ok{background:var(--cash);color:#0d1a12}
+.th .st.chk{background:var(--warn);color:#1a1205}
+@keyframes spin{to{transform:rotate(360deg)}}
+.camctl{display:flex;align-items:center;justify-content:space-between;padding:12px 22px 26px;background:#0b0a09}
+.cnt{font-size:13px;color:var(--muted);width:90px}
+.cnt b{display:block;font-size:22px;color:var(--text);font-family:var(--display)}
+.shutter{width:76px;height:76px;border-radius:50%;border:4px solid #fff;display:grid;place-items:center}
+.shutter span{width:60px;height:60px;border-radius:50%;background:#fff;transition:transform .12s}
+.shutter:active span{transform:scale(.88)}
+.shutter:disabled{opacity:.35}
+.done{width:90px;height:42px;border-radius:999px;background:var(--cash);color:#0d1a12;font-weight:700;font-size:14px}
+.done:disabled{background:var(--card2);color:var(--muted)}
+.ff{position:absolute;bottom:12px;right:12px;font-size:12px;background:rgba(0,0,0,.5);color:#fff;padding:7px 12px;border-radius:999px;font-weight:600}
+
+/* review */
+.rev{flex:1;overflow-y:auto;padding:0 16px 110px;scrollbar-width:thin}
+.rh{padding:2px 4px 12px}
+.rh .big{font-size:25px;color:var(--text);margin:0}
+.rh p{font-size:13px;color:var(--muted);margin-top:4px}
+.all{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.all h4{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);font-size:13px;font-weight:600;background:transparent}
+.chip.on{background:var(--cash);border-color:var(--cash);color:#0d1a12}
+.all .sep{height:12px}
+.row{display:flex;gap:12px;align-items:center;padding:10px;border-radius:16px;background:var(--card);margin-bottom:8px;border:1px solid transparent;animation:pop .35s var(--ease) both}
+.row.flag{border-color:var(--warn);background:linear-gradient(160deg,rgba(255,181,71,.12),var(--card))}
+.row .th{width:44px;height:58px;animation:none}
+.row .mid{flex:1;min-width:0}
+.row .t{font-weight:700;font-size:14px;line-height:1.2}
+.row .s{font-size:12px;color:var(--muted);margin-top:2px}
+.row .q{font-size:12px;color:var(--warn);margin-top:5px;font-weight:600}
+.row .qb{display:flex;gap:6px;margin-top:6px}
+.row .qb button{height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--warn);font-size:12px;font-weight:600}
+.pr{width:72px;height:40px;border-radius:12px;background:var(--card2);border:1px solid var(--line2);text-align:center;font-weight:700;font-size:15px;color:var(--text);flex:none}
+.pr:focus{outline:2px solid var(--cash);border-color:transparent}
+.pr.empty{border-style:dashed;color:var(--muted)}
+.post{position:absolute;left:16px;right:16px;bottom:22px;height:56px;border-radius:18px;background:var(--cash);color:#0d1a12;font-weight:800;font-size:16px;box-shadow:0 10px 30px rgba(47,208,123,.25);transition:all .2s}
+.post:disabled{background:var(--card2);color:var(--muted);box-shadow:none}
+
+/* done */
+.donev{padding:10px 22px 26px;gap:14px;overflow-y:auto}
+.burst{width:78px;height:78px;border-radius:50%;background:var(--cash);color:#0d1a12;display:grid;place-items:center;font-size:38px;font-weight:800;animation:pop .5s var(--ease)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--card);border-radius:16px;padding:14px}
+.stat b{font-family:var(--display);font-size:26px;display:block}
+.stat span{font-size:12px;color:var(--muted)}
+.alerts{background:var(--card);border-radius:16px;padding:14px;display:grid;gap:10px}
+.alerts h4{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.al{display:flex;gap:10px;align-items:center;font-size:13.5px;animation:pop .4s var(--ease) both}
+.al i{width:30px;height:30px;border-radius:50%;background:rgba(47,208,123,.16);color:var(--cash);display:grid;place-items:center;font-style:normal;flex:none}
+.again{height:48px;border-radius:16px;border:1px solid var(--line2);font-weight:700;margin-top:auto}
+.target{font-size:12.5px;color:var(--muted);background:var(--card);border-radius:14px;padding:12px 14px}
+
+.toast{position:absolute;left:50%;bottom:96px;transform:translate(-50%,20px);background:#fff;color:#141210;font-size:13px;font-weight:600;padding:9px 14px;border-radius:999px;opacity:0;transition:all .3s;white-space:nowrap;z-index:30;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:900px){
+  .page{grid-template-columns:1fr;gap:28px;padding:28px 20px 40px}
+  h1{font-size:38px}
+  .phonewrap{display:flex;justify-content:center}
+}
+@media (max-width:500px){
+  .intro{display:none}
+  .page{padding:0;display:block;min-height:0}
+  .phone{width:100%;height:100vh;height:100dvh;border:0;border-radius:0;box-shadow:none}
+  .notch{display:none}
+  .bar{padding-top:max(16px,env(safe-area-inset-top))}
+  body .mobnote{display:block}
+}
+body.embed .intro,body.embed .notch{display:none}
+body.embed .page{display:block;padding:0;min-height:0;max-width:none}
+body.embed .phone{width:100%;height:100vh;border:0;border-radius:0;box-shadow:none}
+body.embed .bar{padding-top:22px}
+body.embed .mobnote{display:block}
+.mobnote{display:none;font-size:11.5px;color:var(--muted);text-align:center;padding:0 20px 6px}
+</style>
+</head>
+<body>
+<script>if(/[?&]embed=1/.test(location.search))document.body.classList.add("embed");</script>
+<div class="page">
+  <section class="intro">
+    <div class="brand"><span class="peachdot"></span>Peach Coders · for Dennis Johnson</div>
+    <h1>Your shelf, listed in <em>minutes</em>.</h1>
+    <p class="lede">This is a clickable example of Quick List on Cashvania. Tap through it like a real phone app.</p>
+    <ol class="steps">
+      <li>Tap Quick List, then snap each game one after another.</li>
+      <li>The AI fills in each listing while you keep snapping.</li>
+      <li>Check them on one screen, set the condition for all of them at once, add your prices, and post them together.</li>
+    </ol>
+    <p class="note">This is an example, not the finished app. The game covers are drawn placeholders and the titles are examples. Our design target is 20 games in about 10 minutes, and you'll test it on your own shelf during the private beta. Opening this page on your phone shows it full screen.</p>
+  </section>
+
+  <div class="phonewrap">
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="app">
+      <div class="bar"><span class="logo">Cash<b>vania</b></span><span class="r" id="barR">Sell</span></div>
+
+      <!-- start -->
+      <div class="view startv on" id="vStart">
+        <div><p class="hello">Hi Dennis</p><p class="big">What are you selling today?</p></div>
+        <button class="opt hl" id="goQuick"><span class="ic">⚡</span><span><span class="tag">New</span><b>Quick List</b><span>Snap a whole shelf, post everything together</span></span></button>
+        <button class="opt dim" id="goOne"><span class="ic">📷</span><span><b>One game</b><span>Photos, details and price for a single listing</span></span></button>
+        <p class="tip">Tip: keep each game in the frame. One photo per game is enough to start, and you can add more photos later.</p>
+        <p class="mobnote">Clickable example by Peach Coders. Covers are placeholders.</p>
+      </div>
+
+      <!-- camera -->
+      <div class="view" id="vCam">
+        <div class="cam" id="cam">
+          <div class="camhint"><b id="camHint">Tap the white button to snap</b></div>
+          <div class="shelf"></div>
+          <div class="frame"><i></i><i></i><i></i><i></i><div class="case" id="case"></div></div>
+          <div class="flash" id="flash"></div>
+          <button class="ff" id="ff">Snap all 20 ▸▸</button>
+        </div>
+        <div class="tray" id="tray"></div>
+        <div class="camctl">
+          <div class="cnt"><b id="cnt">0</b>of 20 games</div>
+          <button class="shutter" id="shutter" aria-label="Take photo"><span></span></button>
+          <button class="done" id="toReview" disabled>Done</button>
+        </div>
+      </div>
+
+      <!-- review -->
+      <div class="view" id="vRev" style="position:relative">
+        <div class="rev" id="rev">
+          <div class="rh"><p class="big" id="revTitle">Check your 20 games</p><p>The AI filled these in. Fix anything it got wrong, then post.</p></div>
+          <div class="all">
+            <h4>Condition, for all games</h4>
+            <div class="chips" id="condChips"></div>
+            <div class="sep"></div>
+            <h4>Price, for all games (or tap a price to change it)</h4>
+            <div class="chips" id="priceChips"></div>
+          </div>
+          <div id="rows"></div>
+        </div>
+        <button class="post" id="post" disabled>Add prices to post</button>
+      </div>
+
+      <!-- done -->
+      <div class="view donev" id="vDone">
+        <div class="burst">✓</div>
+        <p class="big" id="doneTitle">20 games are live</p>
+        <div class="stats">
+          <div class="stat"><b id="dGames">20</b><span>games listed</span></div>
+          <div class="stat"><b id="dValue">$0</b><span>total asking price</span></div>
+        </div>
+        <div class="alerts" id="alerts"><h4>Buyers alerted</h4></div>
+        <p class="target">Design target: 20 games in about 10 minutes on a real phone. You'll time it on your own shelf during the beta.</p>
+        <button class="again" id="again">Try it again</button>
+      </div>
+
+      <div class="toast" id="toast"></div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<script>
+const PLAT = {
+  PS2:{n:"PS2",c:"#111",t:"#fff"}, PS3:{n:"PS3",c:"#1a1a1a",t:"#fff"}, PS4:{n:"PS4",c:"#003791",t:"#fff"},
+  X360:{n:"XBOX 360",c:"#107C10",t:"#fff"}, WII:{n:"Wii",c:"#e9e9e9",t:"#111"}, SW:{n:"SWITCH",c:"#E60012",t:"#fff"},
+  GC:{n:"GAMECUBE",c:"#4B3C9E",t:"#fff"}, DS3:{n:"3DS",c:"#C8102E",t:"#fff"}
+};
+const GAMES = [
+  ["Madden NFL 06","PS2","#2b5d34","M"], ["NBA 2K10","X360","#7a2a1c","2K"], ["FIFA 14","PS3","#1d3f8a","F"],
+  ["MLB The Show 16","PS4","#123a6b","9"], ["Need for Speed: Most Wanted","PS2","#6b4a12","N"], ["Guitar Hero III","WII","#6d1515","G"],
+  ["Wii Sports","WII","#3b6fb0","W"], ["Mario Kart 8 Deluxe","SW","#b02a20","8"], ["Call of Duty: Black Ops","X360","#3a3a3a","B"],
+  ["Halo 3","X360","#3e5a2a","3"], ["Gran Turismo 4","PS2","#1e4f7a","4"], ["Tony Hawk's Pro Skater 4","GC","#7a3d12","T"],
+  ["Super Smash Bros. Brawl","WII","#5a2a7a","S"], ["Madden NFL 13","X360","#244a2c","13"], ["Just Dance 2019","SW","#a3247a","J"],
+  ["Pokémon Sun","DS3","#b5651d","P"], ["LEGO Star Wars: The Complete Saga","WII","#2c2c2c","L"], ["Spider-Man 2","PS2","#8a1c1c","S"],
+  ["Rock Band 2","PS3","#4a1f6b","R"], ["NCAA Football 14","PS3","#5a1f1f","14"]
+].map(([t,p,c,g],i)=>({i,t,p,c,g,price:null,flag:i===1}));
+
+const $ = s => document.querySelector(s);
+let snapped = 0, cond = "Disc and case", busy = false, allPrice = null, firstRev = true;
+const CONDS = ["Complete in box","Disc and case","Disc only"];
+const PRICES = [3,5,8,10,15];
+
+function cover(g){
+  const P = PLAT[g.p];
+  return `<div class="cv"><div class="band" style="background:${P.c};color:${P.t}">${P.n}</div><div class="art" style="background:linear-gradient(160deg,${g.c},#0d0c0b)"><span class="gl">${g.g}</span><span class="ct">${g.t}</span></div></div>`;
+}
+function show(id){ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id)); }
+function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('on'),2200); }
+
+function loadCase(){
+  const c=$('#case');
+  if (snapped>=20){ c.innerHTML=''; $('#camHint').textContent='All 20 snapped. Tap Done'; $('#shutter').disabled=true; $('#ff').style.display='none'; return; }
+  c.className='case in'; c.innerHTML=cover(GAMES[snapped]);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>c.className='case'));
+}
+function snap(){
+  if (busy || snapped>=20) return;
+  busy = true;
+  const g = GAMES[snapped];
+  $('#flash').classList.remove('go'); void $('#flash').offsetWidth; $('#flash').classList.add('go');
+  const th=document.createElement('div'); th.className='th'; th.innerHTML=cover(g)+'<span class="st wait"></span>';
+  $('#tray').appendChild(th); $('#tray').scrollLeft=1e5;
+  setTimeout(()=>{ const s=th.querySelector('.st'); s.className='st '+(g.flag?'chk':'ok'); s.textContent=g.flag?'?':'✓'; }, 900+Math.random()*700);
+  snapped++; $('#cnt').textContent=snapped; $('#toReview').disabled=false;
+  if (snapped===1) $('#camHint').textContent='Next game. The AI is already filling in the last one';
+  $('#case').className='case out';
+  setTimeout(()=>{ loadCase(); busy=false; }, 260);
+}
+function snapAll(){
+  $('#ff').style.display='none';
+  const go=()=>{ if (snapped<20){ busy=false; snap(); setTimeout(go,170);} };
+  go();
+}
+
+function renderReview(){
+  const list = GAMES.slice(0,snapped);
+  $('#revTitle').textContent = `Check your ${list.length} game${list.length>1?'s':''}`;
+  $('#condChips').innerHTML = CONDS.map(c=>`<button class="chip ${c===cond?'on':''}" data-c="${c}">${c}</button>`).join('');
+  $('#priceChips').innerHTML = PRICES.map(p=>`<button class="chip ${p===allPrice?'on':''}" data-p="${p}">$${p}</button>`).join('');
+  $('#rows').innerHTML = list.map((g,k)=>`
+    <div class="row ${g.flag?'flag':''}" style="${firstRev?`animation-delay:${Math.min(k,10)*40}ms`:'animation:none'}" data-i="${g.i}">
+      <div class="th">${cover(g)}</div>
+      <div class="mid">
+        <div class="t">${g.t}</div>
+        <div class="s">${PLAT[g.p].n} · ${g.cond||cond}</div>
+        ${g.flag?`<div class="q">The AI isn't sure. Which one is it?</div><div class="qb"><button data-pick="NBA 2K10">NBA 2K10</button><button data-pick="NBA 2K11">NBA 2K11</button></div>`:''}
+      </div>
+      <input class="pr ${g.price==null?'empty':''}" inputmode="decimal" aria-label="Price for ${g.t}" placeholder="$ —" value="${g.price==null?'':'$'+g.price}">
+    </div>`).join('');
+  checkPost(); firstRev = false;
+}
+function checkPost(){
+  const list = GAMES.slice(0,snapped);
+  const missing = list.filter(g=>g.price==null).length, flags = list.filter(g=>g.flag).length;
+  const b=$('#post');
+  if (missing){ b.disabled=true; b.textContent = missing===list.length ? 'Add prices to post' : `${missing} price${missing>1?'s':''} left`; }
+  else if (flags){ b.disabled=true; b.textContent='Check 1 game first'; }
+  else { b.disabled=false; b.textContent=`Post all ${list.length} games`; }
+}
+
+$('#goQuick').onclick=()=>{ show('vCam'); $('#barR').textContent='Quick List'; loadCase(); };
+$('#goOne').onclick=()=>toast('This example shows Quick List');
+$('#shutter').onclick=snap;
+$('#cam').addEventListener('click',e=>{ if(!e.target.closest('.ff')) snap(); });
+$('#ff').onclick=e=>{ e.stopPropagation(); snapAll(); };
+$('#toReview').onclick=()=>{ show('vRev'); $('#barR').textContent='Review'; renderReview(); };
+
+$('#vRev').addEventListener('click',e=>{
+  const c=e.target.closest('[data-c]'), p=e.target.closest('[data-p]'), pk=e.target.closest('[data-pick]');
+  if (c){ cond=c.dataset.c; GAMES.forEach(g=>g.cond=null); renderReview(); toast(`All games set to ${cond}`); }
+  if (p){ const v=+p.dataset.p; allPrice=v; GAMES.slice(0,snapped).forEach(g=>g.price=v); renderReview(); toast(`All games priced at $${v}. Tap any price to change it`); }
+  if (pk){ const g=GAMES[1]; g.t=pk.dataset.pick; g.flag=false; renderReview(); toast('Fixed. Thanks for checking'); }
+});
+$('#vRev').addEventListener('change',e=>{
+  const inp=e.target.closest('.pr'); if(!inp) return;
+  const g=GAMES[+inp.closest('.row').dataset.i]; const v=parseFloat(inp.value.replace(/[^0-9.]/g,''));
+  g.price = isFinite(v)&&v>0 ? Math.round(v*100)/100 : null; allPrice = null; document.querySelectorAll('#priceChips .chip').forEach(x=>x.classList.remove('on'));
+  inp.value = g.price==null?'':'$'+g.price; inp.classList.toggle('empty',g.price==null); checkPost();
+});
+$('#vRev').addEventListener('focusin',e=>{ const inp=e.target.closest('.pr'); if(inp) inp.select(); });
+
+$('#post').onclick=()=>{
+  const list=GAMES.slice(0,snapped);
+  show('vDone'); $('#barR').textContent='Done';
+  $('#doneTitle').textContent=`${list.length} game${list.length>1?'s are':' is'} live`;
+  $('#dGames').textContent=list.length;
+  const tot=list.reduce((a,g)=>a+g.price,0); $('#dValue').textContent='$'+(Number.isInteger(tot)?tot:tot.toFixed(2));
+  const al=[["Madden NFL 06","2 members have it on their wish list"],["Mario Kart 8 Deluxe","A saved search matched in your area"],["Halo 3","1 member bought similar games recently"]]
+    .filter(([t])=>list.some(g=>g.t===t));
+  $('#alerts').innerHTML='<h4>Buyers alerted</h4>'+(al.length?al:[[list[0].t,"Members who want it get an alert"]]).map(([t,s],k)=>`<div class="al" style="animation-delay:${200+k*350}ms"><i>🔔</i><span><b>${t}</b><br>${s}</span></div>`).join('');
+};
+$('#again').onclick=()=>location.reload();
+</script>
+</body>
+</html>

@@ -206,6 +206,21 @@ h1:focus,h2:focus{outline:0}
 .browser.phone{width:392px;max-width:100%;border-radius:44px;border:10px solid #2a2420}
 .browser.phone .chrome{display:none}
 .browser.phone .screen{height:740px}
+/* Quick List */
+.ql{display:grid;grid-template-columns:1fr 392px;gap:48px;align-items:center;margin-top:64px;padding:40px;border:1px solid var(--line2);border-radius:28px;background:linear-gradient(160deg,rgba(47,208,123,.09),rgba(47,208,123,0) 60%)}
+.ql .qk{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
+.ql .qk i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(47,208,123,.2)}
+.ql h3{font-family:var(--display);font-size:38px;line-height:1.05;letter-spacing:-.03em;margin:14px 0 14px}
+.ql h3 em{font-style:normal;color:var(--green)}
+.ql p{color:var(--muted);font-size:16px;max-width:520px}
+.ql ol{margin:22px 0 22px 20px;display:grid;gap:10px;font-size:15.5px;max-width:520px}
+.ql .free{display:inline-block;background:rgba(47,208,123,.14);color:var(--green);font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;margin-bottom:14px}
+.ql .qn{font-size:13px}
+.ql .qn a{color:var(--text)}
+.qlphone{width:392px;height:800px;border-radius:48px;border:10px solid #2a2420;overflow:hidden;background:#100f0e;box-shadow:0 40px 100px rgba(0,0,0,.5)}
+.qlphone iframe{width:100%;height:100%;border:0;display:block}
+@media (max-width:900px){.ql{grid-template-columns:1fr;padding:26px 20px;gap:28px}.ql h3{font-size:30px}.qlphone{margin:0 auto;max-width:100%}}
+@media (max-width:500px){.qlphone{width:100%;height:720px;border-width:6px;border-radius:34px}}
 
 /* demo: progress and the AI step */
 .tprog{display:flex;align-items:center;gap:12px;font-size:13.5px;color:var(--muted);padding:2px 4px 6px}
@@ -489,6 +504,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           <div class="screen" id="screen"><iframe id="demoFrame" src="home.html?embed=1" title="GameSold marketplace demo" loading="lazy"></iframe></div>
         </div>
       </div>
+    </div>
+    <div class="ql" id="quicklist">
+      <div>
+        <span class="qk"><i></i>New · Quick List</span>
+        <h3>Your whole shelf, listed in <em>minutes.</em></h3>
+        <p>You asked to walk up to your shelf with your phone and list 20 games in about 10 minutes. Try it on the phone here.</p>
+        <ol>
+          <li>Tap Quick List, then snap each game one after another.</li>
+          <li>The AI fills in each listing while you keep snapping.</li>
+          <li>Check them on one screen, set the condition for all of them at once, add your prices, and post them together.</li>
+        </ol>
+        <span class="free">Included in your agreement at no extra charge</span>
+        <p class="qn">Our design target is 20 games in about 10 minutes, and you'll time it on your own shelf during the private beta. Covers are drawn placeholders and titles are examples. <a href="quick-list.html" target="_blank" rel="noopener">Open it full screen on your phone ↗</a></p>
+      </div>
+      <div class="qlphone"><iframe src="quick-list.html?embed=1" title="Quick List clickable example" loading="lazy"></iframe></div>
     </div>
   </div>
 </section>
